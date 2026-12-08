@@ -1,0 +1,17 @@
+Dear Editor-in-Chief,
+
+I am pleased to submit the original research article entitled "Day-ahead wind-turbine transformer temperatures under uncertain heating" for consideration in the Journal of Engineering and Applied Science.
+
+Day-ahead transformer temperature forecasting is frequently confounded because physics-inspired thermal models and purely data-driven models are evaluated on different predictors. Using archived 00 UTC Global Forecast System forecasts available at 12 UTC across 41 wind turbines at three UK farms, together with auxiliary optical-winding (Barug) and phase-temperature (EDP) validation sets, this study matches direct and thermal-residual heads on identical predictors and issue times. We show when scenario peak aggregation improves daily maximum accuracy after rolling bias correction, why held-turbine neural residual transfer degrades endpoints at Penmanshiel despite bounding and offset interventions, and how conformalized quantile calibration and upper-tail guards trade excursion recall against false alarms under varying miss-to-false-alarm cost ratios.
+
+This manuscript aligns directly with the applied engineering scope of the Journal of Engineering and Applied Science, combining rigorous provenance reconciliation, physics-guided thermal state modeling, statistical time-series inference, and full open-source reproducibility (code, matched panels, and verification manifest archived at https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting and Zenodo DOI 10.5281/zenodo.24973031).
+
+I confirm that this manuscript is original, has not been published previously, and is not under consideration for publication elsewhere. As the sole author, I approve this submission for single-blind peer review, declare no competing interests and no external funding, and take full responsibility for all analyses and disclosures.
+
+Thank you for considering this work for publication in the Journal of Engineering and Applied Science.
+
+Sincerely,
+Nguyen Phu Toan
+Department of Information Technology, Hanoi University of Business and Technology, 29A, Lane 124 Vinh Tuy Street, Vinh Hung Ward, Hanoi, Vietnam
+Email: nphu211206@gmail.com
+ORCID: 0009-0005-0529-2131

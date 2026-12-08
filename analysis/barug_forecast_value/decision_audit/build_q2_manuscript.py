@@ -20,7 +20,7 @@ from docx.opc.constants import RELATIONSHIP_TYPE
 
 from uk_pub_q2_article import Equation, Figure, KEYWORDS, TITLE, Table, article
 from uk_pub_q2_common import OUTPUT, SOURCE, read_json, record
-from uk_pub_q2_submission import Declaration, PREFLIGHT, TEMPLATE as AUTHOR_TEMPLATE, author_info, endmatter
+from uk_pub_q2_submission import Declaration, PREFLIGHT, TEMPLATE as AUTHOR_TEMPLATE, author_info, cover_letter, endmatter
 from uk_pub_q2_supplement import GLOSSARY, supplement
 
 
@@ -496,6 +496,21 @@ def supplement_exports(output, project, pages):
     return [word, ascii_write(project / "supplement.tex", "\n\n".join(body) + "\n")]
 
 
+def cover_letter_word(path, text):
+    doc = Document()
+    page = doc.sections[0]
+    page.page_width, page.page_height = Inches(8.5), Inches(11)
+    page.left_margin = page.right_margin = page.top_margin = page.bottom_margin = Inches(1)
+    normal = doc.styles["Normal"]
+    normal.font.name, normal.font.size = "Times New Roman", Pt(12)
+    normal.paragraph_format.space_after = Pt(6)
+    normal.paragraph_format.line_spacing = 1.15
+    for block in text.strip().split("\n\n"):
+        doc.add_paragraph(block)
+    doc.save(path)
+    return path
+
+
 def run(output, metadata=None):
     abstract, sections = article(output)
     published_metadata = output / "manuscript" / "author_metadata.json"
@@ -534,6 +549,9 @@ def run(output, metadata=None):
                 name = item.stem + ".pdf"
                 files.append(Path(shutil.copyfile(output / "figures" / name, assets / name)))
     files.append(ascii_write(output / "manuscript" / "submission_preflight.txt", PREFLIGHT))
+    letter_text = cover_letter(info)
+    files.append(ascii_write(output / "manuscript" / "cover_letter_jeas.txt", letter_text))
+    files.append(cover_letter_word(output / "manuscript" / "cover_letter_jeas.docx", letter_text))
     files.append(ascii_write(output / "manuscript" / "author_metadata_template.json",
                              json.dumps(AUTHOR_TEMPLATE, indent=2) + "\n"))
     if metadata and metadata.resolve() == published_metadata.resolve():

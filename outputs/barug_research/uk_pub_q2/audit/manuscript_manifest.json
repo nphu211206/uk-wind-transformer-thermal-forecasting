@@ -1,8 +1,10 @@
 {
   "stage": "manuscript",
   "outputs": {
-    "manuscript/author_metadata.json": "3b7b78d0a4defd4516cc9710777645230dc04ffaa5cde2e03de0f562fcba4e10",
+    "manuscript/author_metadata.json": "86a7a287ca9b3ddeab19bce7de3db09e18711f2d9859b17b66991e5f829a1069",
     "manuscript/author_metadata_template.json": "abeee6fc7471efc2359be8d49e725d7075e85bd123d9bcdff0887fcc9f42229f",
+    "manuscript/cover_letter_jeas.docx": "e9f3564721674aae6b94eca5ffa61a02b6792857eee80b8a9c86694e80f69bf5",
+    "manuscript/cover_letter_jeas.txt": "7acb34382eaba1b6d8c6c3fb53c262aeee72eb81c665a44a8a809a133282385d",
     "manuscript/springer/figures/figure_1_model_families.pdf": "2534f43c53e9257c69851cd266c71c669763c35537282f59b0ffeeffba13b0bc",
     "manuscript/springer/figures/figure_2_mechanisms.pdf": "b49cf3977110e367c70e43eafc2b7dda48504093ffe1de4ee7e521e6f4f6fe87",
     "manuscript/springer/figures/figure_3_operations.pdf": "39cabfb05a95b20083345798a8db0f4d2253f16c123b9037cd189d57de494dcc",
@@ -11,22 +13,22 @@
     "manuscript/springer/figures/figure_excursion_utility.pdf": "a14d09a6130bfd89e979d678eb22f951e204f98495000fda05aa69e83d498955",
     "manuscript/springer/figures/figure_hot_episodes.pdf": "505d79ef17935fafe9e9b4713dec7949662a30fa1b02353dd5249d0ebea04f37",
     "manuscript/springer/figures/figure_protocol.pdf": "cb5b7b50a4d55eb6be933a3af058e940887cb5462a5c5c7660706bbf3e39d35a",
-    "manuscript/springer/main.tex": "041d088b694f3b186ca2adace7b4058b7520bd1a4d884c84f338ee77bdfa71c3",
+    "manuscript/springer/main.tex": "b0809522b2b69836e955a0e05e4b3a50a8f7c7e74af9b4c654116c5b5f3fe0c8",
     "manuscript/springer/references.bib": "bbc4fb35a93ef7ef3fe40f9e88bf72eafcad718394cf3c7fdce946c0df108937",
     "manuscript/springer/sn-jnl.cls": "ed4f898dd57699c3e52b20ed11d6e866c6c9779a99898b7dad9f71c5d9e34c36",
     "manuscript/springer/sn-mathphys.bst": "9f54bd1e93035022a5a6cfe0d5e0a2b0aedcb762079d3e487befa2bf2ecd1db8",
     "manuscript/springer/supplement.tex": "d6afe9162ef322d8f9240510fb6ba3e88813d1d0d8fe806e6b37f195deb7bf99",
     "manuscript/springer/xurl-LICENSE.txt": "43d3c8a85bdc7949ee1ab0ddcd46455d12d47b50349b58a5d71a660656f2badd",
     "manuscript/springer/xurl.sty": "5cf09de8dd52b5e77a12145d4987ab4df75a304174d224aa9562eed3dd141ef3",
-    "manuscript/submission_preflight.txt": "2d6263c64d4b343c795b96cbd26f79dece5101f20700dbe49857892cbfbf2687",
-    "manuscript/supplement.docx": "fc1f4acca244cefd6c0a8bf29478d9b7362b1ef5b71af6c44ef8378663e7d777",
-    "manuscript/transformer_temperature.docx": "4846586496e698de7e2e1e5338d9aa743f6903f6cb0904a4c6f6b3cb12f660c4"
+    "manuscript/submission_preflight.txt": "e6a6a0c4a47d3217f311498012da577f69deef4f9a6c2118edfc23e59cee4249",
+    "manuscript/supplement.docx": "9cd5acb389af83024065bfefc1060f9a5a728b9e84e4b96ae11d58dd9587094a",
+    "manuscript/transformer_temperature.docx": "8734e252e0a325051884ee8b38ea091926d1b694ec617231740f292564913aec"
   },
   "code": {
-    "build_q2_manuscript.py": "eb4a21e9b8b8fc39cc894016f4fdaf9e1cf34e168423c3e846dc8300e73cecb4",
+    "build_q2_manuscript.py": "83396d83b4660e952667fbf5c927cfef3fb3985fca1a4aeddeec278ba06f3e0d",
     "uk_pub_q2_article.py": "eed10290374f5d445885fda1af84266524c80c4f33530ad14ea84faebd77c52e",
     "uk_pub_q2_common.py": "bd9e48eec4003fbd092bf3138c3ccd49aea93c5720cb3dd3c89cf8ae2940158c",
-    "uk_pub_q2_submission.py": "243ff60e7e1f99768f72cbf44100bd3923cf7ce75499ce1081d682f2e6e28154",
+    "uk_pub_q2_submission.py": "faaf42bf82ed5ee5f757738d5b0d3e8e9f27ab32e1a203c1e76721565acc42f0",
     "uk_pub_q2_supplement.py": "3a82353e3414fa1a03d7b6119288ca2fcd87708be185b3160c50bea5aa799af8"
   },
   "inputs": {

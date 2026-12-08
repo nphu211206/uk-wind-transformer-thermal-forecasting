@@ -585,10 +585,10 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [15]
-(main.bbl
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [16]
+(main.bbl
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [17]
@@ -602,4 +602,4 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 7093A8CFF6B37098608959538FAFD77D;3827.
  )
-Output written on main.xdv (19 pages, 442268 bytes).
+Output written on main.xdv (19 pages, 443316 bytes).

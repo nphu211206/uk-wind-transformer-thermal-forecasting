@@ -13,7 +13,7 @@
   ],
   "ethics": "Not applicable. This study uses retrospective public telemetry and numerical weather archives with no human or animal subjects.",
   "consent_for_publication": "Not applicable.",
-  "data_availability": "Public SCADA and weather inputs are identified in the dataset and archive references. Analysis code, matched forecast outputs, supplementary tables and the verification manifest are available at https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting",
+  "data_availability": "Public SCADA and weather inputs are identified in the dataset and archive references. Analysis code, matched forecast outputs, supplementary tables and the verification manifest are available at https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting and archived in Zenodo at https://doi.org/10.5281/zenodo.24973031.",
   "competing_interests": "The author declares no competing interests.",
   "funding": "The author received no external funding for this research.",
   "contributions": "Nguyen Phu Toan is the sole author and takes responsibility for the study design, analysis and manuscript.",

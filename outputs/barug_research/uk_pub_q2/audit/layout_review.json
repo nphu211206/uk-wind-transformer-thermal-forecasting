@@ -1,17 +1,17 @@
 {
-  "docx_sha256": "4846586496e698de7e2e1e5338d9aa743f6903f6cb0904a4c6f6b3cb12f660c4",
-  "pdf_sha256": "119c1f1abdc721f2544dc93e8e2312cecfe08725d43cd60daf890baff82ae9d6",
-  "supplement_docx_sha256": "fc1f4acca244cefd6c0a8bf29478d9b7362b1ef5b71af6c44ef8378663e7d777",
-  "supplement_pdf_sha256": "9ea2c45a64c030f2f52f33fb904774cc9b37ca8d8998def0ce490837e794317b",
-  "word_render_sha256": "3bb451e6c0c2069d2b9a048a929a074a6235afa4e0b980cd0052c434d47638a4",
-  "supplement_word_render_sha256": "6eee5c4ca1e3e1bcf033ef47bb64ea84f41c1e901c87d3b30dc8daf0935d7e1d",
+  "docx_sha256": "8734e252e0a325051884ee8b38ea091926d1b694ec617231740f292564913aec",
+  "pdf_sha256": "f335449ee097676c11c6acbcaf0bd760eb4a3382abf567290436d595fefac8a9",
+  "supplement_docx_sha256": "9cd5acb389af83024065bfefc1060f9a5a728b9e84e4b96ae11d58dd9587094a",
+  "supplement_pdf_sha256": "cfff9c285162f131b916009af9d64e709fc27eeb2a2852776c8abb1e9c59047f",
+  "word_render_sha256": "3df6e16c0868da55eeea12c7628a8313459e95985a695138141bbdb193f9d7c0",
+  "supplement_word_render_sha256": "a5822a602bc6f67cd6b3be28734bf8878b7d671a3c74c365f17987177670730c",
   "latex_log_sha256": {
-    "main": "3c697ed3f68c793a8a8df937191e37938ef768ced51923b26021f0c459bc6aed",
+    "main": "f7d0faa14128b4ee53de804d743b77c19ab7bd3d48537cf34dc0cdf1abc37856",
     "supplement": "e6f4f8c2dd82e7635656ecff07d25aed8404a0b4c236bf1388a38a5db5be2456"
   },
   "bibtex_log_sha256": "86558d3a7f166502d3fc44b041be9ec3b3ef457566257d206bb606cf8e0be1f7",
   "compiled_source_sha256": {
-    "main.tex": "041d088b694f3b186ca2adace7b4058b7520bd1a4d884c84f338ee77bdfa71c3",
+    "main.tex": "b0809522b2b69836e955a0e05e4b3a50a8f7c7e74af9b4c654116c5b5f3fe0c8",
     "supplement.tex": "d6afe9162ef322d8f9240510fb6ba3e88813d1d0d8fe806e6b37f195deb7bf99",
     "references.bib": "bbc4fb35a93ef7ef3fe40f9e88bf72eafcad718394cf3c7fdce946c0df108937",
     "xurl.sty": "5cf09de8dd52b5e77a12145d4987ab4df75a304174d224aa9562eed3dd141ef3"

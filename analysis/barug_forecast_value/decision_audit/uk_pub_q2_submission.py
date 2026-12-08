@@ -7,6 +7,8 @@ from uk_pub_q2_common import read_json
 
 
 REPOSITORY = "https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting"
+ZENODO_DOI = "10.5281/zenodo.24973031"
+ZENODO_URL = f"https://doi.org/{ZENODO_DOI}"
 ANONYMOUS = {"review_mode": "double_blind"}
 AI_DRAFT = (
     "The author used generative AI tools solely for language polishing and routine scripting assistance during "
@@ -82,17 +84,38 @@ PREFLIGHT = f"""JEAS submission preflight
 
 2. Verify the release and cite the public version.
    Repository: {REPOSITORY}
-   Version: {REPOSITORY}/releases/tag/v1.0.2
+   Version: {REPOSITORY}/releases/tag/v1.0.3
+   Zenodo archive (concept DOI resolving to latest synced release): {ZENODO_URL}
    Run python analysis/barug_forecast_value/decision_audit/uk_pub_q2_verify.py from the original study workspace.
    Run the same command with --standalone in the public checkout to verify the released package and replay its scores.
    The raw SCADA and weather archives retain their source licenses.
 
-3. Archive v1.0.2 in Zenodo.
-   Sign in to Zenodo, open https://zenodo.org/account/settings/github/ and authorize access to GitHub.
-   Refresh the repository list and enable uk-wind-transformer-thermal-forecasting. With this integration enabled,
-   each subsequent published GitHub release automatically triggers a Zenodo record.
-   If v1.0.2 was published before enabling the integration, download its source archive from the release page,
-   upload that archive as Software in Zenodo, select version 1.0.2 and enter the same author and ORCID.
-   Add the repository and release URLs, review the license and metadata, then use Publish to mint the version DOI.
-   Cite the version DOI when it is available. A GitHub release alone supplies no Zenodo DOI.
+3. Confirm v1.0.3 in Zenodo.
+   Zenodo webhook integration is enabled for uk-wind-transformer-thermal-forecasting.
+   Publishing v1.0.3 automatically mints the updated version record linked under concept DOI {ZENODO_DOI}.
+"""
+
+
+def cover_letter(info):
+    author = info["authors"][0]["display_name"] if info.get("authors") else "Corresponding Author"
+    affiliation = info["authors"][0]["affiliation"] if info.get("authors") else ""
+    email = info["authors"][0]["email"] if info.get("authors") else ""
+    orcid = info["authors"][0].get("orcid", "") if info.get("authors") else ""
+    return f"""Dear Editor-in-Chief,
+
+I am pleased to submit the original research article entitled "Day-ahead wind-turbine transformer temperatures under uncertain heating" for consideration in the Journal of Engineering and Applied Science.
+
+Day-ahead transformer temperature forecasting is frequently confounded because physics-inspired thermal models and purely data-driven models are evaluated on different predictors. Using archived 00 UTC Global Forecast System forecasts available at 12 UTC across 41 wind turbines at three UK farms, together with auxiliary optical-winding (Barug) and phase-temperature (EDP) validation sets, this study matches direct and thermal-residual heads on identical predictors and issue times. We show when scenario peak aggregation improves daily maximum accuracy after rolling bias correction, why held-turbine neural residual transfer degrades endpoints at Penmanshiel despite bounding and offset interventions, and how conformalized quantile calibration and upper-tail guards trade excursion recall against false alarms under varying miss-to-false-alarm cost ratios.
+
+This manuscript aligns directly with the applied engineering scope of the Journal of Engineering and Applied Science, combining rigorous provenance reconciliation, physics-guided thermal state modeling, statistical time-series inference, and full open-source reproducibility (code, matched panels, and verification manifest archived at {REPOSITORY} and Zenodo DOI {ZENODO_DOI}).
+
+I confirm that this manuscript is original, has not been published previously, and is not under consideration for publication elsewhere. As the sole author, I approve this submission for single-blind peer review, declare no competing interests and no external funding, and take full responsibility for all analyses and disclosures.
+
+Thank you for considering this work for publication in the Journal of Engineering and Applied Science.
+
+Sincerely,
+{author}
+{affiliation}
+Email: {email}
+ORCID: {orcid}
 """
