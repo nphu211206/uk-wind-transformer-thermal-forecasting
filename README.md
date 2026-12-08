@@ -4,7 +4,7 @@ Replication package for the JEAS manuscript by Nguyen Phu Toan. The archive eval
 
 ## Verify and replay
 
-1. Clone https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting and check out `v1.0.0`.
+1. Clone https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting and check out `v1.0.1`.
 2. With Python 3.13, create an environment and install `python -m pip install -r requirements.txt`. The lock lists the package versions used for the release, and a CPU Torch install is sufficient.
 3. From the repository root, run `python analysis/barug_forecast_value/decision_audit/uk_pub_q2_verify.py --standalone` and `python -m pytest -q`. The verifier checks every staged SHA-256 digest and the rendered main table cells. It recomputes the principal, held and neural point comparisons and the excursion alarm and reliability tables from bundled issued predictions and frozen thresholds.
 4. The submitted manuscript, supplement and supporting tables live under `outputs/barug_research/uk_pub_q2/`. The `audit` folder records the original locked-input counts, fit cutoffs, software versions, layout checks and source citations. Source references in the public stage manifests identify external artifacts by name and digest.
@@ -26,4 +26,4 @@ The accompanying MIT license covers the original release code. Source archives r
 
 ## Citation and archival DOI
 
-Use `CITATION.cff` or the versioned release at https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting/releases/tag/v1.0.0. To archive through Zenodo, sign in at https://zenodo.org/account/settings/github/, authorize GitHub and enable this repository before publishing a release. Zenodo receives subsequent published release events automatically. If v1.0.0 predates activation, download the versioned source archive, upload it as Software in Zenodo, add the same author and version metadata, and publish to mint the DOI. The GitHub release page supplies the exact source snapshot.
+Use `CITATION.cff` or the versioned release at https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting/releases/tag/v1.0.1. To archive through Zenodo, sign in at https://zenodo.org/account/settings/github/, authorize GitHub and enable this repository before publishing a release. Zenodo receives subsequent published release events automatically. If v1.0.1 predates activation, download the versioned source archive, upload it as Software in Zenodo, add the same author and version metadata, and publish to mint the DOI. The GitHub release page supplies the exact source snapshot.

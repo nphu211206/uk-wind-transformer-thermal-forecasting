@@ -5,8 +5,17 @@ type: software
 authors:
   - family-names: Nguyen
     given-names: Phu Toan
+    affiliation: "Hanoi University of Business and Technology"
     orcid: "https://orcid.org/0009-0005-0529-2131"
-version: "1.0.0"
+version: "1.0.1"
+date-released: "2026-12-08"
 license: MIT
+keywords:
+  - "Transformer temperature"
+  - "Day-ahead forecasting"
+  - "Wind turbine SCADA"
+  - "Thermal scenarios"
+  - "Conformal calibration"
+  - "Turbine transfer"
 repository-code: "https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting"
-url: "https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting/releases/tag/v1.0.0"
+url: "https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting/releases/tag/v1.0.1"

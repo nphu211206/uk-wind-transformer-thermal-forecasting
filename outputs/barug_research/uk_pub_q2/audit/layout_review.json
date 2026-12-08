@@ -1,18 +1,18 @@
 {
-  "docx_sha256": "e3e90d6a1e547ebfe5b2829bc927b8a02251e0a31bab1399241379e73dabd368",
-  "pdf_sha256": "35befd2063bb6dba687a952acdc3062d0b19bef2b7a4754b80046f11e447edf7",
-  "supplement_docx_sha256": "16a35b81e7ae2f496b5afbda35e971c96003f396bfe964382f210e7ac1e4a167",
-  "supplement_pdf_sha256": "c890b12fcee52d163549ead6ed4e8b87a0ac751f85fa8dbd2c81bc95d77e1690",
-  "word_render_sha256": "dd660e01779b40daf0042468b15dce5a3c0ad3d82577aa9a45b002767dc6210e",
-  "supplement_word_render_sha256": "1a7b8a89197ec3ff0a0359f0f4b7089292bfd115fc0692aeee2b860f4994250e",
+  "docx_sha256": "ec453c5329397f1cc4f95d27b8ef22207c14390b31dcfdae3d84140d947118db",
+  "pdf_sha256": "18e8e944bcc06392bfb8449625d18e47e1ed86dc6a81e7754d57cf27c6e30bd2",
+  "supplement_docx_sha256": "872f85ddf8bf3754340cc2acc25a682c78dad9a7dfc9d34ac2bf62fe9586efe0",
+  "supplement_pdf_sha256": "3bb8afe48dea097a143e4780bdc73127f4d12e205b03a9f21bb8478ecba59798",
+  "word_render_sha256": "b29a10f0f9e6de2cfcae2f30d4bbb9761651ac66a2251bed2c9ee815e95facd4",
+  "supplement_word_render_sha256": "13234a9d8963ccd27f949b3b2768cb76db7230e3129400be3c0c62fd93c3a034",
   "latex_log_sha256": {
-    "main": "b98230eba5a596b029683d436d2625a275e068b5800dfa9fbe0b42f0966ffa45",
-    "supplement": "c11bd113d9ddefda61eacd45e23f8826ee316548871a06be7e89f40122bca1e8"
+    "main": "3c697ed3f68c793a8a8df937191e37938ef768ced51923b26021f0c459bc6aed",
+    "supplement": "e6f4f8c2dd82e7635656ecff07d25aed8404a0b4c236bf1388a38a5db5be2456"
   },
   "bibtex_log_sha256": "86558d3a7f166502d3fc44b041be9ec3b3ef457566257d206bb606cf8e0be1f7",
   "compiled_source_sha256": {
-    "main.tex": "17c6ec79f22477b50bf3a0de2c5dd8611faedb45897b3676a45b06cfbd3843a5",
-    "supplement.tex": "bd79a2311030e9deeb47b256b08c92b80391b64fdd5564e3415f2e3ac02546be",
+    "main.tex": "041d088b694f3b186ca2adace7b4058b7520bd1a4d884c84f338ee77bdfa71c3",
+    "supplement.tex": "d6afe9162ef322d8f9240510fb6ba3e88813d1d0d8fe806e6b37f195deb7bf99",
     "references.bib": "bbc4fb35a93ef7ef3fe40f9e88bf72eafcad718394cf3c7fdce946c0df108937",
     "xurl.sty": "5cf09de8dd52b5e77a12145d4987ab4df75a304174d224aa9562eed3dd141ef3"
   },

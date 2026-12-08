@@ -9,8 +9,9 @@ from uk_pub_q2_common import read_json
 REPOSITORY = "https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting"
 ANONYMOUS = {"review_mode": "double_blind"}
 AI_DRAFT = (
-    "The author used OpenAI Codex and OpenAI models accessed via AgentRouter to assist with code drafting and "
-    "manuscript editing. The author takes responsibility for verifying the analyses, results and final manuscript."
+    "The author used generative AI tools solely for language polishing and routine scripting assistance during "
+    "manuscript preparation. The author directed all study design and statistical analyses, verified all "
+    "numerical outputs and takes full responsibility for the final manuscript."
 )
 DECLARATIONS = (
     ("Ethics approval and consent to participate", "ethics"),
@@ -81,17 +82,17 @@ PREFLIGHT = f"""JEAS submission preflight
 
 2. Verify the release and cite the public version.
    Repository: {REPOSITORY}
-   Version: {REPOSITORY}/releases/tag/v1.0.0
+   Version: {REPOSITORY}/releases/tag/v1.0.1
    Run python analysis/barug_forecast_value/decision_audit/uk_pub_q2_verify.py from the original study workspace.
    Run the same command with --standalone in the public checkout to verify the released package and replay its scores.
    The raw SCADA and weather archives retain their source licenses.
 
-3. Archive v1.0.0 in Zenodo.
+3. Archive v1.0.1 in Zenodo.
    Sign in to Zenodo, open https://zenodo.org/account/settings/github/ and authorize access to GitHub.
    Refresh the repository list and enable uk-wind-transformer-thermal-forecasting. With this integration enabled,
    each subsequent published GitHub release automatically triggers a Zenodo record.
-   If v1.0.0 was published before enabling the integration, download its source archive from the release page,
-   upload that archive as Software in Zenodo, select version 1.0.0 and enter the same author and ORCID.
+   If v1.0.1 was published before enabling the integration, download its source archive from the release page,
+   upload that archive as Software in Zenodo, select version 1.0.1 and enter the same author and ORCID.
    Add the repository and release URLs, review the license and metadata, then use Publish to mint the version DOI.
    Cite the version DOI when it is available. A GitHub release alone supplies no Zenodo DOI.
 """

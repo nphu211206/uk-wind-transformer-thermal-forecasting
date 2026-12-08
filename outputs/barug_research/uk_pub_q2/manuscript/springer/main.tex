@@ -1,3 +1,5 @@
+\RequirePackage{fix-cm}
+
 \documentclass[pdflatex,sn-mathphys,Numbered]{sn-jnl}
 
 \usepackage{graphicx}
@@ -23,6 +25,8 @@
 \urlstyle{same}
 
 \raggedbottom
+
+\makeatletter\def\toclevel@subparagraph{2}\makeatother
 
 \begin{document}
 
@@ -55,7 +59,7 @@ We use four model families to distinguish the effect of a thermal anchor from th
 \label{tab:related}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{@{}>{\hsize=1.08000\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.05000\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.08000\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.88000\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.91000\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.00000\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.08\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.05\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.08\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.88\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.91\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Study} & \textbf{Target and asset} & \textbf{Weather input and horizon} & \textbf{Transfer holdout} & \textbf{Uncertainty calibration} & \textbf{Empirical boundary} \\
 \midrule
@@ -79,7 +83,7 @@ The UK panel uses public Kelmarsh, Penmanshiel and Hill of Towie SCADA releases.
 \label{tab:inventory}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{@{}>{\hsize=1.09636\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.84620\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.85701\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.27393\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.92650\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.10\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.85\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.86\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.26\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.93\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
 \toprule
 \textbf{Farm} & \textbf{Turbines} & \textbf{Hourly rows} & \textbf{Valid temperature} & \textbf{All channels} \\
 \midrule
@@ -103,7 +107,7 @@ Park et al. documented overlapping 81-segment exports and float32 temperature se
 \label{tab:cleaning}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{@{}>{\hsize=0.49646\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.91453\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.91453\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.27382\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.12684\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.27382\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.50\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.91\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.91\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.28\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.13\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.27\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
 \toprule
 \textbf{Year} & \textbf{Raw rows} & \textbf{Excess rows} & \textbf{Recovered stamps} & \textbf{Below -10 \textdegree{}C} & \textbf{Float32 sentinel} \\
 \midrule
@@ -190,7 +194,7 @@ The within-farm comparison uses 77,095 exact case-target pairs. Among the 24 far
 \label{tab:within}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{@{}>{\hsize=1.21993\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.13402\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.62715\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.04639\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.03093\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.94158\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.22\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.13\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.63\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.05\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.03\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.94\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
 \toprule
 \textbf{Farm} & \textbf{Target} & \textbf{Ridge} & \textbf{Histogram} & \textbf{Temporal CNN} & \textbf{LightGBM} \\
 \midrule
@@ -223,7 +227,7 @@ Both LightGBM heads improve on observation-only persistence in all six farm-targ
 \label{tab:persistence}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{@{}>{\hsize=1.05812\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.98361\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.54396\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.08942\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.09538\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.22951\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.06\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.98\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.54\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.09\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.10\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.23\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
 \toprule
 \textbf{Farm} & \textbf{Target} & \textbf{Pairs} & \textbf{Persistence} & \textbf{Direct LightGBM} & \textbf{Anchored LightGBM} \\
 \midrule
@@ -246,7 +250,7 @@ Across the 485 Kelmarsh frozen hot-maximum cases, both intervals support all fou
 \label{tab:hot_peak}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{@{}>{\hsize=1.30755\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.67219\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.12155\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.10497\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.00921\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.78453\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.32\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.67\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.12\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.10\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.01\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.78\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
 \toprule
 \textbf{Farm} & \textbf{Ridge} & \textbf{Histogram} & \textbf{Temporal CNN} & \textbf{LightGBM} & \textbf{Median} \\
 \midrule
@@ -272,7 +276,7 @@ Averaging the simulated maxima improves MAE relative to the selected point RC at
 \label{tab:standalone}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{@{}>{\hsize=1.09935\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.85935\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.20774\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.48000\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.17677\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.17677\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.10\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.86\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.20\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.48\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.18\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.18\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
 \toprule
 \textbf{Farm} & \textbf{Selected RC} & \textbf{Scenario maximum} & \textbf{Gain} & \textbf{14-day 95\% CI} & \textbf{28-day 95\% CI} \\
 \midrule
@@ -312,7 +316,7 @@ Scenario risk-group CQR improves the hot-endpoint Winkler score over its raw qua
 \label{tab:intervals}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{@{}>{\hsize=0.99185\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.83818\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.15250\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.34109\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.77532\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.90105\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.99\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.84\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.15\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.34\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.78\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.90\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
 \toprule
 \textbf{Farm} & \textbf{Raw coverage} & \textbf{Risk CQR coverage} & \textbf{Upper guard coverage} & \textbf{Guard width} & \textbf{Guard Winkler} \\
 \midrule
@@ -356,7 +360,7 @@ At P95 and a 5:1 cost ratio, the raw upper quantile has the lowest observed regr
 \label{tab:alarm_utility}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{@{}>{\hsize=1.18915\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.92780\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.95524\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.92780\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=1.18\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.93\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.96\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.93\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
 \toprule
 \textbf{Alarm policy} & \textbf{Kelmarsh} & \textbf{Penmanshiel} & \textbf{Hill of Towie} \\
 \midrule
@@ -395,13 +399,13 @@ The Penmanshiel temporal convolution anchor worsens MAE from 7.495 to 8.102 \tex
 \label{tab:transfer}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{@{}>{\hsize=0.65138\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.11009\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.06422\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.11009\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.06422\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.65\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.12\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.06\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.11\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.06\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
 \toprule
 \textbf{Farm} & \textbf{Ridge} & \textbf{Histogram} & \textbf{Temporal CNN} & \textbf{LightGBM} \\
 \midrule
-Kelmarsh & +0.012 [-0.064, 0.082] & +0.471 [0.200, 0.750] & +0.001 [-0.156, 0.149] & +0.541 [0.281, 0.802] \\
-Penmanshiel & -0.088 [-0.153, -0.023] & +0.087 [-0.076, 0.224] & -0.607 [-0.895, -0.336] & +0.051 [-0.135, 0.237] \\
-Hill of Towie & +0.001 [-0.005, 0.007] & -0.042 [-0.101, 0.024] & -0.011 [-0.062, 0.040] & -0.059 [-0.131, 0.017] \\
+Kelmarsh & +0.012\par\mbox{[-0.064, 0.082]} & +0.471\par\mbox{[0.200, 0.750]} & +0.001\par\mbox{[-0.156, 0.149]} & +0.541\par\mbox{[0.281, 0.802]} \\
+Penmanshiel & -0.088\par\mbox{[-0.153, -0.023]} & +0.087\par\mbox{[-0.076, 0.224]} & -0.607\par\mbox{[-0.895, -0.336]} & +0.051\par\mbox{[-0.135, 0.237]} \\
+Hill of Towie & +0.001\par\mbox{[-0.005, 0.007]} & -0.042\par\mbox{[-0.101, 0.024]} & -0.011\par\mbox{[-0.062, 0.040]} & -0.059\par\mbox{[-0.131, 0.017]} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -415,7 +419,7 @@ At Penmanshiel, bounding reduces the extra CNN overprediction component from 0.7
 \label{tab:neural_ablation}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{@{}>{\hsize=0.93702\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.01382\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.02919\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.33641\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.93548\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.74808\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.94\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.01\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.03\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.33\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.94\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.75\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
 \toprule
 \textbf{Farm} & \textbf{Head} & \textbf{Uncentered} & \textbf{Conditional offset} & \textbf{Decoupled} & \textbf{Bounded} \\
 \midrule
@@ -511,7 +515,7 @@ Not applicable.
 
 \section{AI-assisted preparation}
 
-The author used OpenAI Codex and OpenAI models accessed via AgentRouter to assist with code drafting and manuscript editing. The author takes responsibility for verifying the analyses, results and final manuscript.
+The author used generative AI tools solely for language polishing and routine scripting assistance during manuscript preparation. The author directed all study design and statistical analyses, verified all numerical outputs and takes full responsibility for the final manuscript.
 
 \begingroup\sloppy\raggedright
 

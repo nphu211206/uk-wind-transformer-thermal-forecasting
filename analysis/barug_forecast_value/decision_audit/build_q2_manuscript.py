@@ -135,17 +135,28 @@ def column_layout(block):
     if block.key == "related":
         widths = [1.08, 1.05, 1.08, .88, .91, 1.0]
     total = sum(widths)
-    return [x/total for x in widths], numbers
+    size = len(widths)
+    scaled = [round(size * x / total, 2) for x in widths]
+    widest = max(range(size), key=lambda i: scaled[i])
+    scaled[widest] = round(scaled[widest] + (size - sum(scaled)), 2)
+    return [x / size for x in scaled], numbers
+
+
+def table_cell_tex(block, value):
+    rendered = tex(value)
+    if block.key == "transfer":
+        return re.sub(r" (\[[-0-9., ]+\])", r"\\par\\mbox{\1}", rendered)
+    return rendered
 
 
 def table_tex(block, floating=True):
     widths, numbers = column_layout(block)
     size = len(block.columns)
     spec = "@{}" + "".join(
-        r">{\hsize=" + f"{size*w:.5f}" + r"\hsize\linewidth=\hsize" +
+        r">{\hsize=" + f"{size*w:.2f}" + r"\hsize\linewidth=\hsize" +
         (r"\raggedleft" if num else r"\raggedright") + r"\arraybackslash}X"
         for w, num in zip(widths, numbers)) + "@{}"
-    body = [" & ".join(tex(cell) for cell in row) + r" \\" for row in block.rows]
+    body = [" & ".join(table_cell_tex(block, cell) for cell in row) + r" \\" for row in block.rows]
     head = " & ".join(r"\textbf{" + tex(cell) + "}" for cell in block.columns) + r" \\"
     if floating:
         first = (r"\begin{table}[!htbp]", r"\caption{" + tex(block.caption) + "}",
@@ -183,13 +194,16 @@ def latex_authors(info):
 
 def latex_document(abstract, sections, info):
     body = [
+        r"\RequirePackage{fix-cm}",
         r"\documentclass[pdflatex,sn-mathphys,Numbered]{sn-jnl}",
         r"\usepackage{graphicx}", r"\usepackage{booktabs}", r"\usepackage{tabularx}", r"\usepackage{amsmath}",
         r"\usepackage{manyfoot}", r"\usepackage{xcolor}", r"\usepackage{xurl}",
         r"\providecommand{\burl}[1]{\url{#1}}",
         r"\DeclareMathSizes{12.045}{12}{8}{5}",
         r"\newcommand{\authororcid}[1]{\href{https://orcid.org/#1}{\mbox{\normalfont\small ORCID #1}}}",
-        r"\urlstyle{same}", r"\raggedbottom", r"\begin{document}", r"\title{" + tex(TITLE) + "}",
+        r"\urlstyle{same}", r"\raggedbottom",
+        r"\makeatletter\def\toclevel@subparagraph{2}\makeatother",
+        r"\begin{document}", r"\title{" + tex(TITLE) + "}",
         *latex_authors(info),
         r"\abstract{" + tex(abstract) + "}", r"\keywords{" + tex(", ".join(KEYWORDS)) + "}", r"\maketitle",
     ]
