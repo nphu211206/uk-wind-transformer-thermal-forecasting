@@ -1,0 +1,42 @@
+{
+  "stage": "statistics",
+  "outputs": {
+    "tables/barug_meps_robustness.csv": "cf464dfeba98e81161ed5d588742828fb63252fc6ccaed3cdea31858d5ad8f10",
+    "tables/barug_switching.csv": "785e424b31ce0bdafc81d247d138f7bcb860fa839613e17feed6a3a4e281766c",
+    "tables/cpu_runtime_summary.csv": "dd0b7bbb846dbd93c3b0d57ee5587ddeae124c8ac123e9ce22c3f7e4eafda5da",
+    "tables/diebold_mariano_hac.csv": "7a0bce54237fdd1a26ccbcd95d76f9fd91c61a9f665bec5faa5db072b6de4e0a",
+    "tables/edp_phase_boundary.csv": "f2f3385203e0ec013b8bf54a5ce1521dc654e146821f233341e703c3671d1fc7",
+    "tables/ensemble_contrasts.csv": "e34a9465033cb170c65291b7774368ef12ade7a2748095800f5ce0906a262676",
+    "tables/forcing_attribution.csv": "f774dc042a0bc060c327b1a22daed3da859e3ca3b947a2d23a294f0686362d2d",
+    "tables/interval_conditional_scores.csv": "6b9cba0806f8afe3ffc67add7d3c7c1694de62e53c973c5aa803d8fb22c3f3b8",
+    "tables/interval_paired_scores.csv": "e5543e0051cbfa85998efd0f470c73cfd7d015ae04d774e0665eea34ebffd55e",
+    "tables/model_family_scores.csv": "0b1b3cef400f32e7813c6cd0bc705afa5179f2687075ec3c3c3150e0f127642a",
+    "tables/peak_aggregation.csv": "2f977c52f7e373c57a1ff19f87d4610a3ea86e1a732e86ba5e34fe9aa3be719a",
+    "tables/pretest_tail_thresholds.csv": "78c3d04d209184bd7a3b6fba9c9d80ce4504076c7999340718200a463051361a",
+    "tables/six_hour_ramps.csv": "c415a1239f807716a57f90903d9610795eb687901050c8366ba16c4782e08b0e"
+  },
+  "code": {
+    "uk_pub_q2_common.py": "bd9e48eec4003fbd092bf3138c3ccd49aea93c5720cb3dd3c89cf8ae2940158c",
+    "uk_pub_q2_stats.py": "c0f5d3d7245db8bc8a8f35dfad94a4732e18bd9ada0e5341b06abc5f7503eb90",
+    "uk_rnd_diagnostics.py": "c02d9ab914e117c1a9a78d292420c0ceb60d73c0d86f32205901f59ab35f0347",
+    "uk_rnd_v2_common.py": "5c05eaa96834030a36153bab1f619acff30603e272673297ba28da28e70ca40c"
+  },
+  "inputs": {
+    "edp_common_dates.csv": "a976829ae798b29c1cfbe1927e7ea325b90700cd79831c3c0a06a794c90c41d2",
+    "edp_phase_daily.csv.gz": "f979de7b6b64b398606fb2db1f996f55850a96f4f2c0e8b6ba927c5f0718c462",
+    "frozen_step_summary.csv": "73c7638658d31f204119589ba41aec81b83ee98044446d95cc34fb1dc2cf5253",
+    "meps_cycle_all_clocks_windings.csv": "a6eb0ae84c3fad8eb88e9f98e58461fe220aab6f5fd010ff29295afcde661a61"
+  },
+  "dependencies": {
+    "baseline_inventory.json": "b8c0a06009e5d42afb0dae5eb0d8a2803cebcd906f85806b3be4d13525f6e753",
+    "models_manifest.json": "1b802e9d8cc139f2bd4199ab0169791d64c669218d16aba747c35f9bfb606093"
+  },
+  "design": {
+    "point": "Exact farm-paired keys. Equal months, equal available dates within months, equal turbines within each date.",
+    "bootstrap": "Locked calendar-block code, disjoint 14 and 28 day date blocks, 4000 replicates.",
+    "dm": "Calendar-indexed Bartlett HAC with maximum lags 14 or 28 days. Absolute and squared losses. Holm within scope, loss and lag.",
+    "tails": "Fixed observed-temperature percentiles from pretest labels. Transfer thresholds omit the held unit.",
+    "intervals": "Exact paired eligible cases. Endpoint includes both interval pipelines. Window max has the ordered-path pipeline.",
+    "pinball": "Pinball at nominal lower and upper quantiles. Guard intervals assessed as decisions using the same scores."
+  }
+}

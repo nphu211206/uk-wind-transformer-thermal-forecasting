@@ -1,0 +1,31 @@
+{
+  "stage": "provenance",
+  "outputs": {
+    "tables/kelmarsh_cleaning_by_year.csv": "f46384402292d81ae2d3c2f84383c0b1268948c0511cc4c036c6e1fa5b2df192",
+    "tables/kelmarsh_source_members.csv": "6b62146895de146057b7e7510a85948e1a28c5e33cf2082e286d36844b21e87b",
+    "tables/scada_hourly_coverage.csv": "0fe6d87c34e797bede396fc138b2ded1d4cd05db0a186bf9a877000f68f8e1ef"
+  },
+  "code": {
+    "uk_multiyear_extract.py": "c47026d6a4742f6c57852b409e9099707f82ce568503a5bea1d592626bd6b7bf",
+    "uk_pub_q2_common.py": "bd9e48eec4003fbd092bf3138c3ccd49aea93c5720cb3dd3c89cf8ae2940158c",
+    "uk_pub_q2_provenance.py": "ae5d1efa467e6a919d6767efae07fbd948089d5726d87439c03b50ad5bb23fad",
+    "uk_scada_harmonized.py": "e9b72500b0597ac80b1f356e9cede11b8ab2d4a8c1e8082f9519018c0ba453e2"
+  },
+  "inputs": {
+    "Kelmarsh_SCADA_2021_4456.zip": "9b9aed27db92ede492d83d59083c2d4463d74716746606adcb08b2b3bb393ea6",
+    "Kelmarsh_SCADA_2022_4457.zip": "c897b1178f1a12e18b1b718c9eada52b58775a1345945265014817be3b2be79b",
+    "Kelmarsh_SCADA_2023_5961.zip": "3321f24015551546dfecc6686fa462571c8d3e717ed135b14aa73fcea494afb7",
+    "Kelmarsh_SCADA_2024_5962.zip": "fb82710eb635e2de79d4cf9453c3560a7f0576be41251941f2d4ddfa8a2937df"
+  },
+  "dependencies": {
+    "baseline_inventory.json": "b8c0a06009e5d42afb0dae5eb0d8a2803cebcd906f85806b3be4d13525f6e753"
+  },
+  "design": {
+    "temperature": "Exact Greenbyte transformer temperature channel, 2021 to 2024. Counts are raw rows or unique unit and end stamps as labelled.",
+    "sentinels": "Inclusive [-10, 180] degC bounds. Float32 -273.2 detected to 0.00005 degC for audit. Other channels follow frozen rules.",
+    "duplicates": "Trace counts to locked logs. Report recoverable channel values separately from excess source rows."
+  },
+  "original_source_sha256": {
+    "uk_multiyear_extract.py": "4c2709a7c1b7b775eb04e3919669684159afd33bfb1ee75ddd3ed8c31713a743"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "stage": "sources",
+  "outputs": {
+    "audit/literature_audit.json": "0c0ee242d89e8d2d680faf688398655f0f860a17c1d79b4c7f10c50169b3a2a0",
+    "audit/venue_audit.json": "ca4d5fc1638a6420584950e040b903726e9155d93ee2831a8f7cb978381d4b7d"
+  },
+  "code": {
+    "uk_pub_q2_common.py": "bd9e48eec4003fbd092bf3138c3ccd49aea93c5720cb3dd3c89cf8ae2940158c",
+    "uk_pub_q2_sources.py": "815cf0343034fb061b07f554eb70c8a76fe7581c7cdb01f4b115b276b7053847"
+  },
+  "inputs": {
+    "angus_2026_prob_dtr_arxiv.pdf": "1b6f7aa0bd32039759becc4814fdf2fc43cac6577b3f423bb6f44288533423b6",
+    "angus_2026_prob_dtr_arxiv.txt": "744061f0bd067ed52e02b03896f4e8077f2a1432c2368334ef03c037ceed5a31",
+    "hadzhamolla_2026_neuralode_arxiv.pdf": "1f7d06c46c9d175f8990b32b28661d5d774845cb14513cc19331d1a844b6f841",
+    "hadzhamolla_2026_neuralode_arxiv.txt": "b381b9d73c4aa61129f3fb0832907d6bcf2762b638057d89955b8e13385a5795",
+    "jeas_2026_wind_pinn.pdf": "32ef782a499e81dbe48c7d098616ffc48e5b9ad60ebe113b23cdd20a07219f3e",
+    "jeas_2026_wind_pinn.txt": "8c5ae0040962a1f36196bbf562890e086bd7d30abc9f8ce7c474442151f7fb66",
+    "jeas_2026_wind_xgb.pdf": "1ea533259b18bfd616ca163595cb3d10965746091f1a022bce5ec055945bdda5",
+    "jeas_2026_wind_xgb.txt": "845666999822842ea225b7e72bcee8e4bc0ca7dc15dc36b11c813c9fb85013be",
+    "park_2026_kelmarsh_wes.pdf": "6bd6bc651b156da7672618374de785b7ba0c92656f0284b3900b726d8e80fe6c",
+    "park_2026_kelmarsh_wes.txt": "212343e0669112293457ece3d02b5d4aaa199ca551fee83293ecf62c8495c83b",
+    "sample_JEAS.pdf": "0c59f025de495f0faf6ef25143fe972e47d6c73e91b99c34af3a7cfa56fbdf5b",
+    "sensors_2026_pgragt_penmanshiel.html": "3a01d1106e353ed84eb1e101202b8b4af84aa1606b68402042fc0763c735c356",
+    "sensors_2026_pgragt_penmanshiel.txt": "54ce29537dad22cb9872d2f85ba3c729f9285b40180c64de35d609a63ffbc008",
+    "tembo_2025_topoil_arxiv.pdf": "93a37aaac9432ce5059fbb1e320b36a925806f538a82b6bc64320febddddd274",
+    "tembo_2025_topoil_arxiv.txt": "97a0d4d6f403b99b7bcb826af7695207cc95882b1b4a8ba112f7bac55718e16e",
+    "tir_mstla_2026_topoil.pdf": "00141ab40f79f020bc1f7cd449a5561d37f634807c36584a0c83cbf14de6f9c9",
+    "tir_mstla_2026_topoil.txt": "c6095e5daa518afafeb3ea94ec5fc1956e9c169d3ffe4103720c57b7befd301a",
+    "wes_2026_154_wind_predictability.pdf": "fcfa9bded08a5138ec01d95e02221939597bb2ed29160becd5e2db066dae1f81",
+    "wes_2026_154_wind_predictability.txt": "ed4562dcb9ba87b925da1b0269f2ce9dcac870f5984025d51bb98da2547354c3",
+    "wpbench_2026_arxiv.pdf": "0312e8412e13897bda525171f41cc3b06067399378eaccbefc4f6d87e377480a",
+    "wpbench_2026_arxiv.txt": "8a1a20309cb61b893cd1afe924057ee9d291086bcac567375688025d466db5f5"
+  },
+  "dependencies": {
+    "baseline_inventory.json": "b8c0a06009e5d42afb0dae5eb0d8a2803cebcd906f85806b3be4d13525f6e753"
+  },
+  "design": {
+    "fee": "Publisher policy and DOAJ records when readable. Unconfirmed routes remain explicitly unconfirmed."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "stage": "editor_audit",
+  "outputs": {
+    "tables/hot_episode_forecasts.csv": "35d4c185b6cd223f9e8ab13223bb1b8c280fd4840ca10d9037ce3af065f577d2",
+    "tables/peak_bias_calibration_folds.csv": "6bdb128a048d460df9152ecc9aebd8815725423f5514fbb74a4104e34fe1e667",
+    "tables/peak_bias_controls.csv": "02cf90512fc51d03c7199de21906861f2cd9b811b426f1a6a6a236213abe0056",
+    "tables/penmanshiel_transfer_loss_components.csv": "9454ec78f082547ddf190dba3cd0e3d25d84b9f64ed3a740c9f8712fc28dd761",
+    "tables/point_persistence_controls.csv": "24e1f4eb8dce45820ed6180c9ee32d164b0170f315c01e870ab6d33f52a491f2"
+  },
+  "code": {
+    "uk_pub_q2_common.py": "bd9e48eec4003fbd092bf3138c3ccd49aea93c5720cb3dd3c89cf8ae2940158c",
+    "uk_pub_q2_editor_audit.py": "14bbe2bf41621a3445af004c45db9766a381498d6d873b7396cdfe2cf49eb6c5",
+    "uk_pub_q2_stats.py": "c0f5d3d7245db8bc8a8f35dfad94a4732e18bd9ada0e5341b06abc5f7503eb90"
+  },
+  "inputs": {},
+  "dependencies": {
+    "baseline_inventory.json": "b8c0a06009e5d42afb0dae5eb0d8a2803cebcd906f85806b3be4d13525f6e753",
+    "models_manifest.json": "1b802e9d8cc139f2bd4199ab0169791d64c669218d16aba747c35f9bfb606093",
+    "statistics_manifest.json": "ce9520ab70fc51f252eaf5532cb3780e4c2a4c57b84975d1858454b19e90f67f"
+  },
+  "design": {
+    "diagnosis": "Paired endpoint losses reconstructed with the original equal-month score.",
+    "examples": "Hottest observed endpoint with an active guard in a full 15-case date window at each farm. Retrospective illustration.",
+    "persistence": "Repeat the last temperature or, for maxima, the past 24 hourly values known at issue. Exact frozen within-farm cases.",
+    "peak_bias": "One median residual per estimator and site. Monthly fits use 365 days of issued cases with labels matured strictly before the cutoff and at least 90 distinct issue dates. Both raw and corrected contrasts use the same eligible keys."
+  }
+}

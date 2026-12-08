@@ -1,0 +1,73 @@
+farm,family,reference_arm,candidate_arm,loss,hac_days,dm,p_value,p_holm
+kelmarsh,Dense neural head,direct,uncentered,absolute,28,0.7044342340085301,0.4811623928054558,1.0
+kelmarsh,Dense neural head,direct,uncentered,squared,28,0.725045344790904,0.4684242126556648,1.0
+kelmarsh,Dense neural head,direct,pooled_offset,absolute,28,0.7044342340085301,0.4811623928054558,1.0
+kelmarsh,Dense neural head,direct,pooled_offset,squared,28,0.725045344790904,0.4684242126556648,1.0
+kelmarsh,Dense neural head,direct,conditional_offset,absolute,28,0.5950642709383376,0.551800510334435,1.0
+kelmarsh,Dense neural head,direct,conditional_offset,squared,28,0.6522982615734854,0.5142087813004775,1.0
+kelmarsh,Dense neural head,direct,decoupled,absolute,28,0.21998989472458338,0.8258790247767814,1.0
+kelmarsh,Dense neural head,direct,decoupled,squared,28,0.6180163689963368,0.5365645484986853,1.0
+kelmarsh,Dense neural head,direct,bounded,absolute,28,0.0899063348619127,0.9283616470503553,1.0
+kelmarsh,Dense neural head,direct,bounded,squared,28,0.2581080279084542,0.7963235360755176,1.0
+kelmarsh,Dense neural head,uncentered,pooled_offset,absolute,28,0.0,1.0,1.0
+kelmarsh,Dense neural head,uncentered,pooled_offset,squared,28,0.0,1.0,1.0
+kelmarsh,Dense neural head,uncentered,conditional_offset,absolute,28,-0.532402955581773,0.5944469385847465,1.0
+kelmarsh,Dense neural head,uncentered,conditional_offset,squared,28,-0.5050569136064719,0.6135188624983534,1.0
+kelmarsh,Dense neural head,uncentered,decoupled,absolute,28,-1.4933372836246999,0.1353489207628832,1.0
+kelmarsh,Dense neural head,uncentered,decoupled,squared,28,-0.2502754493257156,0.8023743410269324,1.0
+kelmarsh,Dense neural head,uncentered,bounded,absolute,28,-2.0814356471806774,0.03739404867858242,0.9348512169645604
+kelmarsh,Dense neural head,uncentered,bounded,squared,28,-1.7372584329847667,0.08234156501482062,1.0
+kelmarsh,TemporalConvNet,direct,uncentered,absolute,28,0.015606516203476504,0.9875483071380451,1.0
+kelmarsh,TemporalConvNet,direct,uncentered,squared,28,-0.8588296622454352,0.3904345000062125,1.0
+kelmarsh,TemporalConvNet,direct,pooled_offset,absolute,28,0.015606516203476504,0.9875483071380451,1.0
+kelmarsh,TemporalConvNet,direct,pooled_offset,squared,28,-0.8588296622454352,0.3904345000062125,1.0
+kelmarsh,TemporalConvNet,direct,conditional_offset,absolute,28,-0.06912924902690651,0.9448867393558776,1.0
+kelmarsh,TemporalConvNet,direct,conditional_offset,squared,28,-0.9518019974028874,0.3411974088752049,1.0
+kelmarsh,TemporalConvNet,direct,decoupled,absolute,28,-0.47069786279993897,0.6378565108326912,1.0
+kelmarsh,TemporalConvNet,direct,decoupled,squared,28,-0.933795339589621,0.35040947397940925,1.0
+kelmarsh,TemporalConvNet,direct,bounded,absolute,28,-1.1396567718367718,0.2544293233021582,1.0
+kelmarsh,TemporalConvNet,direct,bounded,squared,28,-1.6385166718386581,0.10131395911642539,1.0
+kelmarsh,TemporalConvNet,uncentered,pooled_offset,absolute,28,0.0,1.0,1.0
+kelmarsh,TemporalConvNet,uncentered,pooled_offset,squared,28,0.0,1.0,1.0
+kelmarsh,TemporalConvNet,uncentered,conditional_offset,absolute,28,-0.7242948568013126,0.4688847338625274,1.0
+kelmarsh,TemporalConvNet,uncentered,conditional_offset,squared,28,-0.46671056112336967,0.6407069727057637,1.0
+kelmarsh,TemporalConvNet,uncentered,decoupled,absolute,28,-1.241307840828503,0.2144920492651068,1.0
+kelmarsh,TemporalConvNet,uncentered,decoupled,squared,28,-0.27578079549777573,0.7827164348938032,1.0
+kelmarsh,TemporalConvNet,uncentered,bounded,absolute,28,-2.36846492473556,0.017862073974149063,0.4644139233278756
+kelmarsh,TemporalConvNet,uncentered,bounded,squared,28,-1.4592777021480772,0.14448868996415146,1.0
+penmanshiel,Dense neural head,direct,uncentered,absolute,28,-3.5010961101922957,0.00046334871069061013,0.013900461320718304
+penmanshiel,Dense neural head,direct,uncentered,squared,28,-2.0141738745259437,0.043991281584344226,1.0
+penmanshiel,Dense neural head,direct,pooled_offset,absolute,28,-3.5010961101922957,0.00046334871069061013,0.013900461320718304
+penmanshiel,Dense neural head,direct,pooled_offset,squared,28,-2.0141738745259437,0.043991281584344226,1.0
+penmanshiel,Dense neural head,direct,conditional_offset,absolute,28,-3.3505523129272303,0.0008065057418297891,0.022582160771234094
+penmanshiel,Dense neural head,direct,conditional_offset,squared,28,-1.8709004728869765,0.06135887746893007,1.0
+penmanshiel,Dense neural head,direct,decoupled,absolute,28,-4.205334182702806,2.6069666444052543e-05,0.0008081596597656288
+penmanshiel,Dense neural head,direct,decoupled,squared,28,-2.165558988439105,0.030344903169812417,0.9406919982641849
+penmanshiel,Dense neural head,direct,bounded,absolute,28,-3.3483467836813605,0.0008129521774438611,0.022582160771234094
+penmanshiel,Dense neural head,direct,bounded,squared,28,-1.1497595694602432,0.25024291170130053,1.0
+penmanshiel,Dense neural head,uncentered,pooled_offset,absolute,28,0.0,1.0,1.0
+penmanshiel,Dense neural head,uncentered,pooled_offset,squared,28,0.0,1.0,1.0
+penmanshiel,Dense neural head,uncentered,conditional_offset,absolute,28,1.9770214729320539,0.04803920304939571,1.0
+penmanshiel,Dense neural head,uncentered,conditional_offset,squared,28,1.7978696236076936,0.07219767087073767,1.0
+penmanshiel,Dense neural head,uncentered,decoupled,absolute,28,-0.713582871779026,0.4754851520076522,1.0
+penmanshiel,Dense neural head,uncentered,decoupled,squared,28,0.06255357538024112,0.950121998452914,1.0
+penmanshiel,Dense neural head,uncentered,bounded,absolute,28,1.705072530408408,0.08818089806400516,1.0
+penmanshiel,Dense neural head,uncentered,bounded,squared,28,1.887018947050217,0.05915777727888226,1.0
+penmanshiel,TemporalConvNet,direct,uncentered,absolute,28,-4.407117101574619,1.047555598700956e-05,0.0003456933475713155
+penmanshiel,TemporalConvNet,direct,uncentered,squared,28,-2.938779435333654,0.0032950747509424136,0.10873746678109965
+penmanshiel,TemporalConvNet,direct,pooled_offset,absolute,28,-4.407117101574619,1.047555598700956e-05,0.0003456933475713155
+penmanshiel,TemporalConvNet,direct,pooled_offset,squared,28,-2.938779435333654,0.0032950747509424136,0.10873746678109965
+penmanshiel,TemporalConvNet,direct,conditional_offset,absolute,28,-4.803665117160076,1.5578730461152888e-06,5.60834296601504e-05
+penmanshiel,TemporalConvNet,direct,conditional_offset,squared,28,-3.189109006469738,0.0014271205190420203,0.05034782998807745
+penmanshiel,TemporalConvNet,direct,decoupled,absolute,28,-4.626946362496122,3.7109657128466766e-06,0.00012988379994963368
+penmanshiel,TemporalConvNet,direct,decoupled,squared,28,-3.1949499676049853,0.0013985508330021513,0.05034782998807745
+penmanshiel,TemporalConvNet,direct,bounded,absolute,28,-4.609789675681471,4.030765437977305e-06,0.0001370460248912284
+penmanshiel,TemporalConvNet,direct,bounded,squared,28,-3.1239421145602235,0.0017844555838266033,0.06067148985010451
+penmanshiel,TemporalConvNet,uncentered,pooled_offset,absolute,28,0.0,1.0,1.0
+penmanshiel,TemporalConvNet,uncentered,pooled_offset,squared,28,0.0,1.0,1.0
+penmanshiel,TemporalConvNet,uncentered,conditional_offset,absolute,28,0.542173682055273,0.5876988636459115,1.0
+penmanshiel,TemporalConvNet,uncentered,conditional_offset,squared,28,0.23205128797098515,0.8164981787614811,1.0
+penmanshiel,TemporalConvNet,uncentered,decoupled,absolute,28,-1.2805800158174303,0.20034122304215196,1.0
+penmanshiel,TemporalConvNet,uncentered,decoupled,squared,28,-1.9601287678283514,0.04998074156862123,1.0
+penmanshiel,TemporalConvNet,uncentered,bounded,absolute,28,1.766863857313181,0.07725103120638706,1.0
+penmanshiel,TemporalConvNet,uncentered,bounded,squared,28,1.4624367808219745,0.14362155651621986,1.0

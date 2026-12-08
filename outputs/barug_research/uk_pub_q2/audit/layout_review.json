@@ -1,0 +1,192 @@
+{
+  "docx_sha256": "e3e90d6a1e547ebfe5b2829bc927b8a02251e0a31bab1399241379e73dabd368",
+  "pdf_sha256": "35befd2063bb6dba687a952acdc3062d0b19bef2b7a4754b80046f11e447edf7",
+  "supplement_docx_sha256": "16a35b81e7ae2f496b5afbda35e971c96003f396bfe964382f210e7ac1e4a167",
+  "supplement_pdf_sha256": "c890b12fcee52d163549ead6ed4e8b87a0ac751f85fa8dbd2c81bc95d77e1690",
+  "word_render_sha256": "dd660e01779b40daf0042468b15dce5a3c0ad3d82577aa9a45b002767dc6210e",
+  "supplement_word_render_sha256": "1a7b8a89197ec3ff0a0359f0f4b7089292bfd115fc0692aeee2b860f4994250e",
+  "latex_log_sha256": {
+    "main": "b98230eba5a596b029683d436d2625a275e068b5800dfa9fbe0b42f0966ffa45",
+    "supplement": "c11bd113d9ddefda61eacd45e23f8826ee316548871a06be7e89f40122bca1e8"
+  },
+  "bibtex_log_sha256": "86558d3a7f166502d3fc44b041be9ec3b3ef457566257d206bb606cf8e0be1f7",
+  "compiled_source_sha256": {
+    "main.tex": "17c6ec79f22477b50bf3a0de2c5dd8611faedb45897b3676a45b06cfbd3843a5",
+    "supplement.tex": "bd79a2311030e9deeb47b256b08c92b80391b64fdd5564e3415f2e3ac02546be",
+    "references.bib": "bbc4fb35a93ef7ef3fe40f9e88bf72eafcad718394cf3c7fdce946c0df108937",
+    "xurl.sty": "5cf09de8dd52b5e77a12145d4987ab4df75a304174d224aa9562eed3dd141ef3"
+  },
+  "word_pages": 25,
+  "pdf_pages": 19,
+  "supplement_word_pages": 71,
+  "supplement_pdf_pages": 71,
+  "word_all_pages_reviewed": true,
+  "pdf_all_pages_reviewed": true,
+  "supplement_word_all_pages_reviewed": true,
+  "supplement_pdf_all_pages_reviewed": true,
+  "figures_reviewed": true,
+  "figures": 8,
+  "checks": {
+    "main_pdf": {
+      "pages": 19,
+      "rasterized": 19,
+      "compared_table_numbers": 254,
+      "compared_numeric_cells": 204,
+      "per_table": [
+        {
+          "table": "related",
+          "compared_numeric_cells": 13,
+          "compared_table_numbers": 13,
+          "numeric_cells_sha256": "0c638f53b2ceb5772d85c9a751d0fdbb3ed32a54b4563f72a04e849e679d003d"
+        },
+        {
+          "table": "inventory",
+          "compared_numeric_cells": 12,
+          "compared_table_numbers": 12,
+          "numeric_cells_sha256": "17f4d7b3500d55045653e1daa1fd2a8b0fa5d53e5acd6cc491ade0e337fdb927"
+        },
+        {
+          "table": "cleaning",
+          "compared_numeric_cells": 26,
+          "compared_table_numbers": 26,
+          "numeric_cells_sha256": "fcef98c75571f08258a3a48e54f90ac873ada9a9c1b6b6522d1950a33e345939"
+        },
+        {
+          "table": "within",
+          "compared_numeric_cells": 30,
+          "compared_table_numbers": 30,
+          "numeric_cells_sha256": "fcc3cea0a0b40ce60e0a98581445fb25cb3503c36523bea98382c148cd5527ce"
+        },
+        {
+          "table": "persistence",
+          "compared_numeric_cells": 30,
+          "compared_table_numbers": 30,
+          "numeric_cells_sha256": "19064bed63db498319bee38ade2bd9a832e1dd6eb403f4fb4b3f4d090796db8b"
+        },
+        {
+          "table": "hot_peak",
+          "compared_numeric_cells": 15,
+          "compared_table_numbers": 15,
+          "numeric_cells_sha256": "bff4d4a0b9db485332a9b2df100fa32864fbddae4b6431f8f56a2b9bf2ee7cca"
+        },
+        {
+          "table": "standalone",
+          "compared_numeric_cells": 17,
+          "compared_table_numbers": 25,
+          "numeric_cells_sha256": "b408a46e93e96d710579b545fd57914668672e3356405114fa49985dd7deb8dd"
+        },
+        {
+          "table": "intervals",
+          "compared_numeric_cells": 15,
+          "compared_table_numbers": 15,
+          "numeric_cells_sha256": "5be2f7a3ebe895124d3ab2067ae925e077e4e615fe2a5821799f4a25208ae4bb"
+        },
+        {
+          "table": "alarm_utility",
+          "compared_numeric_cells": 18,
+          "compared_table_numbers": 36,
+          "numeric_cells_sha256": "47668c79c5fff60c66d178807271b6c122941f8b9dbe1ab695a53be83d08ebcb"
+        },
+        {
+          "table": "transfer",
+          "compared_numeric_cells": 12,
+          "compared_table_numbers": 36,
+          "numeric_cells_sha256": "89b790059b438787b99bbd157a9eb6790d982fa53e72906613f387cf8f2f8b61"
+        },
+        {
+          "table": "neural_ablation",
+          "compared_numeric_cells": 16,
+          "compared_table_numbers": 16,
+          "numeric_cells_sha256": "7cda1ce8799075301d9a8370f5bde9b29323440537e35debad20838ef4c0bc6f"
+        }
+      ]
+    },
+    "main_word": {
+      "pages": 25,
+      "rasterized": 25,
+      "compared_table_numbers": 254,
+      "compared_numeric_cells": 204,
+      "per_table": [
+        {
+          "table": "related",
+          "compared_numeric_cells": 13,
+          "compared_table_numbers": 13,
+          "numeric_cells_sha256": "0c638f53b2ceb5772d85c9a751d0fdbb3ed32a54b4563f72a04e849e679d003d"
+        },
+        {
+          "table": "inventory",
+          "compared_numeric_cells": 12,
+          "compared_table_numbers": 12,
+          "numeric_cells_sha256": "17f4d7b3500d55045653e1daa1fd2a8b0fa5d53e5acd6cc491ade0e337fdb927"
+        },
+        {
+          "table": "cleaning",
+          "compared_numeric_cells": 26,
+          "compared_table_numbers": 26,
+          "numeric_cells_sha256": "fcef98c75571f08258a3a48e54f90ac873ada9a9c1b6b6522d1950a33e345939"
+        },
+        {
+          "table": "within",
+          "compared_numeric_cells": 30,
+          "compared_table_numbers": 30,
+          "numeric_cells_sha256": "fcc3cea0a0b40ce60e0a98581445fb25cb3503c36523bea98382c148cd5527ce"
+        },
+        {
+          "table": "persistence",
+          "compared_numeric_cells": 30,
+          "compared_table_numbers": 30,
+          "numeric_cells_sha256": "19064bed63db498319bee38ade2bd9a832e1dd6eb403f4fb4b3f4d090796db8b"
+        },
+        {
+          "table": "hot_peak",
+          "compared_numeric_cells": 15,
+          "compared_table_numbers": 15,
+          "numeric_cells_sha256": "bff4d4a0b9db485332a9b2df100fa32864fbddae4b6431f8f56a2b9bf2ee7cca"
+        },
+        {
+          "table": "standalone",
+          "compared_numeric_cells": 17,
+          "compared_table_numbers": 25,
+          "numeric_cells_sha256": "b408a46e93e96d710579b545fd57914668672e3356405114fa49985dd7deb8dd"
+        },
+        {
+          "table": "intervals",
+          "compared_numeric_cells": 15,
+          "compared_table_numbers": 15,
+          "numeric_cells_sha256": "5be2f7a3ebe895124d3ab2067ae925e077e4e615fe2a5821799f4a25208ae4bb"
+        },
+        {
+          "table": "alarm_utility",
+          "compared_numeric_cells": 18,
+          "compared_table_numbers": 36,
+          "numeric_cells_sha256": "47668c79c5fff60c66d178807271b6c122941f8b9dbe1ab695a53be83d08ebcb"
+        },
+        {
+          "table": "transfer",
+          "compared_numeric_cells": 12,
+          "compared_table_numbers": 36,
+          "numeric_cells_sha256": "89b790059b438787b99bbd157a9eb6790d982fa53e72906613f387cf8f2f8b61"
+        },
+        {
+          "table": "neural_ablation",
+          "compared_numeric_cells": 16,
+          "compared_table_numbers": 16,
+          "numeric_cells_sha256": "7cda1ce8799075301d9a8370f5bde9b29323440537e35debad20838ef4c0bc6f"
+        }
+      ]
+    },
+    "supplement_pdf": {
+      "pages": 71,
+      "rasterized": 71,
+      "compared_table_numbers": 14566
+    },
+    "supplement_word": {
+      "pages": 71,
+      "rasterized": 71,
+      "compared_table_numbers": 14566
+    }
+  },
+  "word_engine": "Microsoft Word fixed-format export",
+  "pdf_engine": "Tectonic XeTeX and BibTeX",
+  "review_method": "All pages rasterized and visually reviewed in groups. Main table numeric values matched by rendered cell. Supplement numeric values matched per page."
+}

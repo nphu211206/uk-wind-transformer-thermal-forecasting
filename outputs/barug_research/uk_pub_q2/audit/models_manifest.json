@@ -1,0 +1,45 @@
+{
+  "stage": "models",
+  "outputs": {
+    "tables/model_predictions.parquet": "7537c07caaf5e3380fac6b0ad16c503086ca01b15e04f3935cc3c068ea8bda3d",
+    "tables/readout_folds_and_timing.csv": "4c0a58a285da151e2d4b1b98d36b0d7b14b3502e62574e7fb5339b29d6ce391a"
+  },
+  "code": {
+    "uk_pub_q2_common.py": "bd9e48eec4003fbd092bf3138c3ccd49aea93c5720cb3dd3c89cf8ae2940158c",
+    "uk_pub_q2_models.py": "6aafb10fb29e0e226be11a0224c83dbfcd6dff58d8ec4185823172567ecb1ca1",
+    "uk_rnd_v3_readout_parallel.py": "ae7c262e855e3235494af9d8a1f4adc7527ad0d66216b378966602407606c97b",
+    "uk_rnd_v3_readouts.py": "16a03bdd02bc9a2deda1f3418d1d50d363f868a0e26e762307342fe44c439a76",
+    "uk_rnd_v3_transfer.py": "6f62ba9dae0c8d057c450d218f213ed4667ce122156fe7a02e08925e830e3d9f"
+  },
+  "inputs": {},
+  "dependencies": {
+    "baseline_inventory.json": "b8c0a06009e5d42afb0dae5eb0d8a2803cebcd906f85806b3be4d13525f6e753"
+  },
+  "design": {
+    "ridge_alpha": 64,
+    "hgb": {
+      "loss": "absolute_error",
+      "max_iter": 120,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 30,
+      "l2_regularization": 10.0,
+      "learning_rate": 0.075,
+      "early_stopping": false,
+      "random_state": 73
+    },
+    "temporal_seeds": [
+      73,
+      101
+    ],
+    "epochs": 14,
+    "batch_size": 512,
+    "workers": 8,
+    "clock": "12 UTC, exact locked common issue/target cases",
+    "fits": "Expanding quarterly within-farm and annual held-turbine fits. All labels must mature before cutoff.",
+    "scope": "Held unit allowed issue-time local measurements and current service. All its target labels excluded.",
+    "predictors": "Same issued features and scenario summaries in each matched pair. Temporal CNN additionally reshapes ordered ambient, hub wind and heat features.",
+    "support": "Shared prior 0.2 to 99.8 percent support of temperature change expanded by 4 degC on each side.",
+    "ensemble": "Fixed median across the three nonlinear families, separately for direct and anchored. No trained ensemble weights.",
+    "timing": "Single-threaded model fit and median of five warm batched prediction timings, normalized by issue count. Excludes feature assembly and upstream weather/current services."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "stage": "held_extension",
+  "outputs": {
+    "tables/held_extension_dm.csv": "d445e563d88b903b8f33f3432baa7d46c0baa2c1a6ec000c483d785b52d4f3dc",
+    "tables/held_extension_folds.csv": "308255b8530c0be8f7e0ce160b3a28796753c591211f6bc0df75d760608a6887",
+    "tables/held_extension_predictions.parquet": "79380f98b728688b216bf22899b13ae471733db59c474c05f0251a2676992747",
+    "tables/held_extension_scores.csv": "1b607334c713c3f2eb02bfae72e7dc7b162264a21cb91b54ff4a04d2229f6155",
+    "tables/held_extension_tails.csv": "b30734d01d2d66d1d0fbac3ecefcbab714c4659135fd34f1891720d4f704f415"
+  },
+  "code": {
+    "uk_pub_q2_common.py": "bd9e48eec4003fbd092bf3138c3ccd49aea93c5720cb3dd3c89cf8ae2940158c",
+    "uk_pub_q2_held.py": "e833f1704da4c93ea8260aba5440864318af90268b744b63c334a6cd6f33087f",
+    "uk_pub_q2_models.py": "6aafb10fb29e0e226be11a0224c83dbfcd6dff58d8ec4185823172567ecb1ca1",
+    "uk_pub_q2_stats.py": "c0f5d3d7245db8bc8a8f35dfad94a4732e18bd9ada0e5341b06abc5f7503eb90",
+    "uk_rnd_v2_thermal.py": "a0b7c333472a53e2f27f7563e682ad69570ce5221f5195a8bbf50d5840510908",
+    "uk_rnd_v3_states.py": "7bd99934f069d02cff67d84f01d214e0b3f2fa07d5202243cded2073e7a09237",
+    "uk_rnd_v3_transfer.py": "6f62ba9dae0c8d057c450d218f213ed4667ce122156fe7a02e08925e830e3d9f"
+  },
+  "inputs": {},
+  "dependencies": {
+    "baseline_inventory.json": "b8c0a06009e5d42afb0dae5eb0d8a2803cebcd906f85806b3be4d13525f6e753",
+    "models_manifest.json": "1b802e9d8cc139f2bd4199ab0169791d64c669218d16aba747c35f9bfb606093",
+    "statistics_manifest.json": "ce9520ab70fc51f252eaf5532cb3780e4c2a4c57b84975d1858454b19e90f67f"
+  },
+  "design": {
+    "peak": "Exact intersection of strict endpoint keys and frozen common window maxima.",
+    "endpoint": "Exact frozen held endpoints. Dense head flattens the already issued sequences.",
+    "thermal": "Legacy median and quarterly pooled coefficients exclude the held turbine.",
+    "neural": "Two 14-epoch seeds with the same absolute loss and optimizer as the temporal comparison.",
+    "peak_heads": "Fixed Ridge and histogram-boosting settings from the principal benchmark.",
+    "inference": "Exploratory extension. Holm corrections are within the extension, by loss and lag."
+  }
+}

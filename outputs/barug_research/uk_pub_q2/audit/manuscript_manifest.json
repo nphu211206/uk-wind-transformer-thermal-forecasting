@@ -1,0 +1,54 @@
+{
+  "stage": "manuscript",
+  "outputs": {
+    "manuscript/author_metadata.json": "bc7009e6d0020a24c6738875fa9fb1e59c361fcfbc10c654fd70e38803664ee6",
+    "manuscript/author_metadata_template.json": "abeee6fc7471efc2359be8d49e725d7075e85bd123d9bcdff0887fcc9f42229f",
+    "manuscript/springer/figures/figure_1_model_families.pdf": "2534f43c53e9257c69851cd266c71c669763c35537282f59b0ffeeffba13b0bc",
+    "manuscript/springer/figures/figure_2_mechanisms.pdf": "b49cf3977110e367c70e43eafc2b7dda48504093ffe1de4ee7e521e6f4f6fe87",
+    "manuscript/springer/figures/figure_3_operations.pdf": "39cabfb05a95b20083345798a8db0f4d2253f16c123b9037cd189d57de494dcc",
+    "manuscript/springer/figures/figure_4_held_turbine.pdf": "ae9134369e68038f194d830c8785e2ec9dcc7ce19999717b5a2e78c2ddd41aac",
+    "manuscript/springer/figures/figure_5_cross_asset.pdf": "0dfe39ba5c4d21031bff81daf7edce1f4195fa860a7b28851d33dde925cc288c",
+    "manuscript/springer/figures/figure_excursion_utility.pdf": "a14d09a6130bfd89e979d678eb22f951e204f98495000fda05aa69e83d498955",
+    "manuscript/springer/figures/figure_hot_episodes.pdf": "505d79ef17935fafe9e9b4713dec7949662a30fa1b02353dd5249d0ebea04f37",
+    "manuscript/springer/figures/figure_protocol.pdf": "cb5b7b50a4d55eb6be933a3af058e940887cb5462a5c5c7660706bbf3e39d35a",
+    "manuscript/springer/main.tex": "17c6ec79f22477b50bf3a0de2c5dd8611faedb45897b3676a45b06cfbd3843a5",
+    "manuscript/springer/references.bib": "bbc4fb35a93ef7ef3fe40f9e88bf72eafcad718394cf3c7fdce946c0df108937",
+    "manuscript/springer/sn-jnl.cls": "ed4f898dd57699c3e52b20ed11d6e866c6c9779a99898b7dad9f71c5d9e34c36",
+    "manuscript/springer/sn-mathphys.bst": "9f54bd1e93035022a5a6cfe0d5e0a2b0aedcb762079d3e487befa2bf2ecd1db8",
+    "manuscript/springer/supplement.tex": "bd79a2311030e9deeb47b256b08c92b80391b64fdd5564e3415f2e3ac02546be",
+    "manuscript/springer/xurl-LICENSE.txt": "43d3c8a85bdc7949ee1ab0ddcd46455d12d47b50349b58a5d71a660656f2badd",
+    "manuscript/springer/xurl.sty": "5cf09de8dd52b5e77a12145d4987ab4df75a304174d224aa9562eed3dd141ef3",
+    "manuscript/submission_preflight.txt": "c3da9d22fd95ec3af8570d2eaa87165efea31f1865c966715e9c698fc8829e70",
+    "manuscript/supplement.docx": "16a35b81e7ae2f496b5afbda35e971c96003f396bfe964382f210e7ac1e4a167",
+    "manuscript/transformer_temperature.docx": "e3e90d6a1e547ebfe5b2829bc927b8a02251e0a31bab1399241379e73dabd368"
+  },
+  "code": {
+    "build_q2_manuscript.py": "3a40e1195b21a37d11ebe2f96b63caf885b01f663a05c5dee38a6dd5740b470a",
+    "uk_pub_q2_article.py": "eed10290374f5d445885fda1af84266524c80c4f33530ad14ea84faebd77c52e",
+    "uk_pub_q2_common.py": "bd9e48eec4003fbd092bf3138c3ccd49aea93c5720cb3dd3c89cf8ae2940158c",
+    "uk_pub_q2_submission.py": "b135a002141aa66ff600484eec73941bf59e0cb3a582615875ca97c9afee241d",
+    "uk_pub_q2_supplement.py": "3a82353e3414fa1a03d7b6119288ca2fcd87708be185b3160c50bea5aa799af8"
+  },
+  "inputs": {
+    "sn-jnl.cls": "ed4f898dd57699c3e52b20ed11d6e866c6c9779a99898b7dad9f71c5d9e34c36",
+    "sn-mathphys.bst": "9f54bd1e93035022a5a6cfe0d5e0a2b0aedcb762079d3e487befa2bf2ecd1db8",
+    "xurl-LICENSE.txt": "43d3c8a85bdc7949ee1ab0ddcd46455d12d47b50349b58a5d71a660656f2badd",
+    "xurl.sty": "5cf09de8dd52b5e77a12145d4987ab4df75a304174d224aa9562eed3dd141ef3"
+  },
+  "dependencies": {
+    "baseline_inventory.json": "b8c0a06009e5d42afb0dae5eb0d8a2803cebcd906f85806b3be4d13525f6e753",
+    "statistics_manifest.json": "ce9520ab70fc51f252eaf5532cb3780e4c2a4c57b84975d1858454b19e90f67f",
+    "figures_manifest.json": "adc432b8aa5dd4cca7ec9f11d3dbfcf8d0c3c05d8d7a13ebd0e7d09b4fe63922",
+    "sources_manifest.json": "d0775af938e3fdbaeea42c293437f5b9be2cca3a98d48d3e5729a2e7fc44ffd0",
+    "provenance_manifest.json": "b33ea51938fcef3c9c440216c38599ebb5b90cef1db84993c43e516bec0d0275",
+    "held_extension_manifest.json": "f7410a2453da7a8cb974724b4c0a5912ef99e71ba75fc83d3664a4846a93dbc2",
+    "editor_audit_manifest.json": "4e72ef5405fee3f6ac8bb9e7da08b22661d4382950bba88d2bb82a5135041a41",
+    "neural_manifest.json": "975925c391a784f83a997a46b2fa7e0ea540ebad9969ab5e849df382cc52eb1a",
+    "alarms_manifest.json": "dac83ffc3803f9411a3e97146da8c350eda8d0dca988d981fef070d3e824fe6b"
+  },
+  "design": {
+    "source": "Single table-driven text for Word and Springer Nature LaTeX.",
+    "review_mode": "single_blind",
+    "supplement_table_pages": 70
+  }
+}

@@ -1,0 +1,16 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy==2.4.6
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+lightgbm==4.6.0
+torch==2.13.0
+pyarrow==25.0.1
+matplotlib==3.10.9
+python-docx==1.2.0
+pytest==9.1.1
+Pillow==12.2.0
+PyMuPDF==1.27.2.3
+threadpoolctl==3.6.0
+requests==2.32.3
+numba==0.67.0

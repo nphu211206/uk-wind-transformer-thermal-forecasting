@@ -1,0 +1,5 @@
+year,time_order_resets,raw_rows,unparseable_time_rows,off_grid_time_rows,T_raw_null_rows,T_invalid_rows,aligned_rows,unique_stamps,duplicate_timestamps,duplicate_rows_removed,np_missing_temp_rows,invalid_temp_rows,below_minus10_rows,float32_minus273_2_rows,timestamps_with_float32_minus273_2,timestamps_with_below_minus10,temp_conflict_timestamps,repeated_timestamps_with_one_valid_and_nulls,repeated_timestamps_with_valid_temp_and_nulls,repeated_timestamps_still_missing_temp,turbine_files
+2021,0,315360,0,0,18234,0,315360,315360,0,0,18234,0,0,0,0,0,0,0,0,0,6
+2022,0,315360,0,0,1572,3,315360,315360,0,0,1572,3,3,2,2,3,0,0,0,0,6
+2023,480,13048560,0,0,12734252,0,13048560,315360,314400,12733200,12734252,0,0,0,0,0,0,313348,313348,1052,6
+2024,480,13049424,0,0,12738751,0,13049424,316224,314400,12733200,12738751,0,0,0,0,0,0,308849,308849,5551,6

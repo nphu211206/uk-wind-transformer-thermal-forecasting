@@ -1,0 +1,48 @@
+{
+  "stage": "figures",
+  "outputs": {
+    "figures/figure_1_model_families.pdf": "2534f43c53e9257c69851cd266c71c669763c35537282f59b0ffeeffba13b0bc",
+    "figures/figure_1_model_families.png": "26d39e558d0b6b9d6fb48752672f871a4c7144ad96754eb9e44b1e9198897bf9",
+    "figures/figure_2_mechanisms.pdf": "b49cf3977110e367c70e43eafc2b7dda48504093ffe1de4ee7e521e6f4f6fe87",
+    "figures/figure_2_mechanisms.png": "a550e89ac3cd185502b2db8a18a921d78c33472eb7cc3f9665367e10502ffb48",
+    "figures/figure_3_operations.pdf": "39cabfb05a95b20083345798a8db0f4d2253f16c123b9037cd189d57de494dcc",
+    "figures/figure_3_operations.png": "f55f3ce4a5fb9b754b79df8a6759d2af8c901b175a979b28d0a9a06da3a2ac01",
+    "figures/figure_4_held_turbine.pdf": "ae9134369e68038f194d830c8785e2ec9dcc7ce19999717b5a2e78c2ddd41aac",
+    "figures/figure_4_held_turbine.png": "e4129b948c21d6f5620d29ea3cf5199965edad6e21d91a4f7166674487c7c22d",
+    "figures/figure_5_cross_asset.pdf": "0dfe39ba5c4d21031bff81daf7edce1f4195fa860a7b28851d33dde925cc288c",
+    "figures/figure_5_cross_asset.png": "3889812d7e7559a9e3f5603030218f19287c4be71eae5b14b574f08fc5c7356c",
+    "figures/figure_excursion_utility.pdf": "a14d09a6130bfd89e979d678eb22f951e204f98495000fda05aa69e83d498955",
+    "figures/figure_excursion_utility.png": "f0642a913c381e99bb4a423cf2f897be3fb50bdc7ee1503a9ad27326feed527d",
+    "figures/figure_hot_episodes.pdf": "505d79ef17935fafe9e9b4713dec7949662a30fa1b02353dd5249d0ebea04f37",
+    "figures/figure_hot_episodes.png": "7853157e27c8140d3b32ea172cfeba9cd72bb011865d09e66e06477b68f4ebfe",
+    "figures/figure_protocol.pdf": "cb5b7b50a4d55eb6be933a3af058e940887cb5462a5c5c7660706bbf3e39d35a",
+    "figures/figure_protocol.png": "083889174e5b9f56664819a90033342d44ad6f02e13fc8b9fdb7fdf279429861"
+  },
+  "code": {
+    "plot_q2_figures.py": "221cd07de5cd2b3d53db560a362e66f37c6d0809760549a4d99eda01b632886f",
+    "uk_pub_q2_alarms.py": "f938bc6a38c86394ab52dec17c61ebb0217450996c9d7ca8316caab58b6f6592",
+    "uk_pub_q2_common.py": "bd9e48eec4003fbd092bf3138c3ccd49aea93c5720cb3dd3c89cf8ae2940158c"
+  },
+  "inputs": {},
+  "dependencies": {
+    "baseline_inventory.json": "b8c0a06009e5d42afb0dae5eb0d8a2803cebcd906f85806b3be4d13525f6e753",
+    "statistics_manifest.json": "ce9520ab70fc51f252eaf5532cb3780e4c2a4c57b84975d1858454b19e90f67f",
+    "held_extension_manifest.json": "f7410a2453da7a8cb974724b4c0a5912ef99e71ba75fc83d3664a4846a93dbc2",
+    "editor_audit_manifest.json": "4e72ef5405fee3f6ac8bb9e7da08b22661d4382950bba88d2bb82a5135041a41",
+    "alarms_manifest.json": "dac83ffc3803f9411a3e97146da8c350eda8d0dca988d981fef070d3e824fe6b"
+  },
+  "design": {
+    "figures": [
+      "figure_protocol",
+      "figure_1_model_families",
+      "figure_2_mechanisms",
+      "figure_3_operations",
+      "figure_hot_episodes",
+      "figure_excursion_utility",
+      "figure_4_held_turbine",
+      "figure_5_cross_asset"
+    ],
+    "export": "Vector PDF and 300 DPI PNG",
+    "intervals": "28 day bootstrap bars for UK"
+  }
+}

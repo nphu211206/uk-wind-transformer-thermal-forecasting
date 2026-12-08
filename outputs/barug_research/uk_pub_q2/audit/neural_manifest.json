@@ -1,0 +1,31 @@
+{
+  "stage": "neural",
+  "outputs": {
+    "tables/neural_ablation_dm.csv": "c5dfff9b6e278b35e88fe6c5661c33532d5a8ab2955a9d40e0b348ea2b826456",
+    "tables/neural_ablation_folds.csv": "b46be8b74dec03cdb855567227fa645e1b11da49b7c160a0f546619ec2418f89",
+    "tables/neural_ablation_predictions.parquet": "9441338892164d414135dff2847b4e0718bd4e6ade82a468aa772dd92f5996cc",
+    "tables/neural_ablation_scores.csv": "1a51b683556d4930c40357cd6bcd3894faac92244a0564296cd664eb85067ec7"
+  },
+  "code": {
+    "uk_pub_q2_common.py": "bd9e48eec4003fbd092bf3138c3ccd49aea93c5720cb3dd3c89cf8ae2940158c",
+    "uk_pub_q2_held.py": "e833f1704da4c93ea8260aba5440864318af90268b744b63c334a6cd6f33087f",
+    "uk_pub_q2_models.py": "6aafb10fb29e0e226be11a0224c83dbfcd6dff58d8ec4185823172567ecb1ca1",
+    "uk_pub_q2_neural.py": "516a1e28a943e985bb8fc479d7edca81bd125ec8678de686b110e5922f69ed22",
+    "uk_pub_q2_stats.py": "c0f5d3d7245db8bc8a8f35dfad94a4732e18bd9ada0e5341b06abc5f7503eb90",
+    "uk_rnd_v2_common.py": "5c05eaa96834030a36153bab1f619acff30603e272673297ba28da28e70ca40c",
+    "uk_rnd_v3_transfer.py": "6f62ba9dae0c8d057c450d218f213ed4667ce122156fe7a02e08925e830e3d9f"
+  },
+  "inputs": {},
+  "dependencies": {
+    "baseline_inventory.json": "b8c0a06009e5d42afb0dae5eb0d8a2803cebcd906f85806b3be4d13525f6e753",
+    "models_manifest.json": "1b802e9d8cc139f2bd4199ab0169791d64c669218d16aba747c35f9bfb606093",
+    "held_extension_manifest.json": "f7410a2453da7a8cb974724b4c0a5912ef99e71ba75fc83d3664a4846a93dbc2"
+  },
+  "design": {
+    "design": "All arms use the frozen held endpoint keys and annual expanding source folds. The original direct and anchored outputs are copied, and the standard anchored arm is replayed as a control. The pooled offset is evaluated using the exact median-centering identity.",
+    "conditional": "Estimate a median residual within source-only terciles of issued anchor minus issue temperature, then refit the correction.",
+    "decoupled": "Neutralize four explicit absolute endpoint locations and express scenario summaries relative to the scenario median. Keep all input dimensions and nonlocation features.",
+    "bounded": "Use the source P90 absolute anchor error as a symmetric tanh cap during training and inference.",
+    "inference": "The two fixed seeds and 14 epochs are retained. Holm families include all site, architecture and arm comparisons for each loss at lag 28. CIs are pointwise paired calendar-block intervals."
+  }
+}

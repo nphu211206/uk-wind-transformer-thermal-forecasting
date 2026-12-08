@@ -1,0 +1,22 @@
+{
+  "review_mode": "single_blind",
+  "authors": [
+    {
+      "given": "Phu Toan",
+      "family": "Nguyen",
+      "display_name": "Nguyen Phu Toan",
+      "affiliation": "Department of Information Technology, Hanoi University of Business and Technology, 29A, Lane 124 Vinh Tuy Street, Vinh Hung Ward, Hanoi, Vietnam",
+      "email": "nphu211206@gmail.com",
+      "orcid": "0009-0005-0529-2131",
+      "corresponding": true
+    }
+  ],
+  "ethics": "Not applicable. This study uses retrospective public telemetry and numerical weather archives with no human or animal subjects.",
+  "consent_for_publication": "Not applicable.",
+  "data_availability": "Public SCADA and weather inputs are identified in the dataset and archive references. Analysis code, matched forecast outputs, supplementary tables and the verification manifest are available at https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting",
+  "competing_interests": "The author declares no competing interests.",
+  "funding": "The author received no external funding for this research.",
+  "contributions": "Nguyen Phu Toan is the sole author and takes responsibility for the study design, analysis and manuscript.",
+  "acknowledgements": "Not applicable.",
+  "ai_disclosure": "The author used OpenAI Codex and OpenAI models accessed via AgentRouter to assist with code drafting and manuscript editing. The author takes responsibility for verifying the analyses, results and final manuscript."
+}

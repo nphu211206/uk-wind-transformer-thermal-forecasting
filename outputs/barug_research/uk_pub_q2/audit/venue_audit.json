@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-08",
+  "venues": [
+    {
+      "journal": "Journal of Engineering and Applied Science",
+      "issn": "2536-9512",
+      "route_to_check": "Diamond open access",
+      "publisher_url": "https://link.springer.com/journal/44147/submission-guidelines",
+      "price_status": "zero APC and zero other charges listed by DOAJ",
+      "editorial_fit": "First fit. The journal has recent wind forecasting and physics-guided surrogate papers with ablations. Lead with the question about temperature uncertainty, the matched controls and the practical limits of hot-endpoint calibration.",
+      "publisher_check": "no usable policy text returned",
+      "doaj_url": "https://doaj.org/api/v3/search/journals/issn%3A2536-9512",
+      "doaj_apc": {
+        "has_apc": false,
+        "url": "https://link.springer.com/journal/44147/how-to-publish-with-us#Fees%20and%20funding"
+      },
+      "doaj_other_charges": {
+        "has_other_charges": false
+      }
+    },
+    {
+      "journal": "Electrical Engineering",
+      "issn": "0948-7921",
+      "route_to_check": "Traditional subscription",
+      "publisher_url": "https://link.springer.com/journal/202/how-to-publish-with-us",
+      "price_status": "unconfirmed",
+      "editorial_fit": "Strong equipment and applied electrical-engineering fit. Emphasize the thermal recursion, forcing swaps and the optical winding check. The UK sensor construction and missing nameplate calibration constrain standards-based claims.",
+      "publisher_check": "no usable policy text returned"
+    },
+    {
+      "journal": "Energy Systems",
+      "issn": "1868-3967",
+      "route_to_check": "Traditional subscription",
+      "publisher_url": "https://link.springer.com/journal/12667/how-to-publish-with-us",
+      "price_status": "unconfirmed",
+      "editorial_fit": "Weaker fit for an asset-level forecast. The results quantify temperature errors and conditional forecast quality. A scheduling or energy-system decision evaluation would strengthen scope alignment.",
+      "publisher_check": "no usable policy text returned"
+    },
+    {
+      "journal": "Electric Power Components and Systems",
+      "issn": "1532-5008",
+      "route_to_check": "Traditional subscription",
+      "publisher_url": "https://www.tandfonline.com/action/authorSubmission?show=instructions&journalCode=uemp20",
+      "price_status": "unconfirmed",
+      "editorial_fit": "Plausible component-level fit. The temperature and current linkage is more relevant than a generic machine-learning benchmark. Keep measured winding and phase checks distinct from the UK channel.",
+      "publisher_check": "HTTP Error 403: Forbidden"
+    },
+    {
+      "journal": "Turkish Journal of Electrical Engineering & Computer Sciences",
+      "issn": "1300-0632",
+      "route_to_check": "Diamond open access",
+      "publisher_url": "https://journals.tubitak.gov.tr/elektrik/policies.html",
+      "price_status": "no author charge verified at publisher",
+      "editorial_fit": "Plausible electrical and SCADA forecasting fit, with an accepted drivetrain-state analogue. Its policy limits AI use on core findings and interpretation. Confirm eligibility on actual use before filing.",
+      "publisher_evidence": [
+        "ication of this journal. All submissions are processed and published free of charge. { top } PRESERVATION AND SUSTAINABILITY To ensure the long-term accessibility and integrity of its scholarly reco",
+        "arch. Manuscripts should not be submitted if generative AI tools have been used in ways that compromise core responsibilities of researchers and authors. This includes, but is not limited to: Pr"
+      ],
+      "doaj_url": "https://doaj.org/api/v3/search/journals/issn%3A1300-0632",
+      "doaj_apc": {
+        "has_apc": false,
+        "url": "https://journals.tubitak.gov.tr/elektrik/policies.html#article-publishing-charge"
+      },
+      "doaj_other_charges": {
+        "has_other_charges": false
+      }
+    },
+    {
+      "journal": "Electric Power Systems Research",
+      "issn": "0378-7796",
+      "route_to_check": "Traditional subscription",
+      "publisher_url": "https://www.sciencedirect.com/journal/electric-power-systems-research/about/insights",
+      "price_status": "unconfirmed",
+      "editorial_fit": "Stretch. The journal has published on wind farm output and substation transformer loading. A verified grid-side decision or operational impact study would strengthen the forecasting contribution for this audience.",
+      "publisher_check": "HTTP Error 403: Forbidden"
+    },
+    {
+      "journal": "Sustainable Energy, Grids and Networks",
+      "issn": "2352-4677",
+      "route_to_check": "Traditional subscription",
+      "publisher_url": "https://www.sciencedirect.com/journal/sustainable-energy-grids-and-networks/about/insights",
+      "price_status": "unconfirmed",
+      "editorial_fit": "Stretch. Multi-farm renewable telemetry and interval forecasts fit part of the scope. The study stops at asset temperature and lacks a validated grid constraint or decision outcome.",
+      "publisher_check": "HTTP Error 403: Forbidden"
+    },
+    {
+      "journal": "IEEE Transactions on Power Delivery",
+      "issn": "0885-8977",
+      "route_to_check": "Traditional subscription subject to page limits",
+      "publisher_url": "https://ieee-pes.org/publications/transactions-on-power-delivery/",
+      "price_status": "traditional publication without OA payment, conditional on page charges",
+      "editorial_fit": "Highest equipment-specific stretch. The Barug measurement and loading study is relevant, while three fleet temperature channels lack the sensor equivalence or independent validation needed for a general thermal-rating claim. The Springer source requires IEEE reformatting and a separate length check.",
+      "publisher_evidence": [
+        " subscribers and purchasers via IEEE Xplore. No OA payment is required. Open Access Article Processing Charges US $2495 for articles submitted in 2024. APC US $2645 for articles submitt",
+        "-length Page Charges Transactions papers are limited to 10 pages at first submission. Papers exceeding 10 pages will be returned without review. Revised papers submitted in respon",
+        "r-length page charges are $250 per each page in excess of the first 12 published pages. For papers submitted 1 January, 2023 31 December, 2023 the over-length page charges are $200 per each page in exc"
+      ]
+    },
+    {
+      "journal": "Journal of Modern Power Systems and Clean Energy",
+      "issn": "2196-5625",
+      "route_to_check": "Diamond open access",
+      "publisher_url": "https://www.mpce.info/mpce/site/menus/20230130123150453",
+      "price_status": "unconfirmed",
+      "publisher_evidence": []
+    },
+    {
+      "journal": "Journal of Applied Research and Technology",
+      "issn": "2448-6736",
+      "route_to_check": "Diamond open access",
+      "publisher_url": "https://jart.icat.unam.mx/index.php/jart/about",
+      "price_status": "unconfirmed",
+      "publisher_evidence": []
+    },
+    {
+      "journal": "Journal of Operation and Automation in Power Engineering",
+      "issn": "2322-4576",
+      "route_to_check": "Diamond open access",
+      "publisher_url": "https://joape.uma.ac.ir/journal/authors.note",
+      "price_status": "zero APC and zero other charges listed by DOAJ",
+      "publisher_evidence": [],
+      "doaj_url": "https://doaj.org/api/v3/search/journals/issn%3A2322-4576",
+      "doaj_apc": {
+        "has_apc": false,
+        "url": "http://joape.uma.ac.ir/journal/process?ethics"
+      },
+      "doaj_other_charges": {
+        "has_other_charges": false,
+        "url": "http://joape.uma.ac.ir/journal/process?ethics"
+      }
+    },
+    {
+      "journal": "Wind Engineering",
+      "issn": "0309-524X",
+      "route_to_check": "Traditional subscription",
+      "publisher_url": "https://journals.sagepub.com/author-instructions/WIE",
+      "price_status": "unconfirmed",
+      "publisher_check": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"
+    }
+  ],
+  "ranking": {
+    "url": "https://www.scimagojr.com/journalrank.php?year=2025&out=xls",
+    "read_status": "HTTP Error 403: Forbidden",
+    "verified": false
+  },
+  "policy": "Fee route and journal fit are separate from quartile and editorial acceptance. Quartiles depend on index, category and year.",
+  "candidate": "Journal of Engineering and Applied Science if its zero-charge listing is current. A traditional subscription track is the fallback where confirmed.",
+  "ai": {
+    "springer": "https://www.springernature.com/gp/editorial-policies/artificial-intelligence--ai-/25428500",
+    "tjeecs": "https://journals.tubitak.gov.tr/elektrik/policies.html",
+    "action": "Authors verify the analysis and disclosure and confirm the selected journal's policy."
+  }
+}

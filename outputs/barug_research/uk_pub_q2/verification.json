@@ -1,0 +1,417 @@
+{
+  "immutable": {
+    "uk_rebuilt": 21,
+    "uk_rnd": 56,
+    "uk_rnd_v2": 55,
+    "uk_rnd_v3": 56
+  },
+  "stages": {
+    "sources": {
+      "files": 2,
+      "manifest_sha256": "d0775af938e3fdbaeea42c293437f5b9be2cca3a98d48d3e5729a2e7fc44ffd0"
+    },
+    "provenance": {
+      "files": 3,
+      "manifest_sha256": "b33ea51938fcef3c9c440216c38599ebb5b90cef1db84993c43e516bec0d0275"
+    },
+    "models": {
+      "files": 2,
+      "manifest_sha256": "1b802e9d8cc139f2bd4199ab0169791d64c669218d16aba747c35f9bfb606093"
+    },
+    "statistics": {
+      "files": 13,
+      "manifest_sha256": "ce9520ab70fc51f252eaf5532cb3780e4c2a4c57b84975d1858454b19e90f67f"
+    },
+    "held_extension": {
+      "files": 5,
+      "manifest_sha256": "f7410a2453da7a8cb974724b4c0a5912ef99e71ba75fc83d3664a4846a93dbc2"
+    },
+    "editor_audit": {
+      "files": 5,
+      "manifest_sha256": "4e72ef5405fee3f6ac8bb9e7da08b22661d4382950bba88d2bb82a5135041a41"
+    },
+    "neural": {
+      "files": 4,
+      "manifest_sha256": "975925c391a784f83a997a46b2fa7e0ea540ebad9969ab5e849df382cc52eb1a"
+    },
+    "alarms": {
+      "files": 3,
+      "manifest_sha256": "dac83ffc3803f9411a3e97146da8c350eda8d0dca988d981fef070d3e824fe6b"
+    },
+    "figures": {
+      "files": 16,
+      "manifest_sha256": "adc432b8aa5dd4cca7ec9f11d3dbfcf8d0c3c05d8d7a13ebd0e7d09b4fe63922"
+    },
+    "manuscript": {
+      "files": 20,
+      "manifest_sha256": "0da4a1336a1d7de008442648a47c821ad8d2ea9b4b79a29233c56a5c1131b867"
+    }
+  },
+  "results": {
+    "exact_temperature_targets": 77095,
+    "exact_held_turbine_endpoints": 32529,
+    "number_of_held_turbines": 41,
+    "issued_fit_records": 972,
+    "recomputed_tables": {
+      "model_family_scores": 270,
+      "diebold_mariano_hac": 180,
+      "ensemble_contrasts": 54,
+      "interval_conditional_scores": 300,
+      "interval_paired_scores": 192,
+      "barug_meps_robustness": 18,
+      "barug_switching": 8,
+      "edp_phase_boundary": 4,
+      "peak_aggregation": 6,
+      "forcing_attribution": 30,
+      "six_hour_ramps": 9
+    },
+    "editorial_extensions": {
+      "held_maximum_targets": 31580,
+      "dense_endpoint_targets": 32529,
+      "eligible_turbines": 41,
+      "verified_fit_records": 564,
+      "derived_tables": {
+        "held_extension_scores": 54,
+        "held_extension_dm": 36,
+        "penmanshiel_transfer_loss_components": 21,
+        "hot_episode_forecasts": 45
+      }
+    },
+    "observation_and_peak_controls": {
+      "scored_after_warmup": 33829,
+      "matured_calibration_folds": 90,
+      "derived_tables": {
+        "peak_bias_controls": 6,
+        "peak_bias_calibration_folds": 90,
+        "point_persistence_controls": 18
+      }
+    },
+    "source_only_neural_ablation": {
+      "family_cases": 20994,
+      "held_assets": 20,
+      "source_only_folds": 62,
+      "compared": 36,
+      "dm_tests": 72
+    },
+    "excursion_alarms": {
+      "cases": 39090,
+      "alarm_rows": 48,
+      "interval_rows": 180
+    }
+  },
+  "exports": {
+    "proof": {
+      "docx_sha256": "e3e90d6a1e547ebfe5b2829bc927b8a02251e0a31bab1399241379e73dabd368",
+      "pdf_sha256": "35befd2063bb6dba687a952acdc3062d0b19bef2b7a4754b80046f11e447edf7",
+      "supplement_docx_sha256": "16a35b81e7ae2f496b5afbda35e971c96003f396bfe964382f210e7ac1e4a167",
+      "supplement_pdf_sha256": "c890b12fcee52d163549ead6ed4e8b87a0ac751f85fa8dbd2c81bc95d77e1690",
+      "word_render_sha256": "dd660e01779b40daf0042468b15dce5a3c0ad3d82577aa9a45b002767dc6210e",
+      "supplement_word_render_sha256": "1a7b8a89197ec3ff0a0359f0f4b7089292bfd115fc0692aeee2b860f4994250e",
+      "latex_log_sha256": {
+        "main": "b98230eba5a596b029683d436d2625a275e068b5800dfa9fbe0b42f0966ffa45",
+        "supplement": "c11bd113d9ddefda61eacd45e23f8826ee316548871a06be7e89f40122bca1e8"
+      },
+      "bibtex_log_sha256": "86558d3a7f166502d3fc44b041be9ec3b3ef457566257d206bb606cf8e0be1f7",
+      "compiled_source_sha256": {
+        "main.tex": "17c6ec79f22477b50bf3a0de2c5dd8611faedb45897b3676a45b06cfbd3843a5",
+        "supplement.tex": "bd79a2311030e9deeb47b256b08c92b80391b64fdd5564e3415f2e3ac02546be",
+        "references.bib": "bbc4fb35a93ef7ef3fe40f9e88bf72eafcad718394cf3c7fdce946c0df108937",
+        "xurl.sty": "5cf09de8dd52b5e77a12145d4987ab4df75a304174d224aa9562eed3dd141ef3"
+      },
+      "word_pages": 25,
+      "pdf_pages": 19,
+      "supplement_word_pages": 71,
+      "supplement_pdf_pages": 71,
+      "word_all_pages_reviewed": true,
+      "pdf_all_pages_reviewed": true,
+      "supplement_word_all_pages_reviewed": true,
+      "supplement_pdf_all_pages_reviewed": true,
+      "figures_reviewed": true,
+      "figures": 8,
+      "checks": {
+        "main_pdf": {
+          "pages": 19,
+          "rasterized": 19,
+          "compared_table_numbers": 254,
+          "compared_numeric_cells": 204,
+          "per_table": [
+            {
+              "table": "related",
+              "compared_numeric_cells": 13,
+              "compared_table_numbers": 13,
+              "numeric_cells_sha256": "0c638f53b2ceb5772d85c9a751d0fdbb3ed32a54b4563f72a04e849e679d003d"
+            },
+            {
+              "table": "inventory",
+              "compared_numeric_cells": 12,
+              "compared_table_numbers": 12,
+              "numeric_cells_sha256": "17f4d7b3500d55045653e1daa1fd2a8b0fa5d53e5acd6cc491ade0e337fdb927"
+            },
+            {
+              "table": "cleaning",
+              "compared_numeric_cells": 26,
+              "compared_table_numbers": 26,
+              "numeric_cells_sha256": "fcef98c75571f08258a3a48e54f90ac873ada9a9c1b6b6522d1950a33e345939"
+            },
+            {
+              "table": "within",
+              "compared_numeric_cells": 30,
+              "compared_table_numbers": 30,
+              "numeric_cells_sha256": "fcc3cea0a0b40ce60e0a98581445fb25cb3503c36523bea98382c148cd5527ce"
+            },
+            {
+              "table": "persistence",
+              "compared_numeric_cells": 30,
+              "compared_table_numbers": 30,
+              "numeric_cells_sha256": "19064bed63db498319bee38ade2bd9a832e1dd6eb403f4fb4b3f4d090796db8b"
+            },
+            {
+              "table": "hot_peak",
+              "compared_numeric_cells": 15,
+              "compared_table_numbers": 15,
+              "numeric_cells_sha256": "bff4d4a0b9db485332a9b2df100fa32864fbddae4b6431f8f56a2b9bf2ee7cca"
+            },
+            {
+              "table": "standalone",
+              "compared_numeric_cells": 17,
+              "compared_table_numbers": 25,
+              "numeric_cells_sha256": "b408a46e93e96d710579b545fd57914668672e3356405114fa49985dd7deb8dd"
+            },
+            {
+              "table": "intervals",
+              "compared_numeric_cells": 15,
+              "compared_table_numbers": 15,
+              "numeric_cells_sha256": "5be2f7a3ebe895124d3ab2067ae925e077e4e615fe2a5821799f4a25208ae4bb"
+            },
+            {
+              "table": "alarm_utility",
+              "compared_numeric_cells": 18,
+              "compared_table_numbers": 36,
+              "numeric_cells_sha256": "47668c79c5fff60c66d178807271b6c122941f8b9dbe1ab695a53be83d08ebcb"
+            },
+            {
+              "table": "transfer",
+              "compared_numeric_cells": 12,
+              "compared_table_numbers": 36,
+              "numeric_cells_sha256": "89b790059b438787b99bbd157a9eb6790d982fa53e72906613f387cf8f2f8b61"
+            },
+            {
+              "table": "neural_ablation",
+              "compared_numeric_cells": 16,
+              "compared_table_numbers": 16,
+              "numeric_cells_sha256": "7cda1ce8799075301d9a8370f5bde9b29323440537e35debad20838ef4c0bc6f"
+            }
+          ]
+        },
+        "main_word": {
+          "pages": 25,
+          "rasterized": 25,
+          "compared_table_numbers": 254,
+          "compared_numeric_cells": 204,
+          "per_table": [
+            {
+              "table": "related",
+              "compared_numeric_cells": 13,
+              "compared_table_numbers": 13,
+              "numeric_cells_sha256": "0c638f53b2ceb5772d85c9a751d0fdbb3ed32a54b4563f72a04e849e679d003d"
+            },
+            {
+              "table": "inventory",
+              "compared_numeric_cells": 12,
+              "compared_table_numbers": 12,
+              "numeric_cells_sha256": "17f4d7b3500d55045653e1daa1fd2a8b0fa5d53e5acd6cc491ade0e337fdb927"
+            },
+            {
+              "table": "cleaning",
+              "compared_numeric_cells": 26,
+              "compared_table_numbers": 26,
+              "numeric_cells_sha256": "fcef98c75571f08258a3a48e54f90ac873ada9a9c1b6b6522d1950a33e345939"
+            },
+            {
+              "table": "within",
+              "compared_numeric_cells": 30,
+              "compared_table_numbers": 30,
+              "numeric_cells_sha256": "fcc3cea0a0b40ce60e0a98581445fb25cb3503c36523bea98382c148cd5527ce"
+            },
+            {
+              "table": "persistence",
+              "compared_numeric_cells": 30,
+              "compared_table_numbers": 30,
+              "numeric_cells_sha256": "19064bed63db498319bee38ade2bd9a832e1dd6eb403f4fb4b3f4d090796db8b"
+            },
+            {
+              "table": "hot_peak",
+              "compared_numeric_cells": 15,
+              "compared_table_numbers": 15,
+              "numeric_cells_sha256": "bff4d4a0b9db485332a9b2df100fa32864fbddae4b6431f8f56a2b9bf2ee7cca"
+            },
+            {
+              "table": "standalone",
+              "compared_numeric_cells": 17,
+              "compared_table_numbers": 25,
+              "numeric_cells_sha256": "b408a46e93e96d710579b545fd57914668672e3356405114fa49985dd7deb8dd"
+            },
+            {
+              "table": "intervals",
+              "compared_numeric_cells": 15,
+              "compared_table_numbers": 15,
+              "numeric_cells_sha256": "5be2f7a3ebe895124d3ab2067ae925e077e4e615fe2a5821799f4a25208ae4bb"
+            },
+            {
+              "table": "alarm_utility",
+              "compared_numeric_cells": 18,
+              "compared_table_numbers": 36,
+              "numeric_cells_sha256": "47668c79c5fff60c66d178807271b6c122941f8b9dbe1ab695a53be83d08ebcb"
+            },
+            {
+              "table": "transfer",
+              "compared_numeric_cells": 12,
+              "compared_table_numbers": 36,
+              "numeric_cells_sha256": "89b790059b438787b99bbd157a9eb6790d982fa53e72906613f387cf8f2f8b61"
+            },
+            {
+              "table": "neural_ablation",
+              "compared_numeric_cells": 16,
+              "compared_table_numbers": 16,
+              "numeric_cells_sha256": "7cda1ce8799075301d9a8370f5bde9b29323440537e35debad20838ef4c0bc6f"
+            }
+          ]
+        },
+        "supplement_pdf": {
+          "pages": 71,
+          "rasterized": 71,
+          "compared_table_numbers": 14566
+        },
+        "supplement_word": {
+          "pages": 71,
+          "rasterized": 71,
+          "compared_table_numbers": 14566
+        }
+      },
+      "word_engine": "Microsoft Word fixed-format export",
+      "pdf_engine": "Tectonic XeTeX and BibTeX",
+      "review_method": "All pages rasterized and visually reviewed in groups. Main table numeric values matched by rendered cell. Supplement numeric values matched per page."
+    },
+    "layout_review_sha256": "8362b3c3dc3dd2b8f692a0e5cc877a66a0fa4f1e178b451739bb82f24bcd41ff",
+    "native_word_equations": 7,
+    "figures": 8,
+    "main_tables": 11,
+    "files": {
+      "manuscript/transformer_temperature.docx": "e3e90d6a1e547ebfe5b2829bc927b8a02251e0a31bab1399241379e73dabd368",
+      "manuscript/transformer_temperature.pdf": "35befd2063bb6dba687a952acdc3062d0b19bef2b7a4754b80046f11e447edf7",
+      "manuscript/supplement.docx": "16a35b81e7ae2f496b5afbda35e971c96003f396bfe964382f210e7ac1e4a167",
+      "manuscript/supplement.pdf": "c890b12fcee52d163549ead6ed4e8b87a0ac751f85fa8dbd2c81bc95d77e1690"
+    }
+  },
+  "tests": "88 passed in 144.33s (0:02:24)",
+  "test_log_sha256": "481ae91622f668fedca6dc599f96be85f7ed9d1cf591ee9c87d4ab2c0fd474d7",
+  "package_sha256": {
+    "audit/alarms_manifest.json": "dac83ffc3803f9411a3e97146da8c350eda8d0dca988d981fef070d3e824fe6b",
+    "audit/baseline_inventory.json": "b8c0a06009e5d42afb0dae5eb0d8a2803cebcd906f85806b3be4d13525f6e753",
+    "audit/bibtex_main.log": "86558d3a7f166502d3fc44b041be9ec3b3ef457566257d206bb606cf8e0be1f7",
+    "audit/editor_audit_manifest.json": "4e72ef5405fee3f6ac8bb9e7da08b22661d4382950bba88d2bb82a5135041a41",
+    "audit/figures_manifest.json": "adc432b8aa5dd4cca7ec9f11d3dbfcf8d0c3c05d8d7a13ebd0e7d09b4fe63922",
+    "audit/held_extension_manifest.json": "f7410a2453da7a8cb974724b4c0a5912ef99e71ba75fc83d3664a4846a93dbc2",
+    "audit/latex_main.log": "b98230eba5a596b029683d436d2625a275e068b5800dfa9fbe0b42f0966ffa45",
+    "audit/latex_supplement.log": "c11bd113d9ddefda61eacd45e23f8826ee316548871a06be7e89f40122bca1e8",
+    "audit/layout_review.json": "8362b3c3dc3dd2b8f692a0e5cc877a66a0fa4f1e178b451739bb82f24bcd41ff",
+    "audit/literature_audit.json": "0c0ee242d89e8d2d680faf688398655f0f860a17c1d79b4c7f10c50169b3a2a0",
+    "audit/manuscript_manifest.json": "0da4a1336a1d7de008442648a47c821ad8d2ea9b4b79a29233c56a5c1131b867",
+    "audit/models_manifest.json": "1b802e9d8cc139f2bd4199ab0169791d64c669218d16aba747c35f9bfb606093",
+    "audit/neural_manifest.json": "975925c391a784f83a997a46b2fa7e0ea540ebad9969ab5e849df382cc52eb1a",
+    "audit/provenance_manifest.json": "b33ea51938fcef3c9c440216c38599ebb5b90cef1db84993c43e516bec0d0275",
+    "audit/pytest.log": "481ae91622f668fedca6dc599f96be85f7ed9d1cf591ee9c87d4ab2c0fd474d7",
+    "audit/sources_manifest.json": "d0775af938e3fdbaeea42c293437f5b9be2cca3a98d48d3e5729a2e7fc44ffd0",
+    "audit/statistics_manifest.json": "ce9520ab70fc51f252eaf5532cb3780e4c2a4c57b84975d1858454b19e90f67f",
+    "audit/venue_audit.json": "ca4d5fc1638a6420584950e040b903726e9155d93ee2831a8f7cb978381d4b7d",
+    "figures/figure_1_model_families.pdf": "2534f43c53e9257c69851cd266c71c669763c35537282f59b0ffeeffba13b0bc",
+    "figures/figure_1_model_families.png": "26d39e558d0b6b9d6fb48752672f871a4c7144ad96754eb9e44b1e9198897bf9",
+    "figures/figure_2_mechanisms.pdf": "b49cf3977110e367c70e43eafc2b7dda48504093ffe1de4ee7e521e6f4f6fe87",
+    "figures/figure_2_mechanisms.png": "a550e89ac3cd185502b2db8a18a921d78c33472eb7cc3f9665367e10502ffb48",
+    "figures/figure_3_operations.pdf": "39cabfb05a95b20083345798a8db0f4d2253f16c123b9037cd189d57de494dcc",
+    "figures/figure_3_operations.png": "f55f3ce4a5fb9b754b79df8a6759d2af8c901b175a979b28d0a9a06da3a2ac01",
+    "figures/figure_4_held_turbine.pdf": "ae9134369e68038f194d830c8785e2ec9dcc7ce19999717b5a2e78c2ddd41aac",
+    "figures/figure_4_held_turbine.png": "e4129b948c21d6f5620d29ea3cf5199965edad6e21d91a4f7166674487c7c22d",
+    "figures/figure_5_cross_asset.pdf": "0dfe39ba5c4d21031bff81daf7edce1f4195fa860a7b28851d33dde925cc288c",
+    "figures/figure_5_cross_asset.png": "3889812d7e7559a9e3f5603030218f19287c4be71eae5b14b574f08fc5c7356c",
+    "figures/figure_excursion_utility.pdf": "a14d09a6130bfd89e979d678eb22f951e204f98495000fda05aa69e83d498955",
+    "figures/figure_excursion_utility.png": "f0642a913c381e99bb4a423cf2f897be3fb50bdc7ee1503a9ad27326feed527d",
+    "figures/figure_hot_episodes.pdf": "505d79ef17935fafe9e9b4713dec7949662a30fa1b02353dd5249d0ebea04f37",
+    "figures/figure_hot_episodes.png": "7853157e27c8140d3b32ea172cfeba9cd72bb011865d09e66e06477b68f4ebfe",
+    "figures/figure_protocol.pdf": "cb5b7b50a4d55eb6be933a3af058e940887cb5462a5c5c7660706bbf3e39d35a",
+    "figures/figure_protocol.png": "083889174e5b9f56664819a90033342d44ad6f02e13fc8b9fdb7fdf279429861",
+    "manuscript/author_metadata.json": "bc7009e6d0020a24c6738875fa9fb1e59c361fcfbc10c654fd70e38803664ee6",
+    "manuscript/author_metadata_template.json": "abeee6fc7471efc2359be8d49e725d7075e85bd123d9bcdff0887fcc9f42229f",
+    "manuscript/springer/figures/figure_1_model_families.pdf": "2534f43c53e9257c69851cd266c71c669763c35537282f59b0ffeeffba13b0bc",
+    "manuscript/springer/figures/figure_2_mechanisms.pdf": "b49cf3977110e367c70e43eafc2b7dda48504093ffe1de4ee7e521e6f4f6fe87",
+    "manuscript/springer/figures/figure_3_operations.pdf": "39cabfb05a95b20083345798a8db0f4d2253f16c123b9037cd189d57de494dcc",
+    "manuscript/springer/figures/figure_4_held_turbine.pdf": "ae9134369e68038f194d830c8785e2ec9dcc7ce19999717b5a2e78c2ddd41aac",
+    "manuscript/springer/figures/figure_5_cross_asset.pdf": "0dfe39ba5c4d21031bff81daf7edce1f4195fa860a7b28851d33dde925cc288c",
+    "manuscript/springer/figures/figure_excursion_utility.pdf": "a14d09a6130bfd89e979d678eb22f951e204f98495000fda05aa69e83d498955",
+    "manuscript/springer/figures/figure_hot_episodes.pdf": "505d79ef17935fafe9e9b4713dec7949662a30fa1b02353dd5249d0ebea04f37",
+    "manuscript/springer/figures/figure_protocol.pdf": "cb5b7b50a4d55eb6be933a3af058e940887cb5462a5c5c7660706bbf3e39d35a",
+    "manuscript/springer/main.tex": "17c6ec79f22477b50bf3a0de2c5dd8611faedb45897b3676a45b06cfbd3843a5",
+    "manuscript/springer/references.bib": "bbc4fb35a93ef7ef3fe40f9e88bf72eafcad718394cf3c7fdce946c0df108937",
+    "manuscript/springer/sn-jnl.cls": "ed4f898dd57699c3e52b20ed11d6e866c6c9779a99898b7dad9f71c5d9e34c36",
+    "manuscript/springer/sn-mathphys.bst": "9f54bd1e93035022a5a6cfe0d5e0a2b0aedcb762079d3e487befa2bf2ecd1db8",
+    "manuscript/springer/supplement.tex": "bd79a2311030e9deeb47b256b08c92b80391b64fdd5564e3415f2e3ac02546be",
+    "manuscript/springer/xurl-LICENSE.txt": "43d3c8a85bdc7949ee1ab0ddcd46455d12d47b50349b58a5d71a660656f2badd",
+    "manuscript/springer/xurl.sty": "5cf09de8dd52b5e77a12145d4987ab4df75a304174d224aa9562eed3dd141ef3",
+    "manuscript/submission_preflight.txt": "c3da9d22fd95ec3af8570d2eaa87165efea31f1865c966715e9c698fc8829e70",
+    "manuscript/supplement.docx": "16a35b81e7ae2f496b5afbda35e971c96003f396bfe964382f210e7ac1e4a167",
+    "manuscript/supplement.pdf": "c890b12fcee52d163549ead6ed4e8b87a0ac751f85fa8dbd2c81bc95d77e1690",
+    "manuscript/transformer_temperature.docx": "e3e90d6a1e547ebfe5b2829bc927b8a02251e0a31bab1399241379e73dabd368",
+    "manuscript/transformer_temperature.pdf": "35befd2063bb6dba687a952acdc3062d0b19bef2b7a4754b80046f11e447edf7",
+    "tables/barug_meps_robustness.csv": "cf464dfeba98e81161ed5d588742828fb63252fc6ccaed3cdea31858d5ad8f10",
+    "tables/barug_switching.csv": "785e424b31ce0bdafc81d247d138f7bcb860fa839613e17feed6a3a4e281766c",
+    "tables/cpu_runtime_summary.csv": "dd0b7bbb846dbd93c3b0d57ee5587ddeae124c8ac123e9ce22c3f7e4eafda5da",
+    "tables/diebold_mariano_hac.csv": "7a0bce54237fdd1a26ccbcd95d76f9fd91c61a9f665bec5faa5db072b6de4e0a",
+    "tables/edp_phase_boundary.csv": "f2f3385203e0ec013b8bf54a5ce1521dc654e146821f233341e703c3671d1fc7",
+    "tables/ensemble_contrasts.csv": "e34a9465033cb170c65291b7774368ef12ade7a2748095800f5ce0906a262676",
+    "tables/excursion_alarm_scores.csv": "ec5bfd2de8911aca656a1bb03cdd17ce602357011cb8cb2458e5b5b5aa59f1de",
+    "tables/excursion_cases.parquet": "69a90cf39f252c268ab3c7315affddf3b68281ce2a30a8a6621d3dfe2939306e",
+    "tables/excursion_interval_strata.csv": "026dcac393728824eaf0073e3340dbd6cbb1d52a08ecc1adca53c1af4de41cac",
+    "tables/forcing_attribution.csv": "f774dc042a0bc060c327b1a22daed3da859e3ca3b947a2d23a294f0686362d2d",
+    "tables/held_extension_dm.csv": "d445e563d88b903b8f33f3432baa7d46c0baa2c1a6ec000c483d785b52d4f3dc",
+    "tables/held_extension_folds.csv": "308255b8530c0be8f7e0ce160b3a28796753c591211f6bc0df75d760608a6887",
+    "tables/held_extension_predictions.parquet": "79380f98b728688b216bf22899b13ae471733db59c474c05f0251a2676992747",
+    "tables/held_extension_scores.csv": "1b607334c713c3f2eb02bfae72e7dc7b162264a21cb91b54ff4a04d2229f6155",
+    "tables/held_extension_tails.csv": "b30734d01d2d66d1d0fbac3ecefcbab714c4659135fd34f1891720d4f704f415",
+    "tables/hot_episode_forecasts.csv": "35d4c185b6cd223f9e8ab13223bb1b8c280fd4840ca10d9037ce3af065f577d2",
+    "tables/interval_conditional_scores.csv": "6b9cba0806f8afe3ffc67add7d3c7c1694de62e53c973c5aa803d8fb22c3f3b8",
+    "tables/interval_paired_scores.csv": "e5543e0051cbfa85998efd0f470c73cfd7d015ae04d774e0665eea34ebffd55e",
+    "tables/kelmarsh_cleaning_by_year.csv": "f46384402292d81ae2d3c2f84383c0b1268948c0511cc4c036c6e1fa5b2df192",
+    "tables/kelmarsh_source_members.csv": "6b62146895de146057b7e7510a85948e1a28c5e33cf2082e286d36844b21e87b",
+    "tables/model_family_scores.csv": "0b1b3cef400f32e7813c6cd0bc705afa5179f2687075ec3c3c3150e0f127642a",
+    "tables/model_predictions.parquet": "7537c07caaf5e3380fac6b0ad16c503086ca01b15e04f3935cc3c068ea8bda3d",
+    "tables/neural_ablation_dm.csv": "c5dfff9b6e278b35e88fe6c5661c33532d5a8ab2955a9d40e0b348ea2b826456",
+    "tables/neural_ablation_folds.csv": "b46be8b74dec03cdb855567227fa645e1b11da49b7c160a0f546619ec2418f89",
+    "tables/neural_ablation_predictions.parquet": "9441338892164d414135dff2847b4e0718bd4e6ade82a468aa772dd92f5996cc",
+    "tables/neural_ablation_scores.csv": "1a51b683556d4930c40357cd6bcd3894faac92244a0564296cd664eb85067ec7",
+    "tables/peak_aggregation.csv": "2f977c52f7e373c57a1ff19f87d4610a3ea86e1a732e86ba5e34fe9aa3be719a",
+    "tables/peak_bias_calibration_folds.csv": "6bdb128a048d460df9152ecc9aebd8815725423f5514fbb74a4104e34fe1e667",
+    "tables/peak_bias_controls.csv": "02cf90512fc51d03c7199de21906861f2cd9b811b426f1a6a6a236213abe0056",
+    "tables/penmanshiel_transfer_loss_components.csv": "9454ec78f082547ddf190dba3cd0e3d25d84b9f64ed3a740c9f8712fc28dd761",
+    "tables/point_persistence_controls.csv": "24e1f4eb8dce45820ed6180c9ee32d164b0170f315c01e870ab6d33f52a491f2",
+    "tables/pretest_tail_thresholds.csv": "78c3d04d209184bd7a3b6fba9c9d80ce4504076c7999340718200a463051361a",
+    "tables/readout_folds_and_timing.csv": "4c0a58a285da151e2d4b1b98d36b0d7b14b3502e62574e7fb5339b29d6ce391a",
+    "tables/scada_hourly_coverage.csv": "0fe6d87c34e797bede396fc138b2ded1d4cd05db0a186bf9a877000f68f8e1ef",
+    "tables/six_hour_ramps.csv": "c415a1239f807716a57f90903d9610795eb687901050c8366ba16c4782e08b0e"
+  },
+  "test_inputs": {
+    "analysis/barug_forecast_value/decision_audit/test_forecast_value.py": "4ecff04988777d6a28e0fc1913cf8552709ac800e27fbef191fe4f8c9d325a58",
+    "analysis/barug_forecast_value/decision_audit/test_uk_pub_q2.py": "77a9a80d9f77b9f64446178d713be76500972ef9edfc46908d83910b268c3e72",
+    "analysis/barug_forecast_value/decision_audit/test_uk_pub_q2_editor.py": "cac67b5afb2a576115bddfccf88c9afe82b403b019da787fce3ebaa2227d2041",
+    "analysis/barug_forecast_value/decision_audit/test_uk_pub_q2_jeas.py": "0fa38871009152f2a48a9641f0c1541687c8f991b0dfcd19615d7a79119e87a6",
+    "analysis/barug_forecast_value/tests/test_barug_study.py": "109aa7445a6c116a9f6f5641652ae4d2f9aed81d85688b64e01867b558b16c5c",
+    "analysis/barug_forecast_value/tests/test_clean_factorial.py": "19f0b759a8fa5d43e0e318509e7ecc5afbf8c241877a0236987955c1a3364eee",
+    "analysis/barug_forecast_value/tests/test_external_temperature_checks.py": "5abc53c81bf1175b152155dc48dc15406ac8daf69ef6091e388ad82a2482e50f",
+    "analysis/barug_forecast_value/tests/test_uk_rebuilt_factorial.py": "b89a56f971650f80433fc6c838a32d685c37dd10f04217431ea0af9403e90abb",
+    "analysis/barug_forecast_value/tests/test_uk_rnd_physics.py": "89e0b995f160acba140cf6cb9f1bf0b075a9e910673c139e6aa3b912859cb945",
+    "analysis/barug_forecast_value/tests/test_uk_rnd_v2.py": "75dbadeafbf46ffcda4007623c1fd6039c203281745989a98690782ce6ad6709",
+    "analysis/barug_forecast_value/tests/test_uk_rnd_v3.py": "d4074cb596f4f518fb1b4cee37f151707a2b115b830ab51161719063636ffdc3",
+    "analysis/barug_forecast_value/tests/test_upgrades_and_forensics.py": "bc0f3bbbdde1e5e83a43502b9d4c18c6451dae443caa1999407f91e17ca7e0e7"
+  },
+  "verifier_sha256": "a19ff72259b365126ec10825736cb8e3e180268ec155f64cdb2616e15ea01257",
+  "release_mode": "standalone"
+}
