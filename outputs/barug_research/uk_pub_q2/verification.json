@@ -44,7 +44,7 @@
     },
     "manuscript": {
       "files": 20,
-      "manifest_sha256": "1ca81fc1a2d27e640063a69741a2e84b79ff2cca790feb36001775075ce48407"
+      "manifest_sha256": "82427bc2fb3618c10f7509710f5694e4a22c1465db4f97a5a28650924d44036c"
     }
   },
   "results": {
@@ -101,12 +101,12 @@
   },
   "exports": {
     "proof": {
-      "docx_sha256": "ec453c5329397f1cc4f95d27b8ef22207c14390b31dcfdae3d84140d947118db",
-      "pdf_sha256": "18e8e944bcc06392bfb8449625d18e47e1ed86dc6a81e7754d57cf27c6e30bd2",
-      "supplement_docx_sha256": "872f85ddf8bf3754340cc2acc25a682c78dad9a7dfc9d34ac2bf62fe9586efe0",
-      "supplement_pdf_sha256": "3bb8afe48dea097a143e4780bdc73127f4d12e205b03a9f21bb8478ecba59798",
-      "word_render_sha256": "b29a10f0f9e6de2cfcae2f30d4bbb9761651ac66a2251bed2c9ee815e95facd4",
-      "supplement_word_render_sha256": "13234a9d8963ccd27f949b3b2768cb76db7230e3129400be3c0c62fd93c3a034",
+      "docx_sha256": "4846586496e698de7e2e1e5338d9aa743f6903f6cb0904a4c6f6b3cb12f660c4",
+      "pdf_sha256": "119c1f1abdc721f2544dc93e8e2312cecfe08725d43cd60daf890baff82ae9d6",
+      "supplement_docx_sha256": "fc1f4acca244cefd6c0a8bf29478d9b7362b1ef5b71af6c44ef8378663e7d777",
+      "supplement_pdf_sha256": "9ea2c45a64c030f2f52f33fb904774cc9b37ca8d8998def0ce490837e794317b",
+      "word_render_sha256": "3bb451e6c0c2069d2b9a048a929a074a6235afa4e0b980cd0052c434d47638a4",
+      "supplement_word_render_sha256": "6eee5c4ca1e3e1bcf033ef47bb64ea84f41c1e901c87d3b30dc8daf0935d7e1d",
       "latex_log_sha256": {
         "main": "3c697ed3f68c793a8a8df937191e37938ef768ced51923b26021f0c459bc6aed",
         "supplement": "e6f4f8c2dd82e7635656ecff07d25aed8404a0b4c236bf1388a38a5db5be2456"
@@ -292,19 +292,19 @@
       "pdf_engine": "Tectonic XeTeX and BibTeX",
       "review_method": "All pages rasterized and visually reviewed in groups. Main table numeric values matched by rendered cell. Supplement numeric values matched per page."
     },
-    "layout_review_sha256": "ae15e68696a360d00f8fcc87f2e729bcc25cd785ca861cfae1e8f62adb6c0a05",
+    "layout_review_sha256": "8bdd583e0bdd2040b0a5f736819fae4be9c19505137ed97b0356fb3dd5e5c4dc",
     "native_word_equations": 7,
     "figures": 8,
     "main_tables": 11,
     "files": {
-      "manuscript/transformer_temperature.docx": "ec453c5329397f1cc4f95d27b8ef22207c14390b31dcfdae3d84140d947118db",
-      "manuscript/transformer_temperature.pdf": "18e8e944bcc06392bfb8449625d18e47e1ed86dc6a81e7754d57cf27c6e30bd2",
-      "manuscript/supplement.docx": "872f85ddf8bf3754340cc2acc25a682c78dad9a7dfc9d34ac2bf62fe9586efe0",
-      "manuscript/supplement.pdf": "3bb8afe48dea097a143e4780bdc73127f4d12e205b03a9f21bb8478ecba59798"
+      "manuscript/transformer_temperature.docx": "4846586496e698de7e2e1e5338d9aa743f6903f6cb0904a4c6f6b3cb12f660c4",
+      "manuscript/transformer_temperature.pdf": "119c1f1abdc721f2544dc93e8e2312cecfe08725d43cd60daf890baff82ae9d6",
+      "manuscript/supplement.docx": "fc1f4acca244cefd6c0a8bf29478d9b7362b1ef5b71af6c44ef8378663e7d777",
+      "manuscript/supplement.pdf": "9ea2c45a64c030f2f52f33fb904774cc9b37ca8d8998def0ce490837e794317b"
     }
   },
-  "tests": "88 passed in 158.81s (0:02:38)",
-  "test_log_sha256": "8ff71cfbfad97369ead0c2bbfb294af7109aba625f67c1d5292ecf15e38fa68f",
+  "tests": "88 passed in 317.17s (0:05:17)",
+  "test_log_sha256": "e975279ec52a6ad0518b913792b810731a2e647e042de44aa6e986f7daf53787",
   "package_sha256": {
     "audit/alarms_manifest.json": "dac83ffc3803f9411a3e97146da8c350eda8d0dca988d981fef070d3e824fe6b",
     "audit/baseline_inventory.json": "b8c0a06009e5d42afb0dae5eb0d8a2803cebcd906f85806b3be4d13525f6e753",
@@ -314,13 +314,13 @@
     "audit/held_extension_manifest.json": "f7410a2453da7a8cb974724b4c0a5912ef99e71ba75fc83d3664a4846a93dbc2",
     "audit/latex_main.log": "3c697ed3f68c793a8a8df937191e37938ef768ced51923b26021f0c459bc6aed",
     "audit/latex_supplement.log": "e6f4f8c2dd82e7635656ecff07d25aed8404a0b4c236bf1388a38a5db5be2456",
-    "audit/layout_review.json": "ae15e68696a360d00f8fcc87f2e729bcc25cd785ca861cfae1e8f62adb6c0a05",
+    "audit/layout_review.json": "8bdd583e0bdd2040b0a5f736819fae4be9c19505137ed97b0356fb3dd5e5c4dc",
     "audit/literature_audit.json": "0c0ee242d89e8d2d680faf688398655f0f860a17c1d79b4c7f10c50169b3a2a0",
-    "audit/manuscript_manifest.json": "1ca81fc1a2d27e640063a69741a2e84b79ff2cca790feb36001775075ce48407",
+    "audit/manuscript_manifest.json": "82427bc2fb3618c10f7509710f5694e4a22c1465db4f97a5a28650924d44036c",
     "audit/models_manifest.json": "1b802e9d8cc139f2bd4199ab0169791d64c669218d16aba747c35f9bfb606093",
     "audit/neural_manifest.json": "975925c391a784f83a997a46b2fa7e0ea540ebad9969ab5e849df382cc52eb1a",
     "audit/provenance_manifest.json": "b33ea51938fcef3c9c440216c38599ebb5b90cef1db84993c43e516bec0d0275",
-    "audit/pytest.log": "8ff71cfbfad97369ead0c2bbfb294af7109aba625f67c1d5292ecf15e38fa68f",
+    "audit/pytest.log": "e975279ec52a6ad0518b913792b810731a2e647e042de44aa6e986f7daf53787",
     "audit/sources_manifest.json": "d0775af938e3fdbaeea42c293437f5b9be2cca3a98d48d3e5729a2e7fc44ffd0",
     "audit/statistics_manifest.json": "ce9520ab70fc51f252eaf5532cb3780e4c2a4c57b84975d1858454b19e90f67f",
     "audit/venue_audit.json": "ca4d5fc1638a6420584950e040b903726e9155d93ee2831a8f7cb978381d4b7d",
@@ -357,11 +357,11 @@
     "manuscript/springer/supplement.tex": "d6afe9162ef322d8f9240510fb6ba3e88813d1d0d8fe806e6b37f195deb7bf99",
     "manuscript/springer/xurl-LICENSE.txt": "43d3c8a85bdc7949ee1ab0ddcd46455d12d47b50349b58a5d71a660656f2badd",
     "manuscript/springer/xurl.sty": "5cf09de8dd52b5e77a12145d4987ab4df75a304174d224aa9562eed3dd141ef3",
-    "manuscript/submission_preflight.txt": "bda3efbac69cbbbebe4021ebd4ae0c0070241d353d4bafad739ea84143f3c051",
-    "manuscript/supplement.docx": "872f85ddf8bf3754340cc2acc25a682c78dad9a7dfc9d34ac2bf62fe9586efe0",
-    "manuscript/supplement.pdf": "3bb8afe48dea097a143e4780bdc73127f4d12e205b03a9f21bb8478ecba59798",
-    "manuscript/transformer_temperature.docx": "ec453c5329397f1cc4f95d27b8ef22207c14390b31dcfdae3d84140d947118db",
-    "manuscript/transformer_temperature.pdf": "18e8e944bcc06392bfb8449625d18e47e1ed86dc6a81e7754d57cf27c6e30bd2",
+    "manuscript/submission_preflight.txt": "2d6263c64d4b343c795b96cbd26f79dece5101f20700dbe49857892cbfbf2687",
+    "manuscript/supplement.docx": "fc1f4acca244cefd6c0a8bf29478d9b7362b1ef5b71af6c44ef8378663e7d777",
+    "manuscript/supplement.pdf": "9ea2c45a64c030f2f52f33fb904774cc9b37ca8d8998def0ce490837e794317b",
+    "manuscript/transformer_temperature.docx": "4846586496e698de7e2e1e5338d9aa743f6903f6cb0904a4c6f6b3cb12f660c4",
+    "manuscript/transformer_temperature.pdf": "119c1f1abdc721f2544dc93e8e2312cecfe08725d43cd60daf890baff82ae9d6",
     "tables/barug_meps_robustness.csv": "cf464dfeba98e81161ed5d588742828fb63252fc6ccaed3cdea31858d5ad8f10",
     "tables/barug_switching.csv": "785e424b31ce0bdafc81d247d138f7bcb860fa839613e17feed6a3a4e281766c",
     "tables/cpu_runtime_summary.csv": "dd0b7bbb846dbd93c3b0d57ee5587ddeae124c8ac123e9ce22c3f7e4eafda5da",

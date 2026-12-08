@@ -18,15 +18,15 @@
     "manuscript/springer/supplement.tex": "d6afe9162ef322d8f9240510fb6ba3e88813d1d0d8fe806e6b37f195deb7bf99",
     "manuscript/springer/xurl-LICENSE.txt": "43d3c8a85bdc7949ee1ab0ddcd46455d12d47b50349b58a5d71a660656f2badd",
     "manuscript/springer/xurl.sty": "5cf09de8dd52b5e77a12145d4987ab4df75a304174d224aa9562eed3dd141ef3",
-    "manuscript/submission_preflight.txt": "bda3efbac69cbbbebe4021ebd4ae0c0070241d353d4bafad739ea84143f3c051",
-    "manuscript/supplement.docx": "872f85ddf8bf3754340cc2acc25a682c78dad9a7dfc9d34ac2bf62fe9586efe0",
-    "manuscript/transformer_temperature.docx": "ec453c5329397f1cc4f95d27b8ef22207c14390b31dcfdae3d84140d947118db"
+    "manuscript/submission_preflight.txt": "2d6263c64d4b343c795b96cbd26f79dece5101f20700dbe49857892cbfbf2687",
+    "manuscript/supplement.docx": "fc1f4acca244cefd6c0a8bf29478d9b7362b1ef5b71af6c44ef8378663e7d777",
+    "manuscript/transformer_temperature.docx": "4846586496e698de7e2e1e5338d9aa743f6903f6cb0904a4c6f6b3cb12f660c4"
   },
   "code": {
     "build_q2_manuscript.py": "eb4a21e9b8b8fc39cc894016f4fdaf9e1cf34e168423c3e846dc8300e73cecb4",
     "uk_pub_q2_article.py": "eed10290374f5d445885fda1af84266524c80c4f33530ad14ea84faebd77c52e",
     "uk_pub_q2_common.py": "bd9e48eec4003fbd092bf3138c3ccd49aea93c5720cb3dd3c89cf8ae2940158c",
-    "uk_pub_q2_submission.py": "2848e59be389ced5998808988ce083ccdc4e56c33ea8f036c220b3c30ad48c26",
+    "uk_pub_q2_submission.py": "243ff60e7e1f99768f72cbf44100bd3923cf7ce75499ce1081d682f2e6e28154",
     "uk_pub_q2_supplement.py": "3a82353e3414fa1a03d7b6119288ca2fcd87708be185b3160c50bea5aa799af8"
   },
   "inputs": {

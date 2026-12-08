@@ -82,17 +82,17 @@ PREFLIGHT = f"""JEAS submission preflight
 
 2. Verify the release and cite the public version.
    Repository: {REPOSITORY}
-   Version: {REPOSITORY}/releases/tag/v1.0.1
+   Version: {REPOSITORY}/releases/tag/v1.0.2
    Run python analysis/barug_forecast_value/decision_audit/uk_pub_q2_verify.py from the original study workspace.
    Run the same command with --standalone in the public checkout to verify the released package and replay its scores.
    The raw SCADA and weather archives retain their source licenses.
 
-3. Archive v1.0.1 in Zenodo.
+3. Archive v1.0.2 in Zenodo.
    Sign in to Zenodo, open https://zenodo.org/account/settings/github/ and authorize access to GitHub.
    Refresh the repository list and enable uk-wind-transformer-thermal-forecasting. With this integration enabled,
    each subsequent published GitHub release automatically triggers a Zenodo record.
-   If v1.0.1 was published before enabling the integration, download its source archive from the release page,
-   upload that archive as Software in Zenodo, select version 1.0.1 and enter the same author and ORCID.
+   If v1.0.2 was published before enabling the integration, download its source archive from the release page,
+   upload that archive as Software in Zenodo, select version 1.0.2 and enter the same author and ORCID.
    Add the repository and release URLs, review the license and metadata, then use Publish to mint the version DOI.
    Cite the version DOI when it is available. A GitHub release alone supplies no Zenodo DOI.
 """

@@ -1,10 +1,10 @@
 {
-  "docx_sha256": "ec453c5329397f1cc4f95d27b8ef22207c14390b31dcfdae3d84140d947118db",
-  "pdf_sha256": "18e8e944bcc06392bfb8449625d18e47e1ed86dc6a81e7754d57cf27c6e30bd2",
-  "supplement_docx_sha256": "872f85ddf8bf3754340cc2acc25a682c78dad9a7dfc9d34ac2bf62fe9586efe0",
-  "supplement_pdf_sha256": "3bb8afe48dea097a143e4780bdc73127f4d12e205b03a9f21bb8478ecba59798",
-  "word_render_sha256": "b29a10f0f9e6de2cfcae2f30d4bbb9761651ac66a2251bed2c9ee815e95facd4",
-  "supplement_word_render_sha256": "13234a9d8963ccd27f949b3b2768cb76db7230e3129400be3c0c62fd93c3a034",
+  "docx_sha256": "4846586496e698de7e2e1e5338d9aa743f6903f6cb0904a4c6f6b3cb12f660c4",
+  "pdf_sha256": "119c1f1abdc721f2544dc93e8e2312cecfe08725d43cd60daf890baff82ae9d6",
+  "supplement_docx_sha256": "fc1f4acca244cefd6c0a8bf29478d9b7362b1ef5b71af6c44ef8378663e7d777",
+  "supplement_pdf_sha256": "9ea2c45a64c030f2f52f33fb904774cc9b37ca8d8998def0ce490837e794317b",
+  "word_render_sha256": "3bb451e6c0c2069d2b9a048a929a074a6235afa4e0b980cd0052c434d47638a4",
+  "supplement_word_render_sha256": "6eee5c4ca1e3e1bcf033ef47bb64ea84f41c1e901c87d3b30dc8daf0935d7e1d",
   "latex_log_sha256": {
     "main": "3c697ed3f68c793a8a8df937191e37938ef768ced51923b26021f0c459bc6aed",
     "supplement": "e6f4f8c2dd82e7635656ecff07d25aed8404a0b4c236bf1388a38a5db5be2456"
