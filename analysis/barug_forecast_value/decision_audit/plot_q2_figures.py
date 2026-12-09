@@ -133,10 +133,10 @@ def excursion_figure(output):
                              gridspec_kw={"height_ratios": [1, .77]})
     wanted = list(POLICIES.values())
     colors = ("#82878c", "#a25a28", "#0072B2", "#222222", "#00865F", "#8459A2")
+    ax_limit = alarm.loc[alarm.policy.isin(wanted), [f"regret_{r}" for r in RATIOS]].max().max()
     for c, farm in enumerate(FARMS):
         a, b = axes[:, c]
         score = alarm.loc[alarm.farm.eq(farm)].set_index("policy").loc[wanted]
-        ax_limit = alarm.loc[alarm.policy.isin(wanted), [f"regret_{r}" for r in RATIOS]].max().max()
         for i, (label, values) in enumerate(score.iterrows()):
             a.plot(RATIOS, values[[f"regret_{r}" for r in RATIOS]].to_numpy(dtype=float), label=label,
                    color=colors[i], marker=MARKERS[i], ms=4, lw=1.35, ls="-" if i >= 3 else "--")
@@ -148,17 +148,23 @@ def excursion_figure(output):
         else:
             a.tick_params(labelleft=False)
         sites = reliability.loc[reliability.farm.eq(farm)]
-        matrix = sites.pivot(index="wind", columns="temperature", values="covered").loc[list(WIND_LABELS), list(TEMP_LABELS)]
+        grid = sites.set_index(["wind", "temperature"]).reindex(pd.MultiIndex.from_product([WIND_LABELS, TEMP_LABELS]))
+        matrix = grid.covered.to_numpy().reshape(len(WIND_LABELS), len(TEMP_LABELS))
+        sample_sizes = grid.pairs.to_numpy().reshape(matrix.shape)
         cm = matplotlib.colormaps["YlGnBu"].with_extremes(bad="#e6e6e6")
-        mesh = b.imshow(100*matrix.to_numpy(), vmin=0, vmax=100, cmap=cm, aspect="auto")
-        for (i, j), value in np.ndenumerate(matrix.to_numpy()):
-            b.text(j, i, f"{100*value:.0f}%" if np.isfinite(value) else "NA", va="center", ha="center",
-                   color="white" if value >= .65 else "#20252a", fontsize=8)
+        mesh = b.pcolormesh(np.arange(len(TEMP_LABELS)+1)-.5, np.arange(len(WIND_LABELS)+1)-.5,
+                            100*matrix, vmin=0, vmax=100, cmap=cm)
+        b.invert_yaxis()
+        for (i, j), value in np.ndenumerate(matrix):
+            pct = f"{100*value:.0f}%" if np.isfinite(value) else "NA"
+            b.text(j, i, f"{pct}\nn={sample_sizes[i, j]}", va="center", ha="center",
+                   color="white" if value >= .65 else "#20252a", fontsize=7.7, linespacing=1.0)
         b.set(xticks=range(3), xticklabels=("<P90", "P90-<P95", ">=P95"), yticks=range(4),
               yticklabels=WIND_LABELS if c == 0 else [], xlabel="Realized temperature")
         if c == 0:
             b.set_ylabel("Wind at issue (m/s)")
     cb = fig.colorbar(mesh, ax=axes[1, :], fraction=.04, pad=.025, ticks=[0, 50, 100])
+    cb.solids.set_rasterized(False)
     cb.set_label("CQR coverage (%)", size=8)
     ordered = axes[0, 0].get_legend_handles_labels()
     fig.legend(*ordered, loc="outside lower center", frameon=False, ncol=3, fontsize=8)

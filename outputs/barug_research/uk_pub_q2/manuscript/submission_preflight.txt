@@ -1,20 +1,27 @@
 JEAS submission preflight
 
 1. Submit the named copy for single-blind review.
-   Main file: transformer_temperature.docx or the complete springer source directory as requested by the portal.
-   Review PDF: transformer_temperature.pdf. Supplement: supplement.pdf and editable source as requested.
-   The Word manuscript has double-spaced body text, continuous line numbers and editable equations and tables.
+   Main manuscript: transformer_temperature.docx
+   Additional file 1 (Supplementary Material): supplement.pdf
+   Cover letter: cover_letter_jeas.docx for file upload or cover_letter_jeas.txt for a text box.
+   Use transformer_temperature.pdf in a dedicated review PDF field and supplement.docx if editable supplement source is requested.
+   Use the complete springer source directory if the portal requests LaTeX sources.
    JEAS is listed by DOAJ as having no APC and no other author charges. Confirm the current terms in the portal.
    The sole author reviews the final files, claims and disclosure before submission.
 
-2. Verify the release and cite the public version.
-   Repository: https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting
-   Version: https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting/releases/tag/v1.0.3
-   Zenodo archive (concept DOI resolving to latest synced release): https://doi.org/10.5281/zenodo.24973031
+2. Verify this submission and locate the forecast archive.
    Run python analysis/barug_forecast_value/decision_audit/uk_pub_q2_verify.py from the original study workspace.
-   Run the same command with --standalone in the public checkout to verify the released package and replay its scores.
-   The raw SCADA and weather archives retain their source licenses.
+   The submission files and reproducibility package are in GitHub release v1.0.4 at https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting/releases/tag/v1.0.4
+   Zenodo concept DOI for the release series: https://doi.org/10.5281/zenodo.24973031
+   Select v1.0.4 in the archive's version list for this snapshot.
+   Use --standalone in the public checkout to verify and replay the results, including the paired alarm-cost comparison in Supplement K3.
 
-3. Confirm v1.0.3 in Zenodo.
-   Zenodo webhook integration is enabled for uk-wind-transformer-thermal-forecasting.
-   Publishing v1.0.3 automatically mints the updated version record linked under concept DOI 10.5281/zenodo.24973031.
+3. If separate figures are requested, use the PDFs in the order below. The corresponding PNGs are 300 DPI.
+   Figure 1: figure_protocol.pdf
+   Figure 2: figure_1_model_families.pdf
+   Figure 3: figure_2_mechanisms.pdf
+   Figure 4: figure_3_operations.pdf
+   Figure 5: figure_hot_episodes.pdf
+   Figure 6: figure_excursion_utility.pdf
+   Figure 7: figure_4_held_turbine.pdf
+   Figure 8: figure_5_cross_asset.pdf

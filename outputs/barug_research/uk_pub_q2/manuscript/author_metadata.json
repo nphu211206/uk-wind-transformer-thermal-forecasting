@@ -13,10 +13,10 @@
   ],
   "ethics": "Not applicable. This study uses retrospective public telemetry and numerical weather archives with no human or animal subjects.",
   "consent_for_publication": "Not applicable.",
-  "data_availability": "Public SCADA and weather inputs are identified in the dataset and archive references. Analysis code, matched forecast outputs, supplementary tables and the verification manifest are available at https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting and archived in Zenodo at https://doi.org/10.5281/zenodo.24973031.",
+  "data_availability": "Public telemetry and weather inputs are identified in the dataset and archive references. The fixed forecast panels, analysis code and submission files are available in release v1.0.4 at https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting/releases/tag/v1.0.4. The verifier replays the forecast scores and the paired alarm-cost contrasts reported in Supplement K3. The Zenodo concept DOI for the release series is https://doi.org/10.5281/zenodo.24973031.",
   "competing_interests": "The author declares no competing interests.",
   "funding": "The author received no external funding for this research.",
   "contributions": "Nguyen Phu Toan is the sole author and takes responsibility for the study design, analysis and manuscript.",
   "acknowledgements": "Not applicable.",
-  "ai_disclosure": "The author used generative AI tools solely for language polishing and routine scripting assistance during manuscript preparation. The author directed all study design and statistical analyses, verified all numerical outputs and takes full responsibility for the final manuscript."
+  "ai_disclosure": "Generative AI tools assisted with drafting analysis code and editing the manuscript. The author directed the study design and statistical analysis, verified the outputs and takes responsibility for the work."
 }

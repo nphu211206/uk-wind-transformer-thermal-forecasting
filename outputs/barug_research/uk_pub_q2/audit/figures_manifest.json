@@ -1,26 +1,26 @@
 {
   "stage": "figures",
   "outputs": {
-    "figures/figure_1_model_families.pdf": "2534f43c53e9257c69851cd266c71c669763c35537282f59b0ffeeffba13b0bc",
+    "figures/figure_1_model_families.pdf": "51ec0975cc23e2685e13103a7a1d7f0fab6453a5c3b32dd6b71f3fa3191181d4",
     "figures/figure_1_model_families.png": "26d39e558d0b6b9d6fb48752672f871a4c7144ad96754eb9e44b1e9198897bf9",
-    "figures/figure_2_mechanisms.pdf": "b49cf3977110e367c70e43eafc2b7dda48504093ffe1de4ee7e521e6f4f6fe87",
+    "figures/figure_2_mechanisms.pdf": "c6a855feefaf4dc8451180192286836d7b3f63cd5cef87caa767b1f0251c1248",
     "figures/figure_2_mechanisms.png": "a550e89ac3cd185502b2db8a18a921d78c33472eb7cc3f9665367e10502ffb48",
-    "figures/figure_3_operations.pdf": "39cabfb05a95b20083345798a8db0f4d2253f16c123b9037cd189d57de494dcc",
+    "figures/figure_3_operations.pdf": "8f0705e65a0528411818453b8abe5468e43aaaac3ca2a9bd613e28fadf124c56",
     "figures/figure_3_operations.png": "f55f3ce4a5fb9b754b79df8a6759d2af8c901b175a979b28d0a9a06da3a2ac01",
-    "figures/figure_4_held_turbine.pdf": "ae9134369e68038f194d830c8785e2ec9dcc7ce19999717b5a2e78c2ddd41aac",
+    "figures/figure_4_held_turbine.pdf": "22c82d2e44291840ef9f3ff13e08a6317cf2113f0971a99a14bd2be1054d7583",
     "figures/figure_4_held_turbine.png": "e4129b948c21d6f5620d29ea3cf5199965edad6e21d91a4f7166674487c7c22d",
-    "figures/figure_5_cross_asset.pdf": "0dfe39ba5c4d21031bff81daf7edce1f4195fa860a7b28851d33dde925cc288c",
+    "figures/figure_5_cross_asset.pdf": "eddf7661d25ce184d0d70401df5d0f056f1339eead54c6a3994651e6892464c7",
     "figures/figure_5_cross_asset.png": "3889812d7e7559a9e3f5603030218f19287c4be71eae5b14b574f08fc5c7356c",
-    "figures/figure_excursion_utility.pdf": "a14d09a6130bfd89e979d678eb22f951e204f98495000fda05aa69e83d498955",
-    "figures/figure_excursion_utility.png": "f0642a913c381e99bb4a423cf2f897be3fb50bdc7ee1503a9ad27326feed527d",
-    "figures/figure_hot_episodes.pdf": "505d79ef17935fafe9e9b4713dec7949662a30fa1b02353dd5249d0ebea04f37",
+    "figures/figure_excursion_utility.pdf": "a1c242f6cedbfbaba2d24522be34baa80e20f4784e49395cad843108eb2a3ccd",
+    "figures/figure_excursion_utility.png": "792fb89a7b433200d01d68bed3ecf52d97b484b5212b422c4495e529b31099a8",
+    "figures/figure_hot_episodes.pdf": "8aa2c9d2ae2a6e4d29517754d0ae101db06c66c030c35580e566f8b948a094f2",
     "figures/figure_hot_episodes.png": "7853157e27c8140d3b32ea172cfeba9cd72bb011865d09e66e06477b68f4ebfe",
-    "figures/figure_protocol.pdf": "cb5b7b50a4d55eb6be933a3af058e940887cb5462a5c5c7660706bbf3e39d35a",
+    "figures/figure_protocol.pdf": "1dfb58b5d565a318d01f6b9d510fed0581ae380b1832c342c281f368c52ec146",
     "figures/figure_protocol.png": "083889174e5b9f56664819a90033342d44ad6f02e13fc8b9fdb7fdf279429861"
   },
   "code": {
-    "plot_q2_figures.py": "221cd07de5cd2b3d53db560a362e66f37c6d0809760549a4d99eda01b632886f",
-    "uk_pub_q2_alarms.py": "f938bc6a38c86394ab52dec17c61ebb0217450996c9d7ca8316caab58b6f6592",
+    "plot_q2_figures.py": "ce50c442bad31a6918eebf7b571e14f1a4f2069a850ee1c256365fd1fe5fd22d",
+    "uk_pub_q2_alarms.py": "9af7095d900fd8991fa0ccac0a6bcbe15010123b3621f7b93207225ecfba6520",
     "uk_pub_q2_common.py": "bd9e48eec4003fbd092bf3138c3ccd49aea93c5720cb3dd3c89cf8ae2940158c"
   },
   "inputs": {},
@@ -29,7 +29,7 @@
     "statistics_manifest.json": "ce9520ab70fc51f252eaf5532cb3780e4c2a4c57b84975d1858454b19e90f67f",
     "held_extension_manifest.json": "f7410a2453da7a8cb974724b4c0a5912ef99e71ba75fc83d3664a4846a93dbc2",
     "editor_audit_manifest.json": "4e72ef5405fee3f6ac8bb9e7da08b22661d4382950bba88d2bb82a5135041a41",
-    "alarms_manifest.json": "dac83ffc3803f9411a3e97146da8c350eda8d0dca988d981fef070d3e824fe6b"
+    "alarms_manifest.json": "56f3b69c98bf3aeff83339a4077b7955896b29a170f25b78544a4ebc2dfd847f"
   },
   "design": {
     "figures": [

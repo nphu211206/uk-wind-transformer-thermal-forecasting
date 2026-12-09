@@ -1,12 +1,13 @@
 {
   "stage": "alarms",
   "outputs": {
+    "tables/excursion_alarm_cost_contrasts.csv": "13682533088bb48b6b0fabd7c8ed8215253ce7e2f93a5594b0fd98b9ac6183f6",
     "tables/excursion_alarm_scores.csv": "ec5bfd2de8911aca656a1bb03cdd17ce602357011cb8cb2458e5b5b5aa59f1de",
     "tables/excursion_cases.parquet": "69a90cf39f252c268ab3c7315affddf3b68281ce2a30a8a6621d3dfe2939306e",
     "tables/excursion_interval_strata.csv": "026dcac393728824eaf0073e3340dbd6cbb1d52a08ecc1adca53c1af4de41cac"
   },
   "code": {
-    "uk_pub_q2_alarms.py": "f938bc6a38c86394ab52dec17c61ebb0217450996c9d7ca8316caab58b6f6592",
+    "uk_pub_q2_alarms.py": "9af7095d900fd8991fa0ccac0a6bcbe15010123b3621f7b93207225ecfba6520",
     "uk_pub_q2_common.py": "bd9e48eec4003fbd092bf3138c3ccd49aea93c5720cb3dd3c89cf8ae2940158c",
     "uk_pub_q2_stats.py": "c0f5d3d7245db8bc8a8f35dfad94a4732e18bd9ada0e5341b06abc5f7503eb90"
   },
@@ -19,6 +20,7 @@
   "design": {
     "estimand": "Hour 24 case-level fixed alarms at each farm's frozen pretest P90 and P95. Thresholded held-out predictions are never refit.",
     "costs": "Cost per 100 paired cases above perfect classification, in false-alarm cost units. Miss-to-false-alarm ratios 2, 5 and 10.",
+    "contrasts": "Candidate minus raw upper-bound cost per 100 cases on identical endpoints. Pointwise percentile intervals use 4000 paired resamples of 14- or 28-day calendar blocks from 2020-12-28.",
     "strata": "Use wind available at issue. Temperature strata are retrospective evaluation groups. Show empty cells and denominators."
   }
 }

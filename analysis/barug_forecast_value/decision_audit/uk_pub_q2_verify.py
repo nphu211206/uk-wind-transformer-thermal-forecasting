@@ -13,8 +13,8 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-from build_q2_manuscript import display
-from uk_pub_q2_alarms import alarm_scores, case_panel, coverage_scores
+from build_q2_manuscript import INTERNAL_VERSION, display
+from uk_pub_q2_alarms import alarm_cost_contrasts, alarm_scores, case_panel, coverage_scores
 from uk_pub_q2_article import Equation, Figure, Table, article
 from uk_pub_q2_common import CASE, FROZEN, KEY, OUTPUT, SOURCE, V2, exact_match, panels, read_json, sha256, verify_baseline, write_json
 from uk_pub_q2_editor_audit import diagnose_transfer, operational_examples, peak_bias_controls, persistence_controls
@@ -25,7 +25,7 @@ from uk_pub_q2_neural import ARMS as NEURAL_ARMS, FARMS as NEURAL_FARMS, FAMILIE
 from uk_pub_q2_stats import (attach_thresholds, ensemble_scores, external_tables, interval_inputs, interval_scores,
                             mechanism_tables, model_scores)
 from uk_pub_q2_supplement import supplement
-from uk_pub_q2_submission import DECLARATIONS, REPOSITORY, author_info
+from uk_pub_q2_submission import DECLARATIONS, RELEASE_URL, ZENODO_URL, author_info
 from uk_rnd_v3_transfer import FIT_START
 from uk_scada_harmonized import ASSETS
 
@@ -215,7 +215,8 @@ def check_alarms(output, standalone=False):
     for col in ("actual", "direct", "anchored"):
         exact_match(refs, cases, CASE, col)
     return dict(cases=len(cases), alarm_rows=expect_csv(alarm_scores(cases), tables / "excursion_alarm_scores.csv"),
-                interval_rows=expect_csv(coverage_scores(cases), tables / "excursion_interval_strata.csv"))
+                interval_rows=expect_csv(coverage_scores(cases), tables / "excursion_interval_strata.csv"),
+                cost_contrasts=expect_csv(alarm_cost_contrasts(cases), tables / "excursion_alarm_cost_contrasts.csv"))
 
 
 def check_layout(output):
@@ -238,6 +239,7 @@ def check_layout(output):
     assert len(word.element.xpath(".//m:oMath")) == expected_equations
     assert word.styles["Normal"].paragraph_format.line_spacing == 2.0
     assert word.sections[0]._sectPr.xpath("./w:lnNumType")[0].get(qn("w:restart")) == "continuous"
+    assert not word.element.xpath(".//w:tbl//w:shd")
     for k in ("main_pdf", "main_word"):
         checked = proof["checks"][k]
         assert checked["compared_numeric_cells"] > 0 and checked["compared_table_numbers"] > 0
@@ -245,9 +247,13 @@ def check_layout(output):
     assert compare_main(pdf, main_tables(output)) == proof["checks"]["main_pdf"]["per_table"]
     word_text = "\n".join(p.text for p in word.paragraphs)
     assert "[[" not in word_text and "<<" not in word_text
+    references = next(i for i, p in enumerate(word.paragraphs) if p.text == "References")
+    assert all(p.paragraph_format.line_spacing in (None, 2.0) for p in word.paragraphs[references+1:])
     for table, block in zip(word.tables, (b for _, items in structure for b in items if isinstance(b, Table)), strict=True):
+        assert "".join(table._tbl.getnext().xpath(".//w:t/text()")) == display(block.note)
         for cells, row in zip(table.rows, (block.columns, *block.rows), strict=True):
             assert tuple(c.text for c in cells.cells) == tuple(map(display, row))
+            assert not any(re.search(r"\b\d{1,3}(?:,\d{3})+\b", c.text) for c in cells.cells)
     with fitz.open(pdf) as rendered:
         assert len(rendered) == proof["pdf_pages"]
         txt = "\n".join(page.get_text() for page in rendered)
@@ -265,13 +271,13 @@ def check_layout(output):
         with fitz.open(file.with_suffix(".pdf")) as figure:
             assert len(figure) == 1 and figure[0].get_drawings()
     source = (files / "springer" / "main.tex").read_text("ascii")
-    assert not re.search(r"\b(v[0-3]|handoff|CPU sprint)\b", source, re.I)
+    assert not INTERNAL_VERSION.search(source)
     if (files/"author_metadata.json").is_file() and read_json(output/"audit/manuscript_manifest.json")["design"]["review_mode"] == "single_blind":
         info = author_info(files/"author_metadata.json")
         headings = {p.text for p in word.paragraphs if p.style.name == "Heading 2"}
         assert {name for name, _ in DECLARATIONS} <= headings
         assert all(a["orcid"] in word_text and a["email"] in word_text and a["orcid"] in source for a in info["authors"])
-        assert REPOSITORY in word_text and f"\\url{{{REPOSITORY}}}" in source
+        assert all(url in word_text and f"\\url{{{url}}}" in source for url in (RELEASE_URL, ZENODO_URL))
         shown = " ".join(txt.split())
         for text in ("Electric Power Systems Research 234", "Energies 17(12)", "3538", "3548", "0009-0005-0529-2131"):
             assert text in shown, text

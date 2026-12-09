@@ -76,6 +76,38 @@ def alarm_scores(panel):
     return pd.DataFrame(rows)
 
 
+def alarm_cost_contrasts(panel):
+    """Paired cost differences with temporal clustering and equal weight per case."""
+    rows = []
+    epoch = pd.Timestamp("2020-12-28")
+    for farm, cases in panel.groupby("farm"):
+        dates = (cases.origin.dt.normalize() - epoch).dt.days
+        for threshold in ("p90", "p95"):
+            level = cases[threshold]
+            event = cases.actual.ge(level)
+            raw = cases.raw_upper.ge(level)
+            for key in ("scenario_risk", "scenario_guard"):
+                candidate = cases[key + "_upper"].ge(level)
+                extra_false = (candidate & ~event).astype(int) - (raw & ~event)
+                extra_miss = (~candidate & event).astype(int) - (~raw & event)
+                for ratio in RATIOS:
+                    delta = extra_false + ratio * extra_miss
+                    result = dict(farm=farm, threshold=threshold.upper(), miss_cost=ratio, policy=INTERVALS[key],
+                                  pairs=len(cases), issue_days=dates.nunique(), difference=100 * delta.mean())
+                    for block in (14, 28):
+                        totals = delta.groupby(dates // block).agg(["sum", "size"])
+                        if len(totals) < 2:
+                            lo, hi = np.nan, np.nan
+                        else:
+                            rng = np.random.default_rng(1623 + block)
+                            draw = rng.integers(len(totals), size=(4000, len(totals)))
+                            sample = 100 * totals["sum"].to_numpy()[draw].sum(axis=1) / totals["size"].to_numpy()[draw].sum(axis=1)
+                            lo, hi = np.quantile(sample, [.025, .975])
+                        result.update({f"blocks{block}": len(totals), f"lo{block}": lo, f"hi{block}": hi})
+                    rows.append(result)
+    return pd.DataFrame(rows)
+
+
 def coverage_scores(panel):
     rows = []
     wind_group = pd.cut(panel.W0, [-np.inf, 5, 10, 15, np.inf], right=False, labels=WIND_LABELS)
@@ -97,10 +129,12 @@ def coverage_scores(panel):
 def run(output):
     panel = case_panel(output)
     paths = [table(output, "excursion_cases.parquet", panel), table(output, "excursion_alarm_scores.csv", alarm_scores(panel)),
-             table(output, "excursion_interval_strata.csv", coverage_scores(panel))]
+             table(output, "excursion_interval_strata.csv", coverage_scores(panel)),
+             table(output, "excursion_alarm_cost_contrasts.csv", alarm_cost_contrasts(panel))]
     record(output, "alarms", paths, [Path(__file__).name, "uk_pub_q2_stats.py"], parents=("models", "statistics"),
            design=dict(estimand="Hour 24 case-level fixed alarms at each farm's frozen pretest P90 and P95. Thresholded held-out predictions are never refit.",
                        costs="Cost per 100 paired cases above perfect classification, in false-alarm cost units. Miss-to-false-alarm ratios 2, 5 and 10.",
+                       contrasts="Candidate minus raw upper-bound cost per 100 cases on identical endpoints. Pointwise percentile intervals use 4000 paired resamples of 14- or 28-day calendar blocks from 2020-12-28.",
                        strata="Use wind available at issue. Temperature strata are retrospective evaluation groups. Show empty cells and denominators."))
     print(f"Excursion audit: {len(panel):,} common endpoints across {panel.farm.nunique()} farms", flush=True)
 

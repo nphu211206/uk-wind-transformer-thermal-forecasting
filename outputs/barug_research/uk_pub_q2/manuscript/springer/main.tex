@@ -38,7 +38,7 @@
 
 \affil[1]{\orgname{Department of Information Technology, Hanoi University of Business and Technology, 29A, Lane 124 Vinh Tuy Street, Vinh Hung Ward, Hanoi, Vietnam}}
 
-\abstract{Day-ahead transformer-temperature forecasts depend on how a model represents uncertain electrical heating. We compare matched direct and thermal-residual forecasts across 41 wind turbines at three UK farms using 77,095 paired 12 UTC forecast targets and 32,529 held-turbine endpoints. The direct and anchored heads receive the same issued weather, current and thermal features. Across Ridge, histogram gradient boosting, temporal convolution and LightGBM, both block intervals favor anchoring in 11 of 24 within-farm comparisons and favor the direct head in 0. Averaging scenario maxima improves standalone peak forecasts relative to the maximum of their mean path. With both estimators given rolling median-bias correction, the MAE gains are 0.811 \textdegree{}C at Kelmarsh and 0.661 \textdegree{}C at Penmanshiel. The 0.024 \textdegree{}C gain at Hill of Towie is uncertain. On 31,580 held-turbine maxima, histogram boosting gains 0.640 \textdegree{}C at Kelmarsh and 0.336 \textdegree{}C at Penmanshiel. At Penmanshiel, both neural heads lose endpoint accuracy when anchored. Risk-group calibration improves hot-endpoint interval scores over raw quantiles. The incremental benefit of anchoring depends on the target, readout and farm.}
+\abstract{Uncertain electrical heating can alter both the daily maximum and the hour-24 value of wind-turbine transformer temperatures. We use archived weather forecasts and observed telemetry from 41 turbines at three UK farms to compare direct and thermal-residual models on identical predictors and 77,095 paired day-ahead targets. Both calendar-block intervals favor anchoring in 11 of 24 within-farm contrasts, including 8 daily-maximum contrasts. A separate experiment holds the scenario mean path fixed. After each estimator receives a rolling bias correction, averaging scenario maxima lowers mean absolute error by 0.811 \textdegree{}C at Kelmarsh and 0.661 \textdegree{}C at Penmanshiel. The 0.024 \textdegree{}C gain at Hill of Towie is uncertain. On 31,580 held-turbine maxima, histogram boosting gains 0.640 \textdegree{}C at Kelmarsh and 0.336 \textdegree{}C at Penmanshiel. Both neural models lose endpoint accuracy when anchored at Penmanshiel. Risk-group calibration improves hot-endpoint interval scores at all three farms. For fixed excursion alerts, the preferable upper bound depends on the relative cost of missing an excursion.}
 
 \keywords{Transformer temperature, Day-ahead forecasting, Wind turbine SCADA, Thermal scenarios, Conformal calibration, Turbine transfer}
 
@@ -46,22 +46,22 @@
 
 \section{Introduction}
 
-A day-ahead temperature forecast can help an operator anticipate thermal excursions, prioritize inspections and plan monitoring. A thermal model gives the forecaster an explicit way to propagate load and weather, but uncertain wind and electrical current can erode the value of that propagation. We ask when a thermal anchor improves the forecast given the same information available to a direct model. The question concerns the logged temperature channel, its hour-24 endpoint and the maximum of the 24 hourly values.
+Operators can use day-ahead temperature forecasts to plan monitoring before a turbine transformer warms. A forecast for the end of the day can miss an earlier peak. Both targets depend on future wind and electrical loading, which enter the thermal model with forecast error. We ask when a thermal anchor improves predictions of the logged temperature channel given the same information available to a direct model. We evaluate the hour-24 endpoint and the maximum of the 24 hourly means separately.
 
 Top-oil studies provide important benchmarks with different information sets. Tembo et al. studied a single transformer over 190 days using station weather, multiple neural architectures and raw quantile intervals. Wang et al. examined 15 min top-oil forecasts on two ONAN transformers with IEEE/IEC and neural controls. Hadzhamolla et al. compared physics-aware neural ODEs and LSTMs across fifteen Norwegian transformers and documented a minimum history requirement for stable integration. Angus et al. used quantile boosting across 644 LV transformers and studied forecast sensitivity by perturbing measured temperature. This study extends that design space with archived issued NWP, matched current streams and temperature-label exclusion for a held turbine. Absolute errors from these studies refer to different sensors, horizons and inputs \cite{tembo,wang,hadzhamolla,angus}.
 
 In wind energy, Hartmann et al. connect wind farm output to substation transformer loading. Jia et al. study wind turbine drivetrain state. Hu and Hu evaluate short-horizon fleet power prediction and retrain on Penmanshiel for an external-site check. Wu et al. benchmark offshore flow surrogates and Shi et al. evaluate distributed wind and solar power forecasters with ablations. WPBench emphasizes identical information and evaluation cases across model families. Conformal prognostics has also been applied to wind turbine thermal anomalies. These studies motivate a matched design and operational scoring \cite{hartmann,jia,hu,wu,shi,zhu,benabdesselam}.
 
-We use four model families to distinguish the effect of a thermal anchor from the value of its inputs. The peak experiment holds the mean thermal path fixed and tests whether the aggregation gain survives a rolling scalar correction. The transfer experiment excludes temperature targets of one turbine at a time. Optical winding measurements at Barug and phase measurements in the EDP archive test the downstream effect of a current upgrade on separate datasets. Table~\ref{tab:related} summarizes the differences in targets, forecast information and evaluation boundaries.
+The direct model sees the same thermal summaries as the anchored model. The paired comparison therefore estimates the effect of using the thermal prediction as an additive starting point. We also hold the mean thermal path fixed to test whether averaging scenario peaks adds value after rolling bias correction. The held-turbine analysis repeats the matched model comparison with the target turbine's temperature labels excluded from fitting. Finally, we compare fixed excursion alerts to test whether better interval scores translate into lower alarm cost. Table~\ref{tab:related} locates the study among related approaches.
 
 \begin{table}[!htbp]
-\caption{Comparison with closely related studies. Entries describe the evaluation available in the cited source or registry.}
+\caption{Comparison with closely related studies}
 \label{tab:related}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\linewidth}{@{}>{\hsize=1.08\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.05\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.08\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.88\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=0.91\hsize\linewidth=\hsize\raggedright\arraybackslash}X>{\hsize=1.00\hsize\linewidth=\hsize\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Study} & \textbf{Target and asset} & \textbf{Weather input and horizon} & \textbf{Transfer holdout} & \textbf{Uncertainty calibration} & \textbf{Empirical boundary} \\
+\textbf{Study} & \textbf{Target and asset} & \textbf{Weather input and horizon} & \textbf{Transfer evaluation} & \textbf{Uncertainty calibration} & \textbf{Empirical boundary} \\
 \midrule
 Tembo et al. (2026) & Top oil, one transformer & Observed station weather, short-term forecasts & Within one asset & Raw quantiles & 190 days of telemetry \\
 Wang et al. (2026) & Top oil, two ONAN transformers & Measured ambient, 15 min & Two asset datasets & Not reported in audit & Loading-guide and equipment inputs \\
@@ -72,14 +72,17 @@ Benabdesselam et al. (2026) & Thermal anomaly, 207 wind turbines & SCADA, early 
 This study & Logged temperature, 41 wind turbines & Issued GFS, 24 h and window maximum & Held turbine at known farm & Risk-group CQR and upper guard & Fixed telemetry thresholds and one weather cycle \\
 \bottomrule
 \end{tabularx}
+\par\smallskip{\raggedright Entries describe the evaluation reported in the cited source.\par}
 \end{table}
 
-\section{Data and issue-time protocol}
+\section{Materials and methods}
+
+\subsection{Data and issue-time protocol}
 
 The UK panel uses public Kelmarsh, Penmanshiel and Hill of Towie SCADA releases. The first two farms use the Greenbyte transformer temperature channel. Towie uses the logged transformer-temperature field from the temperature table. Sensor mounting, winding hotspot equivalence and thermal calibration are unresolved across the fleet. We therefore retain farm-level results, with no pooled temperature effect across farms or sensor types. The archive covers 2021 through 2024 for Kelmarsh and Penmanshiel and through 2025 for Towie. Table~\ref{tab:inventory} reports the available hourly observations \cite{kelmarsh_data,penmanshiel_data,towie_data}.
 
 \begin{table}[!htbp]
-\caption{SCADA inventory after hourly aggregation. The last column requires all four primary channels.}
+\caption{SCADA inventory after hourly aggregation}
 \label{tab:inventory}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -87,11 +90,12 @@ The UK panel uses public Kelmarsh, Penmanshiel and Hill of Towie SCADA releases.
 \toprule
 \textbf{Farm} & \textbf{Turbines} & \textbf{Hourly rows} & \textbf{Valid temperature} & \textbf{All channels} \\
 \midrule
-Kelmarsh & 6 & 210,378 & 205,716 & 205,341 \\
-Penmanshiel & 14 & 405,139 & 399,269 & 398,140 \\
-Hill of Towie & 21 & 900,662 & 898,830 & 898,827 \\
+Kelmarsh & 6 & 210378 & 205716 & 205341 \\
+Penmanshiel & 14 & 405139 & 399269 & 398140 \\
+Hill of Towie & 21 & 900662 & 898830 & 898827 \\
 \bottomrule
 \end{tabularx}
+\par\smallskip{\raggedright The last column requires all four primary channels.\par}
 \end{table}
 
 We shift start-stamped Greenbyte observations to the UTC end of each 10 min interval and retain end-stamped Towie observations on their native grid. Numeric temperature must lie within the inclusive range -10 to 180 \textdegree{}C. Duplicate copies with agreeing finite values collapse to one observation and conflicting fields are set missing. We require all six 10 min values for each hourly channel and calculate heating from the mean of the six squared current values. Squaring their mean would discard within-hour variation. The recorded single-phase current (L1 or U at the Greenbyte sites and R at Towie) serves as an electrical-heating proxy.
@@ -103,20 +107,21 @@ q_h=\frac{1}{6}\sum_{r=1}^{6}\bigl(I_{h,r}/1000\bigr)^2.
 Park et al. documented overlapping 81-segment exports and float32 temperature sentinels in the source release. We recounted each of the 24 archived turbine-year members, then matched the counts to the recorded cleaner logs. The 2023 and 2024 files each showed 80 backward time resets per turbine. Reconciliation removed 25,466,400 excess rows across 628,800 repeated asset-time keys and recovered valid temperature at 622,197 repeated stamps containing null copies. In the 2021 to 2024 evaluation inventory the cleaner rejected 3 readings below -10 \textdegree{}C, including 2 at the float32 representation of -273.2 \textdegree{}C. Table~\ref{tab:cleaning} reports counts by year for this temperature channel \cite{park}.
 
 \begin{table}[!htbp]
-\caption{Recount of the selected Kelmarsh temperature channel. Excess rows and recovered temperature stamps refer to asset and aligned time keys.}
+\caption{Recount of the selected Kelmarsh temperature channel}
 \label{tab:cleaning}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{@{}>{\hsize=0.50\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.91\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.91\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.28\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.13\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.27\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\hsize=0.51\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.77\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=0.93\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.32\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.16\hsize\linewidth=\hsize\raggedleft\arraybackslash}X>{\hsize=1.31\hsize\linewidth=\hsize\raggedleft\arraybackslash}X@{}}
 \toprule
 \textbf{Year} & \textbf{Raw rows} & \textbf{Excess rows} & \textbf{Recovered stamps} & \textbf{Below -10 \textdegree{}C} & \textbf{Float32 sentinel} \\
 \midrule
-2021 & 315,360 & 0 & 0 & 0 & 0 \\
-2022 & 315,360 & 0 & 0 & 3 & 2 \\
-2023 & 13,048,560 & 12,733,200 & 313,348 & 0 & 0 \\
-2024 & 13,049,424 & 12,733,200 & 308,849 & 0 & 0 \\
+2021 & 315360 & 0 & 0 & 0 & 0 \\
+2022 & 315360 & 0 & 0 & 3 & 2 \\
+2023 & 13048560 & 12733200 & 313348 & 0 & 0 \\
+2024 & 13049424 & 12733200 & 308849 & 0 & 0 \\
 \bottomrule
 \end{tabularx}
+\par\smallskip{\raggedright Excess rows and recovered temperature stamps refer to asset and aligned time keys.\par}
 \end{table}
 
 Each forecast originates at 12 UTC and uses the archived 00 UTC GFS run. We align its valid times to the completed local observation history, interpolate issued weather to hourly times, and predict hour 24 and the largest of the 24 hourly temperature means. The common panel starts in July 2022 and requires the earlier issue-latency eligibility checks as well as a valid target. Scores evaluate nominal 12 UTC forecasts. Each training label and scenario donor matures before its fit cutoff (Figure~\ref{fig:figure_protocol}) \cite{nwp}.
@@ -133,7 +138,7 @@ Each forecast originates at 12 UTC and uses the archived 00 UTC GFS run. We alig
 
 \end{figure}
 
-\section{Forecast architectures and transfer design}
+\subsection{Forecast architectures and transfer design}
 
 A current service predicts time-ordered heating paths from issued wind, air and local electrical or operating history. Candidates model conditional mean or median heat, low-current conditions and short energy blocks. In the scenario system, archived errors from matured cases supply joint wind and heating perturbations. Donors are retrieved from nearby forecast contexts with a distinct prior issue date for each draw in the available library. At full support, the ensemble uses 16 draws. The deviations are recentered on forecast wind and heat, and heat is clipped to nonnegative, historically bounded values.
 
@@ -163,15 +168,15 @@ Ridge uses training-only scaling, histogram boosting uses absolute loss with ear
 
 Within each farm the heads use expanding quarterly fits. In transfer, the held turbine's temperature targets are excluded from both pooled thermal fitting and annual expanding readout fits. Issue-time telemetry from that turbine and its current-service history remain available. This tests zero target-label fitting on a turbine at a known site. Its measured temperature at issue remains an input to both heads. A dense two-seed head flattens the same issued sequences on the frozen transfer endpoints and uses the same training budget. For the maximum extension, we intersect the endpoint keys with the frozen complete-maximum panel. Ridge and histogram boosting receive the same peak and endpoint summaries, with maxima computed from each static pooled thermal path.
 
-\section{Paired and probabilistic evaluation}
+\subsection{Paired and probabilistic evaluation}
 
 We average losses across turbines on a date, then across available dates within each month, and weight months equally. Forecast evaluation includes MAE, the square root of mean squared loss, signed bias, and MAE above fixed pretest 90th and 95th percentile temperature thresholds. The archived hot tail is scored separately. Transfer tail thresholds use pretest observations from source turbines. We resample complete farm dates in 14-day and 28-day calendar blocks. A positive difference denotes a lower anchored error. These pointwise 95\% intervals are unadjusted. We use 'supported' when both intervals exclude zero in the stated direction. An interval covering zero leaves the direction uncertain.
 
-Diebold-Mariano tests use date-level paired absolute and squared loss differences and Bartlett heteroskedasticity and autocorrelation adjustments at 14- and 28-day lags. The calendar construction retains gaps between observed dates. Holm corrections are applied within each evaluation scope, loss and lag, with the held extensions forming a separate family. We treat the tests as retrospective comparisons in an already studied archive \cite{dm,neweywest}.
+Diebold-Mariano tests use date-level paired absolute and squared loss differences and Bartlett heteroskedasticity and autocorrelation adjustments at 14- and 28-day lags. The calendar construction retains gaps between observed dates. Holm corrections are applied within each evaluation scope, loss and lag, with the held extensions forming a separate family. Supplementary Material (Additional file 1) reports both losses and both lags. We treat these tests and the pointwise intervals as retrospective comparisons in an already studied archive \cite{dm,neweywest}.
 
 As observation-only controls on the exact within-farm cases, we repeat the latest eligible temperature and, for maxima, the previous 24 hourly values. We also re-score the maximum of the scenario mean path and the mean of scenario maxima with the same calibration budget. Each gets its own median of observed minus forecast peaks. Each farm refits the offset monthly on forecasts issued in the preceding 365 days whose labels matured before the cutoff, with at least 90 distinct issue dates. Raw and corrected comparisons use the same post-warm-up cases.
 
-We compare raw 5th and 95th quantiles with conformalized quantile regression, risk-grouped calibration and an asymmetric upper guard. Calibration uses matured retrospective errors from earlier forecasts and issue-time groups. For the scenario endpoint pipeline let L and U be the ordered raw quantiles. Groups cross whether U reaches the historical temperature threshold with whether issue-time wind reaches 10 m/s. We compute width-scaled symmetric and upper scores on past examples.
+We compare raw 5th and 95th quantiles with risk-group conformalized quantile regression (CQR) and an asymmetric upper guard. Calibration uses matured retrospective errors from earlier forecasts and issue-time groups. For the scenario endpoint pipeline let L and U be the ordered raw quantiles. Groups cross whether U reaches the historical temperature threshold with whether issue-time wind reaches 10 m/s. We compute width-scaled symmetric and upper scores on past examples.
 
 \begin{equation}
 s_i=\mathrm{clip}((U_i-L_i)/20,0.5,3),\quad r_i=\max(L_i-Y_i,Y_i-U_i)/s_i,\quad u_i=(Y_i-U_i)/s_i.
@@ -185,12 +190,20 @@ Each month uses matured scores from the preceding 365 days, pooling groups if fe
 
 Realized hot outcomes stratify evaluation and the historical upper-score bank. Risk group membership at issue is determined by available predictors. We report lower and upper pinball losses, Winkler interval score, coverage and width on paired eligible cases, stratified by season, issue-time wind and pretest temperature thresholds. The scenario interval pipeline is evaluated at hour 24. The earlier ordered-path interval pipeline also supplies window-max coverage. Serial dependence motivates empirical checks in place of nominal exchangeability guarantees \cite{cqr,gneiting}.
 
-\section{Within-farm model-family results}
+For excursion alarms, a point forecast or interval upper bound flags the case at or above the farm's frozen pretest 90th or 95th percentile (P90 or P95). We assign one cost unit per false alarm and two, five or ten per miss. Regret uses perfect classification as the zero-cost reference. Recall, precision, false-alarm rate, F1 and critical success index use unweighted case counts. We compare each calibrated upper bound with the raw upper bound on the same cases. For pointwise 95\% intervals we resample nonoverlapping 14- or 28-day calendar blocks 4,000 times, keeping all turbines from each date together. In each draw we divide the summed paired cost difference by the number of resampled cases and report the result per 100 cases.
 
-The within-farm comparison uses 77,095 exact case-target pairs. Among the 24 farm, target and family contrasts, 11 favor the anchor at both block lengths and 0 favor the direct head at both. The remaining contrasts span zero under at least one block length. Table~\ref{tab:within} and Figure~\ref{fig:figure_1_model_families} show the effects by target and readout family.
+\subsection{AI-assisted preparation}
+
+Generative AI tools assisted with drafting analysis code and editing the manuscript. The author directed the study design and statistical analysis, verified the outputs and takes responsibility for the work.
+
+\section{Results}
+
+\subsection{Within-farm model-family results}
+
+The within-farm comparison uses 77,095 exact case-target pairs. Among the 24 farm, target and family contrasts, 11 favor the anchor at both block lengths and 0 favor the direct head at both. The 11 include 8 daily-maximum contrasts and 3 endpoint contrasts. The remaining contrasts span zero under at least one block length. Table~\ref{tab:within} and Figure~\ref{fig:figure_1_model_families} show the effects by target and readout family.
 
 \begin{table}[!htbp]
-\caption{Matched within-farm MAE reductions in \textdegree{}C by model family. Positive values favor the scenario thermal residual.}
+\caption{Matched within-farm MAE reductions by model family}
 \label{tab:within}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -206,6 +219,7 @@ Hill of Towie & Hour 24 & +0.001 & +0.004 & -0.014 & -0.023 \\
 Hill of Towie & 24 h maximum & +0.008 & +0.029 & +0.061 & +0.051 \\
 \bottomrule
 \end{tabularx}
+\par\smallskip{\raggedright Gains are in \textdegree{}C. Positive values favor the thermal-residual model.\par}
 \end{table}
 
 \begin{figure}[!htbp]
@@ -223,7 +237,7 @@ Hill of Towie & 24 h maximum & +0.008 & +0.029 & +0.061 & +0.051 \\
 Both LightGBM heads improve on observation-only persistence in all six farm-target comparisons at both block lengths (Table~\ref{tab:persistence}, Supplement H4). This comparison establishes absolute forecast skill against persistence. The matched head comparisons estimate the additional contribution of the anchor.
 
 \begin{table}[!htbp]
-\caption{Within-farm MAE in \textdegree{}C on exact matched cases. Persistence repeats the latest eligible temperature at hour 24 and the previous 24 h maximum for the peak.}
+\caption{Within-farm MAE against persistence}
 \label{tab:persistence}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -231,14 +245,15 @@ Both LightGBM heads improve on observation-only persistence in all six farm-targ
 \toprule
 \textbf{Farm} & \textbf{Target} & \textbf{Pairs} & \textbf{Persistence} & \textbf{Direct LightGBM} & \textbf{Anchored LightGBM} \\
 \midrule
-Kelmarsh & Hour 24 & 5,229 & 13.422 & 5.827 & 5.502 \\
-Kelmarsh & 24 h maximum & 5,106 & 13.050 & 5.732 & 5.463 \\
-Penmanshiel & Hour 24 & 8,570 & 14.462 & 7.305 & 7.042 \\
-Penmanshiel & 24 h maximum & 8,213 & 14.704 & 7.171 & 6.879 \\
-Hill of Towie & Hour 24 & 25,291 & 4.990 & 3.181 & 3.205 \\
-Hill of Towie & 24 h maximum & 24,686 & 4.782 & 2.502 & 2.451 \\
+Kelmarsh & Hour 24 & 5229 & 13.422 & 5.827 & 5.502 \\
+Kelmarsh & 24 h maximum & 5106 & 13.050 & 5.732 & 5.463 \\
+Penmanshiel & Hour 24 & 8570 & 14.462 & 7.305 & 7.042 \\
+Penmanshiel & 24 h maximum & 8213 & 14.704 & 7.171 & 6.879 \\
+Hill of Towie & Hour 24 & 25291 & 4.990 & 3.181 & 3.205 \\
+Hill of Towie & 24 h maximum & 24686 & 4.782 & 2.502 & 2.451 \\
 \bottomrule
 \end{tabularx}
+\par\smallskip{\raggedright Errors are in \textdegree{}C on identical cases. Persistence repeats the latest eligible temperature for hour 24 and uses the previous 24 h maximum for the peak.\par}
 \end{table}
 
 Kelmarsh histogram boosting replicates the LightGBM direction at both targets, gaining +0.280 [0.089, 0.480] \textdegree{}C at the endpoint and +0.424 [0.230, 0.629] \textdegree{}C at the maximum. At Penmanshiel, the LightGBM endpoint gain is +0.263 [0.053, 0.462] \textdegree{}C. The other families have endpoint intervals that span zero under at least one block length. At Towie, all four endpoint intervals span zero, while temporal convolution gains +0.061 [0.009, 0.115] \textdegree{}C on the maximum.
@@ -246,7 +261,7 @@ Kelmarsh histogram boosting replicates the LightGBM direction at both targets, g
 Across the 485 Kelmarsh frozen hot-maximum cases, both intervals support all four families, with gains of 0.281 to 2.185 \textdegree{}C. The Penmanshiel temporal CNN gain is -0.199 \textdegree{}C with both intervals spanning zero. Peak underprediction persists in all farms and families on this observed hot subset (Table~\ref{tab:hot_peak}).
 
 \begin{table}[!htbp]
-\caption{Within-farm peak MAE gains on the frozen hot tail. Positive values favor anchoring. The supplement gives absolute errors and both block intervals.}
+\caption{Within-farm peak MAE gains on the frozen hot tail}
 \label{tab:hot_peak}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -259,11 +274,12 @@ Penmanshiel & +0.150 & +1.150 & -0.199 & +1.244 & +1.113 \\
 Hill of Towie & +0.061 & +0.206 & +0.365 & +0.326 & +0.265 \\
 \bottomrule
 \end{tabularx}
+\par\smallskip{\raggedright Positive gains in \textdegree{}C favor anchoring. The supplement gives absolute errors and both block intervals.\par}
 \end{table}
 
-At the 28-day lag, 4 of 36 absolute-loss Diebold-Mariano tests for the four families reject equality after the stated Holm adjustment. The supplement gives both lags, both losses, RMSE, signed bias and all temperature strata. The nonlinear median is a single prespecified combination. Its anchored forecasts improve on LightGBM under both block lengths in 3 of 9 scope, farm and target comparisons.
+Among the four primary families, 1 of 24 within-farm contrasts and 3 of 12 held-turbine endpoint contrasts reject equal absolute loss at the 28-day lag after the scope-specific Holm adjustment (Supplement B1). The nonlinear median is a fixed combination. Its anchored forecasts improve on LightGBM under both block lengths in 3 of 9 scope, farm and target comparisons.
 
-\section{Heating uncertainty and the daily maximum}
+\subsection{Heating uncertainty and the daily maximum}
 
 Substituting observed heating for issued heating provides a hindsight comparison within the same thermal response. We allocate the change in absolute error across substitutions for wind level, constant wind shift, remaining wind shape, observed electrical load and residual heat. The allocation averages marginal changes over substitution orders. It depends on the fitted bridge and its available predictors. Measured power and reactive load cannot isolate a separate curtailment effect.
 
@@ -272,7 +288,7 @@ For the window maximum, the wind-shape component is 2.982 \textdegree{}C at Kelm
 Averaging the simulated maxima improves MAE relative to the selected point RC at all three sites (Table~\ref{tab:standalone}).
 
 \begin{table}[!htbp]
-\caption{Standalone maximum estimates. Gains are in \textdegree{}C of MAE. Intervals use the paired calendar-block bootstrap.}
+\caption{Standalone daily maximum estimates}
 \label{tab:standalone}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -285,6 +301,7 @@ Penmanshiel & 8.018 & 6.796 & 1.222 & [0.810, 1.638] & [0.787, 1.699] \\
 Hill of Towie & 3.538 & 3.224 & 0.314 & [0.225, 0.405] & [0.218, 0.417] \\
 \bottomrule
 \end{tabularx}
+\par\smallskip{\raggedright Errors and gains are in \textdegree{}C of MAE. Intervals use the paired calendar-block bootstrap.\par}
 \end{table}
 
 \begin{figure}[!htbp]
@@ -303,16 +320,14 @@ The equal-mean aggregation control reduces maximum MAE by 1.359, 1.176 and 0.346
 
 The rolling median correction reduces the aggregation gain on 33,829 matched post-warm-up forecasts (Supplement H5). The corrected gains are +0.811 [0.610, 1.017] \textdegree{}C at Kelmarsh, +0.661 [0.420, 0.885] \textdegree{}C at Penmanshiel, and +0.024 [-0.033, 0.078] \textdegree{}C at Hill of Towie. Both block lengths support the gains at Kelmarsh and Penmanshiel. At Hill of Towie, a rolling scalar correction recovers most of the unadjusted gain and both intervals include zero.
 
-\section{Operational ramps and prediction intervals}
+\subsection{Operational ramps and prediction intervals}
 
 At Towie the six-hour temperature-change MAE is 4.140 \textdegree{}C for the uncalibrated RC trajectory, 3.512 \textdegree{}C for persistence and 2.588 \textdegree{}C for the thermal residual trajectory. The direct trajectory scores 2.596 \textdegree{}C. The main gain comes from learning the trajectory and the matched comparison gives little incremental RC benefit at Towie (Figure~\ref{fig:figure_3_operations}).
-
-At Kelmarsh, the scenario upper guard increases empirical coverage of hot endpoints from 82.2\% to 89.1\% relative to the earlier upper guard. The hot-case mean width increases from 46.6 to 50.7 \textdegree{}C. The paired coverage gain is uncertain under both calendar-block lengths. These intervals represent forecast uncertainty at a sensor. Plant operating limits require independently specified thresholds and a decision rule.
 
 Scenario risk-group CQR improves the hot-endpoint Winkler score over its raw quantiles at all 3 farms under both block lengths. Across the 3 comparisons of successive upper guards, 0 give a supported hot-endpoint Winkler gain. Table~\ref{tab:intervals} reports the coverage and width trade-off, and Figure~\ref{fig:figure_hot_episodes} illustrates individual forecasts.
 
 \begin{table}[!htbp]
-\caption{Empirical coverage and interval width for realized hot endpoints on paired eligible cases. All widths and Winkler scores are in \textdegree{}C.}
+\caption{Prediction intervals for realized hot endpoints}
 \label{tab:intervals}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -325,6 +340,7 @@ Penmanshiel & 53.9\% & 80.2\% & 92.3\% & 62.4 & 76.46 \\
 Hill of Towie & 36.3\% & 65.5\% & 86.0\% & 30.4 & 44.35 \\
 \bottomrule
 \end{tabularx}
+\par\smallskip{\raggedright All methods use identical cases within each farm. Widths and Winkler scores are in \textdegree{}C.\par}
 \end{table}
 
 \begin{figure}[!htbp]
@@ -339,6 +355,8 @@ Hill of Towie & 36.3\% & 65.5\% & 86.0\% & 30.4 & 44.35 \\
 
 \end{figure}
 
+At Kelmarsh, the scenario upper guard increases empirical coverage of hot endpoints from 82.2\% to 89.1\% relative to the earlier upper guard. The hot-case mean width increases from 46.6 to 50.7 \textdegree{}C. The paired coverage gain is uncertain under both calendar-block lengths.
+
 \begin{figure}[!htbp]
 
 \centering
@@ -351,12 +369,12 @@ Hill of Towie & 36.3\% & 65.5\% & 86.0\% & 30.4 & 44.35 \\
 
 \end{figure}
 
-For the alarm analysis, 39,090 within-farm endpoints share all six forecast policies. We flag a case when a point forecast or an interval upper bound reaches the farm's frozen pretest P90 or P95. We count misses and false alarms, with one cost unit per false alarm and two, five or ten units per miss. Regret per 100 cases uses perfect classification as the zero-cost reference. Recall, precision, false-alarm rate, F1 and critical success index use unweighted case counts. The supplement includes both thresholds and the always-alert and never-alert controls.
+All six forecast alarm policies share 39,090 within-farm endpoints. Supplement K1 reports both thresholds and the always-alert and never-alert controls.
 
-At P95 and a 5:1 cost ratio, the raw upper quantile has the lowest observed regret among the six forecast policies at each farm (Table~\ref{tab:alarm_utility}). At Penmanshiel, moving from the raw upper quantile to the guard increases recall from 74.5\% to 97.6\% and the false-alarm rate from 8.6\% to 31.2\%. Figure~\ref{fig:figure_excursion_utility} shows the cost trade-off and how empirical coverage varies jointly with wind at issue and realized temperature. Temperature strata describe retrospective reliability.
+At P95 and a 5:1 cost ratio, the raw upper quantile has the lowest observed regret among the six forecast policies at each farm (Table~\ref{tab:alarm_utility}). At Penmanshiel, moving from the raw upper quantile to the guard increases recall from 74.5\% to 97.6\% and the false-alarm rate from 8.6\% to 31.2\%. Figure~\ref{fig:figure_excursion_utility} shows the cost trade-off and how empirical coverage varies jointly with wind at issue and realized temperature. Some high-wind cells have few observations.
 
 \begin{table}[!htbp]
-\caption{Fixed hour-24 alarms at the pretest P95 threshold. Each cell gives recall and regret at a 5:1 miss-to-false-alarm cost ratio. Regret is in false-alarm cost units per 100 cases.}
+\caption{Fixed hour-24 alarms at the pretest P95 threshold}
 \label{tab:alarm_utility}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -372,6 +390,7 @@ Risk-group CQR & 96.4\% / 9.10 & 85.7\% / 19.98 & 85.5\% / 11.93 \\
 Scenario upper-tail guard & 99.6\% / 10.71 & 97.6\% / 29.96 & 96.0\% / 18.55 \\
 \bottomrule
 \end{tabularx}
+\par\smallskip{\raggedright Farm cells show recall and regret at a 5:1 miss-to-false-alarm cost ratio. Regret is in false-alarm cost units per 100 cases.\par}
 \end{table}
 
 \begin{figure}[!htbp]
@@ -380,22 +399,24 @@ Scenario upper-tail guard & 99.6\% / 10.71 & 97.6\% / 29.96 & 96.0\% / 18.55 \\
 
 \includegraphics[width=\linewidth,height=.71\textheight,keepaspectratio]{figures/figure_excursion_utility.pdf}
 
-\caption{Hour-24 excursion alarms and interval reliability. Top row shows P95 alarm regret over three miss-to-false-alarm cost ratios. Bottom row shows risk-group CQR coverage by wind at issue and realized temperature. Full policy metrics and stratum counts are in Supplement K.}
+\caption{Hour-24 excursion alarms and interval reliability. Top row shows P95 alarm regret over three miss-to-false-alarm cost ratios. Bottom row shows risk-group CQR coverage by wind at issue and realized temperature. Each cell reports the number of cases. Supplement K gives full results.}
 
 \label{fig:figure_excursion_utility}
 
 \end{figure}
 
+At 5:1 the upper-tail guard costs more than the raw upper bound at all three farms under both block lengths. For risk-group CQR, the same comparison favors the raw bound at Kelmarsh and Penmanshiel. The CQR-minus-raw cost difference at Hill of Towie is +0.24 [-1.62, 1.91] per 100 cases, with both intervals including zero. At 10:1 at Hill of Towie, the difference is -3.91 [-7.50, -0.75], with both intervals favoring CQR. Brackets report the 28-day pointwise intervals (Supplement K3).
+
 On the recorded CPU, the median fit times across the timed family, scope and branch groups range from 0.025 to 8.482 s per fold. Median batched inference per forecast ranges from 0.0004 to 0.0219 ms. These single-thread timings cover the new readouts. Weather arrival, telemetry ingest and the upstream current and scenario services have separate latency budgets.
 
-\section{Held-turbine transfer}
+\subsection{Held-turbine transfer}
 
 Strict transfer preserved 32,529 endpoint cases from 41 held turbines. Under LightGBM, the Kelmarsh scenario residual improves on the matched direct head by +0.541 [0.281, 0.802] \textdegree{}C. Table~\ref{tab:transfer} reports the differences against the corresponding direct head for each farm and family.
 
 The Penmanshiel temporal convolution anchor worsens MAE from 7.495 to 8.102 \textdegree{}C, with paired effect -0.607 [-0.895, -0.336] \textdegree{}C and 28-day Holm-adjusted absolute-loss p = 0.0002. The penalty occurs on all 14 held turbines and is 0.795 \textdegree{}C in 2023 and 0.419 \textdegree{}C in 2024. Splitting absolute error into overprediction and underprediction, anchoring adds 0.759 \textdegree{}C to the former and removes 0.152 \textdegree{}C from the latter. The raw scenario-anchor bias was -2.789 \textdegree{}C and the fitted anchored bias is -0.314 \textdegree{}C. The dense head also loses 0.419 \textdegree{}C at Penmanshiel ([-0.681, -0.163] for direct minus anchored MAE).
 
 \begin{table}[!htbp]
-\caption{Strict held-turbine endpoints by farm. Entries are paired MAE gain and 28-day confidence interval in \textdegree{}C.}
+\caption{Held-turbine endpoint forecasts by farm}
 \label{tab:transfer}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -408,14 +429,15 @@ Penmanshiel & -0.088\par\mbox{[-0.153, -0.023]} & +0.087\par\mbox{[-0.076, 0.224
 Hill of Towie & +0.001\par\mbox{[-0.005, 0.007]} & -0.042\par\mbox{[-0.101, 0.024]} & -0.011\par\mbox{[-0.062, 0.040]} & -0.059\par\mbox{[-0.131, 0.017]} \\
 \bottomrule
 \end{tabularx}
+\par\smallskip{\raggedright Entries are paired MAE gains and 28-day confidence intervals in \textdegree{}C.\par}
 \end{table}
 
 We tested four interventions on the same held cases and expanding source folds at Kelmarsh and Penmanshiel. Each fitted arm used the same two seeds and 14 epochs. A constant source median residual cancels exactly because the learner centers its target by its training median and restores that median at inference. A conditional alternative estimates separate source medians in terciles of issued anchor minus issue temperature. The decoupled arm replaces explicit endpoint locations in the residual inputs while retaining scenario spread, thermal state and past measurements. The bounded arm maps the learned correction through a smooth cap set to the source P90 absolute raw-anchor residual at each fit. The held turbine contributes no fitted labels.
 
-At Penmanshiel, bounding reduces the extra CNN overprediction component from 0.759 to 0.547 \textdegree{}C. The CNN and dense heads still lose 0.475 and 0.300 \textdegree{}C against their direct versions. The localized offsets and decoupled inputs also leave both Penmanshiel heads worse than direct. Differences among the Penmanshiel anchored arms remain uncertain after Holm adjustment of the absolute-loss tests. Kelmarsh's neural contrasts against direct span zero under the 28-day blocks. These interventions implicate the magnitude of learned corrections, with the penalty shared across both architectures (Table~\ref{tab:neural_ablation}, Supplement L).
+At Penmanshiel, the bounded CNN has an extra overprediction component of 0.547 \textdegree{}C compared with 0.759 \textdegree{}C for the standard anchor. The bounded CNN and dense heads still lose 0.475 and 0.300 \textdegree{}C against their direct versions. The localized offsets and decoupled inputs also leave both Penmanshiel heads worse than direct. Differences among the Penmanshiel anchored arms remain uncertain after Holm adjustment of the absolute-loss tests. Kelmarsh's neural contrasts against direct span zero under the 28-day blocks. The added overprediction describes the error pattern at Penmanshiel. The interventions leave its architectural cause unresolved (Table~\ref{tab:neural_ablation}, Supplement L).
 
 \begin{table}[!htbp]
-\caption{Held endpoint neural interventions. Positive values indicate MAE gain over the matched direct model, in \textdegree{}C. The pooled offset gives the same forecast as the uncentered anchor.}
+\caption{Held-turbine endpoint neural interventions}
 \label{tab:neural_ablation}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -429,6 +451,7 @@ Penmanshiel & Temporal CNN & -0.607 & -0.585 & -0.664 & -0.475 \\
 Penmanshiel & Dense & -0.419 & -0.363 & -0.446 & -0.300 \\
 \bottomrule
 \end{tabularx}
+\par\smallskip{\raggedright Positive values indicate MAE gain over the matched direct model, in \textdegree{}C. The pooled offset gives the same forecast as the uncentered anchor.\par}
 \end{table}
 
 On the 31,580 complete held-turbine maxima, histogram boosting gains +0.640 [0.442, 0.860] \textdegree{}C at Kelmarsh and +0.336 [0.109, 0.572] \textdegree{}C at Penmanshiel. Ridge loses 0.098 \textdegree{}C at Penmanshiel and improves at Kelmarsh. At Hill of Towie the peak and endpoint transfer intervals span zero (Figure~\ref{fig:figure_4_held_turbine}).
@@ -439,13 +462,13 @@ On the 31,580 complete held-turbine maxima, histogram boosting gains +0.640 [0.4
 
 \includegraphics[width=\linewidth,height=.71\textheight,keepaspectratio]{figures/figure_4_held_turbine.pdf}
 
-\caption{Endpoint and complete-window peak errors after excluding the held turbine's temperature labels from thermal and readout fitting. Bars are 28-day paired intervals. Local temperature at issue remains available.}
+\caption{Endpoint and peak errors for held turbines. Thermal and readout fits exclude the held turbine's temperature labels. Bars are 28-day paired intervals. Local temperature at issue remains available.}
 
 \label{fig:figure_4_held_turbine}
 
 \end{figure}
 
-\section{Optical winding and phase-temperature checks}
+\subsection{Optical winding and phase-temperature checks}
 
 The Barug 40 MVA ONAN transformer has measured GaAs optical winding temperatures. In the fixed two-state system, upgrading current improves winding MAE in 18 of 18 MEPS cycle, clock and winding sensitivity cells. Point gains range from 0.102 to 0.130 \textdegree{}C. The cells share cases and measure robustness to settings on one transformer (Figure~\ref{fig:figure_5_cross_asset}). Parameters from the short 2023 switching experiment give 2.830 \textdegree{}C MAE on the later rollout compared with 0.853 \textdegree{}C using rolling calibration \cite{barug_data,baerug_thermal,switching,meps}.
 
@@ -465,17 +488,17 @@ On the EDP phase check, all four turbines gain current accuracy on 127 common da
 
 \section{Discussion and limitations}
 
-The matched experiment separates access to a forecast from how a model consumes it. All families see the same issued inputs within a pair. An additive anchor can change regularization and inductive bias even when the direct model sees the anchor features. Dependence on family and target is therefore part of the finding. For standalone peak forecasts at Kelmarsh and Penmanshiel, the aggregation gain survives a correction for historical location error with the mean heating path held fixed. The case for simulating uncertainty at Towie is weaker because the scalar comparator achieves a similar MAE.
+The study distinguishes two contributions of thermal modeling. With identical predictors, an additive anchor changes the target the readout learns and can change its inductive bias. For the standalone forecasts, the mean-path comparison isolates how averaging interacts with the maximum. The inequality determines the direction of the peak shift. The rolling correction tests whether the shift improves accuracy beyond an offset estimated from matured cases. It did at Kelmarsh and Penmanshiel. At Hill of Towie the corrected estimators performed similarly.
 
-For operations, the evidence favors evaluating endpoint, window maximum and ramp independently. A point MAE gain can coexist with hot-tail underprediction. Calibrated intervals trade width for coverage, and held-turbine effects depend on site and architecture. The observed-current substitution remains lower-error on the same archive. Future comparisons using an independent issued weather archive or operating information could test whether that gap persists.
+Endpoint, peak and ramp errors warrant separate evaluation. Peak underprediction persisted in the hottest observed cases even when the anchor lowered their MAE. At Penmanshiel, the fitted temporal convolution anchor moved the aggregate signed bias toward zero and increased absolute error. Its added overprediction outweighed the reduction in underprediction. The EDP phase-temperature check also shows that a gain in the upstream current forecast can coexist with higher temperature error.
 
-An excursion alert flags a pretest percentile of the measured telemetry channel. The cost ratios express the relative consequence of missed and false flags in that proxy evaluation. An operating threshold would require asset-specific temperature limits, a validated sensor-to-hotspot mapping and verified intervention costs.
+Interval scores reward both width and coverage. A fixed alarm uses only the upper bound and depends on the relative costs of missed excursions and false alarms. The percentile thresholds and cost ratios here describe a telemetry evaluation. An operating threshold would require asset-specific temperature limits, a validated sensor-to-hotspot mapping and verified intervention costs.
 
 Limitations include three sites, one archived GFS cycle per day, incomplete SCADA periods, farm-specific sensor labels and empirical rather than deployment calibration. The results reuse a retrospective archive for mechanism discovery and evaluation, including the rolling bias control. The paired intervals quantify temporal sampling uncertainty within these farms. Held-turbine independence is restricted to temperature-label fitting at known farms. The thermal models are effective responses, and the measured UK channels support no direct estimate of insulation aging, winding hotspot limits, dynamic rating, or economic returns.
 
 \section{Conclusions}
 
-Matched forecasts show that a thermal anchor improves some turbine-temperature readouts, particularly for daily maxima. Averaging scenario peaks retains a benefit after bias correction at Kelmarsh and Penmanshiel. Held-turbine endpoint performance depends on the architecture, and bounding the learned correction only partly reduces the Penmanshiel penalty. Temperature alert policies trade recall against false alarms as the cost of missed events changes. These findings separate the roles of peak aggregation, readout choice and threshold assessment when designing day-ahead telemetry forecasts.
+For day-ahead turbine-temperature peaks, averaging simulated maxima can improve accuracy after a rolling bias correction. The evidence supports that gain at Kelmarsh and Penmanshiel, with uncertainty at Hill of Towie. Under matched inputs, the value of anchoring also depends on the readout, as shown by the held-turbine neural penalties at Penmanshiel. For excursion alerts, the paired costs favor different upper bounds as the relative cost of a miss changes. These results support evaluating the peak estimator, the forecast model and the alert rule on their respective targets.
 
 \section{Abbreviations}
 
@@ -495,7 +518,7 @@ Not applicable.
 
 \bmhead{Availability of data and materials}
 
-Public SCADA and weather inputs are identified in the dataset and archive references. Analysis code, matched forecast outputs, supplementary tables and the verification manifest are available at \url{https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting} and archived in Zenodo at \url{https://doi.org/10.5281/zenodo.24973031}.
+Public telemetry and weather inputs are identified in the dataset and archive references. The fixed forecast panels, analysis code and submission files are available in release v1.0.4 at \url{https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting/releases/tag/v1.0.4}. The verifier replays the forecast scores and the paired alarm-cost contrasts reported in Supplement K3. The Zenodo concept DOI for the release series is \url{https://doi.org/10.5281/zenodo.24973031}.
 
 \bmhead{Competing interests}
 
@@ -513,13 +536,11 @@ Nguyen Phu Toan is the sole author and takes responsibility for the study design
 
 Not applicable.
 
-\section{AI-assisted preparation}
-
-The author used generative AI tools solely for language polishing and routine scripting assistance during manuscript preparation. The author directed all study design and statistical analyses, verified all numerical outputs and takes full responsibility for the final manuscript.
-
 \begingroup\sloppy\raggedright
 
 \setlength{\emergencystretch}{3em}
+
+\setlength{\bibsep}{.6em}
 
 \bibliography{references}
 

@@ -18,16 +18,18 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 from docx.opc.constants import RELATIONSHIP_TYPE
 
-from uk_pub_q2_article import Equation, Figure, KEYWORDS, TITLE, Table, article
+from uk_pub_q2_article import Equation, Figure, KEYWORDS, METHOD_HEADINGS, RESULT_HEADINGS, TITLE, Table, article
 from uk_pub_q2_common import OUTPUT, SOURCE, read_json, record
-from uk_pub_q2_submission import Declaration, PREFLIGHT, TEMPLATE as AUTHOR_TEMPLATE, author_info, cover_letter, endmatter
+from uk_pub_q2_submission import AI_DRAFT, Declaration, PREFLIGHT, TEMPLATE as AUTHOR_TEMPLATE, author_info, cover_letter, endmatter
 from uk_pub_q2_supplement import GLOSSARY, supplement
 
 
 PATTERN = re.compile(r"<<([a-z_,]+)>>")
 EXHIBIT = re.compile(r"\[\[(tab|fig):([a-z0-9_]+)\]\]")
 INLINE = re.compile(PATTERN.pattern + "|" + EXHIBIT.pattern)
+INTERNAL_VERSION = re.compile(r"\b(?:v[0-3](?!\.\d)|CPU sprint|handoff)\b", re.I)
 LABEL = {"tab": "Table", "fig": "Figure"}
+SUBHEADINGS = {*METHOD_HEADINGS, *RESULT_HEADINGS}
 TEMPLATE = SOURCE.parents[2] / "latex"
 CLASS_FILES = ("sn-jnl.cls", "sn-mathphys.bst")
 URL_FILES = ("xurl.sty", "xurl-LICENSE.txt")
@@ -163,10 +165,11 @@ def table_tex(block, floating=True):
                  r"\label{tab:" + block.key + "}", r"\centering\footnotesize")
     else:
         first = (r"\par\begingroup", r"\footnotesize", r"\renewcommand{\arraystretch}{1.21}")
+    note = (r"\par\smallskip{\raggedright " + tex(block.note) + r"\par}",) if block.note else ()
     return "\n".join((
         *first, r"\setlength{\tabcolsep}{4pt}",
         r"\begin{tabularx}{\linewidth}{" + spec + "}", r"\toprule", head, r"\midrule",
-        *body, r"\bottomrule", r"\end{tabularx}", r"\end{table}" if floating else r"\par\endgroup",
+        *body, r"\bottomrule", r"\end{tabularx}", *note, r"\end{table}" if floating else r"\par\endgroup",
     ))
 
 
@@ -210,7 +213,8 @@ def latex_document(abstract, sections, info):
     for name, blocks in sections:
         if name == "Declarations":
             body.append(r"\backmatter")
-        body.append(r"\section{" + tex(name) + "}")
+        heading = r"\subsection" if name in SUBHEADINGS else r"\section"
+        body.append(heading + "{" + tex(name) + "}")
         for block in blocks:
             if isinstance(block, Table):
                 body.append(table_tex(block))
@@ -226,6 +230,7 @@ def latex_document(abstract, sections, info):
             else:
                 body.append(cited_tex(block))
     body.extend((r"\begingroup\sloppy\raggedright", r"\setlength{\emergencystretch}{3em}",
+                 r"\setlength{\bibsep}{.6em}",
                  r"\bibliography{references}", r"\endgroup", r"\end{document}"))
     return "\n\n".join(body) + "\n"
 
@@ -259,7 +264,8 @@ def style_word(doc, landscape=False):
     foot._p.append(field)
 
 
-def table_word(doc, block, index=None):
+def table_word(doc, block, index=None, note=None):
+    note = block.note if note is None else note
     if index is not None:
         cap = doc.add_paragraph(f"Table {index}. {display(block.caption)}", style="Caption")
         cap.paragraph_format.keep_with_next = True
@@ -290,20 +296,22 @@ def table_word(doc, block, index=None):
             cell = row.cells[j]
             cell.width = Inches(width[j])
             cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
-            if i == 0:
-                shade = OxmlElement("w:shd")
-                shade.set(qn("w:fill"), "E7EDF3")
-                cell._tc.get_or_add_tcPr().append(shade)
             p = cell.paragraphs[0]
             p.paragraph_format.space_after = p.paragraph_format.space_before = Pt(1.4 if index is None else 3)
             p.paragraph_format.line_spacing = 1.0
-            if i == 0 or (index is not None and i < len(block.rows)):
+            if i == 0 or (index is not None and i < len(block.rows)) or (note and i == len(block.rows)):
                 p.paragraph_format.keep_with_next = True
             if numbers[j]:
                 p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
             r = p.add_run(display(value))
             r.bold = i == 0
             r.font.size = Pt(9)
+    if note:
+        p = doc.add_paragraph(display(note))
+        p.paragraph_format.space_before = Pt(4)
+        p.paragraph_format.line_spacing = 1.1
+        p.paragraph_format.keep_together = True
+        p.runs[0].font.size = Pt(10)
 
 
 def add_hyperlink(p, text, target, internal=False):
@@ -372,7 +380,7 @@ def word_document(root, abstract, sections, refs, info):
     math = native_equations(sections)
     tables, figures, equations = 0, 0, 0
     for name, blocks in sections:
-        doc.add_heading(name, 1)
+        doc.add_heading(name, 2 if name in SUBHEADINGS else 1)
         for block in blocks:
             if isinstance(block, Table):
                 tables += 1
@@ -421,7 +429,6 @@ def word_document(root, abstract, sections, refs, info):
             details += ", " + item["pages"].replace("--", "-")
         p = doc.add_paragraph(f"{i}. {authors} ({item['year']}). {item['title']}. {details}. ")
         p.paragraph_format.space_after = Pt(4)
-        p.paragraph_format.line_spacing = 1.0
         p.paragraph_format.keep_together = True
         p.paragraph_format.left_indent = Inches(.25)
         p.paragraph_format.first_line_indent = Inches(-.25)
@@ -485,11 +492,9 @@ def supplement_exports(output, project, pages):
         heading = doc.add_heading(page.title, 1)
         anchor = f"supp_{i}"
         word_bookmark(heading, anchor, i)
-        p = doc.add_paragraph(display(page.note))
-        p.runs[0].font.size = Pt(10)
-        table_word(doc, page.table)
+        table_word(doc, page.table, note=page.note)
         body.extend([r"\newpage", r"\hypertarget{" + anchor + r"}{}\section*{" + tex(page.title) + "}",
-                     r"{\small " + tex(page.note) + r"\par}\medskip", table_tex(page.table, floating=False)])
+                     table_tex(page.table, floating=False), r"\smallskip{\small " + tex(page.note) + r"\par}"])
     word = output / "manuscript" / "supplement.docx"
     doc.save(word)
     body.append(r"\end{document}")
@@ -517,6 +522,9 @@ def run(output, metadata=None):
     if metadata is None and published_metadata.is_file():
         metadata = published_metadata
     info = author_info(metadata)
+    results_index = next(i for i, (heading, _) in enumerate(sections) if heading == "Results")
+    ai = ("AI-assisted preparation", (info.get("ai_disclosure", "").strip() or AI_DRAFT,))
+    sections = (*sections[:results_index], ai, *sections[results_index:])
     sections = (*sections, *endmatter(info))
     inventory = {r["key"]: r for r in read_json(output / "audit" / "literature_audit.json")["references"]}
     order = citations(sections)
@@ -534,7 +542,7 @@ def run(output, metadata=None):
     assets.mkdir(parents=True, exist_ok=True)
     files = [word_document(output, abstract, sections, refs, info)]
     source = latex_document(abstract, sections, info)
-    if re.search(r"\b(?:v[0-3]|CPU sprint|handoff)\b", source, re.I):
+    if INTERNAL_VERSION.search(source):
         raise ValueError("Internal version naming in manuscript")
     files.extend([ascii_write(project / "main.tex", source), ascii_write(project / "references.bib", bibtex(refs))])
     pages = supplement(output)
@@ -543,12 +551,15 @@ def run(output, metadata=None):
         files.append(Path(shutil.copyfile(TEMPLATE / name, project / name)))
     for name in URL_FILES:
         files.append(Path(shutil.copyfile(SOURCE / "tex" / name, project / name)))
+    figure_order = []
     for _, blocks in sections:
         for item in blocks:
             if isinstance(item, Figure):
                 name = item.stem + ".pdf"
                 files.append(Path(shutil.copyfile(output / "figures" / name, assets / name)))
-    files.append(ascii_write(output / "manuscript" / "submission_preflight.txt", PREFLIGHT))
+                figure_order.append(name)
+    figure_list = "".join(f"   Figure {i}: {name}\n" for i, name in enumerate(figure_order, 1))
+    files.append(ascii_write(output / "manuscript" / "submission_preflight.txt", PREFLIGHT + figure_list))
     letter_text = cover_letter(info)
     files.append(ascii_write(output / "manuscript" / "cover_letter_jeas.txt", letter_text))
     files.append(cover_letter_word(output / "manuscript" / "cover_letter_jeas.docx", letter_text))

@@ -7,13 +7,15 @@ from uk_pub_q2_common import read_json
 
 
 REPOSITORY = "https://github.com/nphu211206/uk-wind-transformer-thermal-forecasting"
+RELEASE_VERSION = "1.0.4"
+RELEASE_TAG = f"v{RELEASE_VERSION}"
+RELEASE_URL = f"{REPOSITORY}/releases/tag/{RELEASE_TAG}"
 ZENODO_DOI = "10.5281/zenodo.24973031"
 ZENODO_URL = f"https://doi.org/{ZENODO_DOI}"
 ANONYMOUS = {"review_mode": "double_blind"}
 AI_DRAFT = (
-    "The author used generative AI tools solely for language polishing and routine scripting assistance during "
-    "manuscript preparation. The author directed all study design and statistical analyses, verified all "
-    "numerical outputs and takes full responsibility for the final manuscript."
+    "Generative AI tools assisted with drafting analysis code and editing the manuscript. The author directed "
+    "the study design and statistical analysis, verified the outputs and takes responsibility for the work."
 )
 DECLARATIONS = (
     ("Ethics approval and consent to participate", "ethics"),
@@ -69,30 +71,28 @@ def endmatter(info):
     else:
         sections.append(("Data availability", ("The data and archive citations identify the public SCADA and weather inputs. "
                                                 "The supplement and accompanying tables report the paired evaluations.",)))
-    sections.append(("AI-assisted preparation", (info.get("ai_disclosure", "").strip() or AI_DRAFT,)))
     return tuple(sections)
 
 
 PREFLIGHT = f"""JEAS submission preflight
 
 1. Submit the named copy for single-blind review.
-   Main file: transformer_temperature.docx or the complete springer source directory as requested by the portal.
-   Review PDF: transformer_temperature.pdf. Supplement: supplement.pdf and editable source as requested.
-   The Word manuscript has double-spaced body text, continuous line numbers and editable equations and tables.
+   Main manuscript: transformer_temperature.docx
+   Additional file 1 (Supplementary Material): supplement.pdf
+   Cover letter: cover_letter_jeas.docx for file upload or cover_letter_jeas.txt for a text box.
+   Use transformer_temperature.pdf in a dedicated review PDF field and supplement.docx if editable supplement source is requested.
+   Use the complete springer source directory if the portal requests LaTeX sources.
    JEAS is listed by DOAJ as having no APC and no other author charges. Confirm the current terms in the portal.
    The sole author reviews the final files, claims and disclosure before submission.
 
-2. Verify the release and cite the public version.
-   Repository: {REPOSITORY}
-   Version: {REPOSITORY}/releases/tag/v1.0.3
-   Zenodo archive (concept DOI resolving to latest synced release): {ZENODO_URL}
+2. Verify this submission and locate the forecast archive.
    Run python analysis/barug_forecast_value/decision_audit/uk_pub_q2_verify.py from the original study workspace.
-   Run the same command with --standalone in the public checkout to verify the released package and replay its scores.
-   The raw SCADA and weather archives retain their source licenses.
+   The submission files and reproducibility package are in GitHub release {RELEASE_TAG} at {RELEASE_URL}
+   Zenodo concept DOI for the release series: {ZENODO_URL}
+   Select {RELEASE_TAG} in the archive's version list for this snapshot.
+   Use --standalone in the public checkout to verify and replay the results, including the paired alarm-cost comparison in Supplement K3.
 
-3. Confirm v1.0.3 in Zenodo.
-   Zenodo webhook integration is enabled for uk-wind-transformer-thermal-forecasting.
-   Publishing v1.0.3 automatically mints the updated version record linked under concept DOI {ZENODO_DOI}.
+3. If separate figures are requested, use the PDFs in the order below. The corresponding PNGs are 300 DPI.
 """
 
 
@@ -105,11 +105,13 @@ def cover_letter(info):
 
 I am pleased to submit the original research article entitled "Day-ahead wind-turbine transformer temperatures under uncertain heating" for consideration in the Journal of Engineering and Applied Science.
 
-Day-ahead transformer temperature forecasting is frequently confounded because physics-inspired thermal models and purely data-driven models are evaluated on different predictors. Using archived 00 UTC Global Forecast System forecasts available at 12 UTC across 41 wind turbines at three UK farms, together with auxiliary optical-winding (Barug) and phase-temperature (EDP) validation sets, this study matches direct and thermal-residual heads on identical predictors and issue times. We show when scenario peak aggregation improves daily maximum accuracy after rolling bias correction, why held-turbine neural residual transfer degrades endpoints at Penmanshiel despite bounding and offset interventions, and how conformalized quantile calibration and upper-tail guards trade excursion recall against false alarms under varying miss-to-false-alarm cost ratios.
+Using archived weather forecasts and observations from 41 wind turbines at three UK farms, the study compares direct and thermal-residual forecasts with the same issue-time predictors. It tests whether averaging simulated peaks improves accuracy after correcting for historical bias. Mean absolute error falls by 0.811 degrees C at Kelmarsh and 0.661 degrees C at Penmanshiel. The gain is uncertain at Hill of Towie.
 
-This manuscript aligns directly with the applied engineering scope of the Journal of Engineering and Applied Science, combining rigorous provenance reconciliation, physics-guided thermal state modeling, statistical time-series inference, and full open-source reproducibility (code, matched panels, and verification manifest archived at {REPOSITORY} and Zenodo DOI {ZENODO_DOI}).
+Both neural models lose endpoint accuracy when anchored at Penmanshiel in the held-turbine evaluation. The paper also estimates the paired cost of fixed temperature excursion alarms. The preferred upper bound changes with the cost of missed excursions. These logged-sensor results can guide the choice of forecast and alert rule for asset-specific validation.
 
-I confirm that this manuscript is original, has not been published previously, and is not under consideration for publication elsewhere. As the sole author, I approve this submission for single-blind peer review, declare no competing interests and no external funding, and take full responsibility for all analyses and disclosures.
+The full submission and its verification code are available at {RELEASE_URL}. The package includes the fixed forecast panels and the paired alarm-cost analysis in Supplement K3. The Zenodo concept DOI for the release series is {ZENODO_URL}.
+
+I confirm that this original manuscript is unpublished as a journal article. I am submitting it exclusively to the Journal of Engineering and Applied Science. As the sole author, I approve the submission, declare no competing interests and no external funding, and take responsibility for the analyses and disclosures.
 
 Thank you for considering this work for publication in the Journal of Engineering and Applied Science.
 

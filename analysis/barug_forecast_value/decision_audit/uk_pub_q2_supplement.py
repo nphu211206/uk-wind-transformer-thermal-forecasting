@@ -213,6 +213,16 @@ def audit_sections(root):
                       tuple((FARMS[r.farm], r.wind, r.temperature, r.method, count(r.pairs), count(r.issue_days),
                              num(100*r.covered, 1), num(100*r.upper_miss, 1), num(r.width), num(r.winkler))
                             for r in strata.itertuples(index=False))))
+    costs = data(root, "excursion_alarm_cost_contrasts.csv").sort_values(["threshold", "farm", "miss_cost", "policy"])
+    yield Sheet("K3  Paired alarm cost differences against raw upper bounds",
+                "Positive differences favor the raw upper bound. Differences are in false-alarm cost units per 100 cases. "
+                "Pointwise percentile intervals use 4000 resamples of occupied calendar blocks aligned to 2020-12-28, "
+                "with the random seed 1623 plus the block length. Each draw retains all cases on its selected dates.",
+                Table("", ("Threshold", "Site", "Miss cost", "Candidate", "Pairs", "Blocks 14d / 28d",
+                           "Cost difference", "95% CI 14d", "95% CI 28d"),
+                      tuple((r.threshold, FARMS[r.farm], count(r.miss_cost), r.policy, count(r.pairs),
+                             f"{r.blocks14} / {r.blocks28}", num(r.difference, 2), ci(r, 14), ci(r, 28))
+                            for r in costs.itertuples(index=False))))
     abbreviations = {"direct": "Direct", "uncentered": "Anchor", "pooled_offset": "Pooled offset",
                      "conditional_offset": "Tercile offset", "bounded": "Bounded", "decoupled": "Decoupled"}
     neural = data(root, "neural_ablation_scores.csv")
@@ -236,7 +246,7 @@ def supplement(root, capacity=28):
     pages = []
     for sheet in audit_sections(root):
         block = sheet.table
-        rows_per_page = min(capacity, {"K1": 16, "L1": 18}.get(sheet.title.split()[0], capacity))
+        rows_per_page = min(capacity, {"K1": 16, "K3": 18, "L1": 18}.get(sheet.title.split()[0], capacity))
         total = (len(block.rows) + rows_per_page - 1) // rows_per_page
         for i in range(total):
             header = sheet.title

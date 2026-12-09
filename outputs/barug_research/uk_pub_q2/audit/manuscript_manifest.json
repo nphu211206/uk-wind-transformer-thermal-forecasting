@@ -1,35 +1,35 @@
 {
   "stage": "manuscript",
   "outputs": {
-    "manuscript/author_metadata.json": "86a7a287ca9b3ddeab19bce7de3db09e18711f2d9859b17b66991e5f829a1069",
+    "manuscript/author_metadata.json": "475ef968e892b7a9e1d66ac565bf7718a88a99c3e878dba25136f5da6bfe5029",
     "manuscript/author_metadata_template.json": "abeee6fc7471efc2359be8d49e725d7075e85bd123d9bcdff0887fcc9f42229f",
-    "manuscript/cover_letter_jeas.docx": "e9f3564721674aae6b94eca5ffa61a02b6792857eee80b8a9c86694e80f69bf5",
-    "manuscript/cover_letter_jeas.txt": "7acb34382eaba1b6d8c6c3fb53c262aeee72eb81c665a44a8a809a133282385d",
-    "manuscript/springer/figures/figure_1_model_families.pdf": "2534f43c53e9257c69851cd266c71c669763c35537282f59b0ffeeffba13b0bc",
-    "manuscript/springer/figures/figure_2_mechanisms.pdf": "b49cf3977110e367c70e43eafc2b7dda48504093ffe1de4ee7e521e6f4f6fe87",
-    "manuscript/springer/figures/figure_3_operations.pdf": "39cabfb05a95b20083345798a8db0f4d2253f16c123b9037cd189d57de494dcc",
-    "manuscript/springer/figures/figure_4_held_turbine.pdf": "ae9134369e68038f194d830c8785e2ec9dcc7ce19999717b5a2e78c2ddd41aac",
-    "manuscript/springer/figures/figure_5_cross_asset.pdf": "0dfe39ba5c4d21031bff81daf7edce1f4195fa860a7b28851d33dde925cc288c",
-    "manuscript/springer/figures/figure_excursion_utility.pdf": "a14d09a6130bfd89e979d678eb22f951e204f98495000fda05aa69e83d498955",
-    "manuscript/springer/figures/figure_hot_episodes.pdf": "505d79ef17935fafe9e9b4713dec7949662a30fa1b02353dd5249d0ebea04f37",
-    "manuscript/springer/figures/figure_protocol.pdf": "cb5b7b50a4d55eb6be933a3af058e940887cb5462a5c5c7660706bbf3e39d35a",
-    "manuscript/springer/main.tex": "b0809522b2b69836e955a0e05e4b3a50a8f7c7e74af9b4c654116c5b5f3fe0c8",
+    "manuscript/cover_letter_jeas.docx": "b59933b8a9aa12bcbabb6c5300a7be4f3215904f9f66494cf640c7e683ca7b2c",
+    "manuscript/cover_letter_jeas.txt": "7b64b01245afedc6e63a8c7d82e82cc7aad2bf0c4292d1dbeb3f621437e27311",
+    "manuscript/springer/figures/figure_1_model_families.pdf": "51ec0975cc23e2685e13103a7a1d7f0fab6453a5c3b32dd6b71f3fa3191181d4",
+    "manuscript/springer/figures/figure_2_mechanisms.pdf": "c6a855feefaf4dc8451180192286836d7b3f63cd5cef87caa767b1f0251c1248",
+    "manuscript/springer/figures/figure_3_operations.pdf": "8f0705e65a0528411818453b8abe5468e43aaaac3ca2a9bd613e28fadf124c56",
+    "manuscript/springer/figures/figure_4_held_turbine.pdf": "22c82d2e44291840ef9f3ff13e08a6317cf2113f0971a99a14bd2be1054d7583",
+    "manuscript/springer/figures/figure_5_cross_asset.pdf": "eddf7661d25ce184d0d70401df5d0f056f1339eead54c6a3994651e6892464c7",
+    "manuscript/springer/figures/figure_excursion_utility.pdf": "a1c242f6cedbfbaba2d24522be34baa80e20f4784e49395cad843108eb2a3ccd",
+    "manuscript/springer/figures/figure_hot_episodes.pdf": "8aa2c9d2ae2a6e4d29517754d0ae101db06c66c030c35580e566f8b948a094f2",
+    "manuscript/springer/figures/figure_protocol.pdf": "1dfb58b5d565a318d01f6b9d510fed0581ae380b1832c342c281f368c52ec146",
+    "manuscript/springer/main.tex": "afdb16b5e5dfb4bb2aa52694df0c87fcbae07339bf486aef49452f05b5a90bd8",
     "manuscript/springer/references.bib": "bbc4fb35a93ef7ef3fe40f9e88bf72eafcad718394cf3c7fdce946c0df108937",
     "manuscript/springer/sn-jnl.cls": "ed4f898dd57699c3e52b20ed11d6e866c6c9779a99898b7dad9f71c5d9e34c36",
     "manuscript/springer/sn-mathphys.bst": "9f54bd1e93035022a5a6cfe0d5e0a2b0aedcb762079d3e487befa2bf2ecd1db8",
-    "manuscript/springer/supplement.tex": "d6afe9162ef322d8f9240510fb6ba3e88813d1d0d8fe806e6b37f195deb7bf99",
+    "manuscript/springer/supplement.tex": "f36bf5cb475b27e641c6e09a2bdcb6e3a5e3fdb521910ae97fe33b850dcfcb71",
     "manuscript/springer/xurl-LICENSE.txt": "43d3c8a85bdc7949ee1ab0ddcd46455d12d47b50349b58a5d71a660656f2badd",
     "manuscript/springer/xurl.sty": "5cf09de8dd52b5e77a12145d4987ab4df75a304174d224aa9562eed3dd141ef3",
-    "manuscript/submission_preflight.txt": "e6a6a0c4a47d3217f311498012da577f69deef4f9a6c2118edfc23e59cee4249",
-    "manuscript/supplement.docx": "9cd5acb389af83024065bfefc1060f9a5a728b9e84e4b96ae11d58dd9587094a",
-    "manuscript/transformer_temperature.docx": "8734e252e0a325051884ee8b38ea091926d1b694ec617231740f292564913aec"
+    "manuscript/submission_preflight.txt": "dd73ff90f9f6c9a3c088d1833d7116716e40254c013af44ccf1138320505ce60",
+    "manuscript/supplement.docx": "ed80a1deda1fc69167b90d048b4f68e512b5bba64b5febfc99a1d3e50b2c01b8",
+    "manuscript/transformer_temperature.docx": "022a7b99140f274237304fdd427d847a414701467e0bc5c3c9badc1e8f18fdc8"
   },
   "code": {
-    "build_q2_manuscript.py": "83396d83b4660e952667fbf5c927cfef3fb3985fca1a4aeddeec278ba06f3e0d",
-    "uk_pub_q2_article.py": "eed10290374f5d445885fda1af84266524c80c4f33530ad14ea84faebd77c52e",
+    "build_q2_manuscript.py": "5e3633280f14d8dbdda93836cffe829db116acb354bf8eb8580b5ca8733507f7",
+    "uk_pub_q2_article.py": "1bf333da3cd4cb0959814d12b02af4dfeed2784a7d81d37531ae9d82a681f682",
     "uk_pub_q2_common.py": "bd9e48eec4003fbd092bf3138c3ccd49aea93c5720cb3dd3c89cf8ae2940158c",
-    "uk_pub_q2_submission.py": "faaf42bf82ed5ee5f757738d5b0d3e8e9f27ab32e1a203c1e76721565acc42f0",
-    "uk_pub_q2_supplement.py": "3a82353e3414fa1a03d7b6119288ca2fcd87708be185b3160c50bea5aa799af8"
+    "uk_pub_q2_submission.py": "faaba36c676ea6bc675fc9722799b33c73918197e3b0f0fb16150df55bd795d3",
+    "uk_pub_q2_supplement.py": "d5d706c78ff7fc909b36f5f0b250dd6519bb6c63e14915d64075b6d9ecbc577a"
   },
   "inputs": {
     "sn-jnl.cls": "ed4f898dd57699c3e52b20ed11d6e866c6c9779a99898b7dad9f71c5d9e34c36",
@@ -40,17 +40,17 @@
   "dependencies": {
     "baseline_inventory.json": "b8c0a06009e5d42afb0dae5eb0d8a2803cebcd906f85806b3be4d13525f6e753",
     "statistics_manifest.json": "ce9520ab70fc51f252eaf5532cb3780e4c2a4c57b84975d1858454b19e90f67f",
-    "figures_manifest.json": "adc432b8aa5dd4cca7ec9f11d3dbfcf8d0c3c05d8d7a13ebd0e7d09b4fe63922",
+    "figures_manifest.json": "85c28a7821fed63eb9aab03af730404d9ff7844fca267ded85a5807b18a13292",
     "sources_manifest.json": "d0775af938e3fdbaeea42c293437f5b9be2cca3a98d48d3e5729a2e7fc44ffd0",
     "provenance_manifest.json": "b33ea51938fcef3c9c440216c38599ebb5b90cef1db84993c43e516bec0d0275",
     "held_extension_manifest.json": "f7410a2453da7a8cb974724b4c0a5912ef99e71ba75fc83d3664a4846a93dbc2",
     "editor_audit_manifest.json": "4e72ef5405fee3f6ac8bb9e7da08b22661d4382950bba88d2bb82a5135041a41",
     "neural_manifest.json": "975925c391a784f83a997a46b2fa7e0ea540ebad9969ab5e849df382cc52eb1a",
-    "alarms_manifest.json": "dac83ffc3803f9411a3e97146da8c350eda8d0dca988d981fef070d3e824fe6b"
+    "alarms_manifest.json": "56f3b69c98bf3aeff83339a4077b7955896b29a170f25b78544a4ebc2dfd847f"
   },
   "design": {
     "source": "Single table-driven text for Word and Springer Nature LaTeX.",
     "review_mode": "single_blind",
-    "supplement_table_pages": 70
+    "supplement_table_pages": 72
   }
 }

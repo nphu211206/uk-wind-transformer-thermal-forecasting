@@ -338,132 +338,127 @@ LaTeX Info: Redefining \nameref on input line 15.
  [1
 
 ] [2] [3] [4] [5] [6] [7] [8]
-Underfull \hbox (badness 10000) in alignment at lines 426--426
+Underfull \hbox (badness 10000) in alignment at lines 424--424
 [][][][][][][][][][][] 
  []
 
 [9] [10] [11]
-Underfull \hbox (badness 10000) in alignment at lines 554--554
+Underfull \hbox (badness 10000) in alignment at lines 552--552
 [][][][][][][][][][][] 
  []
 
 [12]
-Underfull \hbox (badness 10000) in alignment at lines 598--598
+Underfull \hbox (badness 10000) in alignment at lines 596--596
 [][][][][][][][][][][] 
  []
 
 [13] [14]
-Underfull \hbox (badness 10000) in alignment at lines 690--690
+Underfull \hbox (badness 10000) in alignment at lines 688--688
 [][][][][][][][][][][][] 
  []
 
 [15]
-Underfull \hbox (badness 10000) in alignment at lines 736--736
+Underfull \hbox (badness 10000) in alignment at lines 734--734
 [][][][][][][][][][][][] 
  []
 
 [16] [17] [18]
-Underfull \hbox (badness 10000) in alignment at lines 842--842
+Underfull \hbox (badness 10000) in alignment at lines 840--840
 [][][][][][][][][][][] 
  []
 
 [19] [20] [21]
-Underfull \hbox (badness 10000) in alignment at lines 980--980
+Underfull \hbox (badness 10000) in alignment at lines 978--978
 [][][][][][][][][][][] 
  []
 
 [22] [23]
-Underfull \hbox (badness 10000) in alignment at lines 1072--1072
+Underfull \hbox (badness 10000) in alignment at lines 1070--1070
 [][][][][][][][][][][] 
  []
 
 [24]
-Underfull \hbox (badness 10000) in alignment at lines 1118--1118
+Underfull \hbox (badness 10000) in alignment at lines 1116--1116
 [][][][][][][][][][][] 
  []
 
 [25]
-Underfull \hbox (badness 10000) in alignment at lines 1164--1164
+Underfull \hbox (badness 10000) in alignment at lines 1162--1162
 [][][][][][][][][][][] 
  []
 
 [26] [27]
-Underfull \hbox (badness 10000) in alignment at lines 1256--1256
+Underfull \hbox (badness 10000) in alignment at lines 1254--1254
 [][][][][][][][][][][] 
  []
 
 [28]
-Underfull \hbox (badness 10000) in alignment at lines 1294--1294
+Underfull \hbox (badness 10000) in alignment at lines 1292--1292
 [][][][][][][][][][][] 
  []
 
 [29] [30] [31] [32] [33] [34] [35] [36] [37] [38]
-Underfull \hbox (badness 10000) in alignment at lines 1748--1748
+Underfull \hbox (badness 10000) in alignment at lines 1746--1746
 [][][][][][][][] 
  []
 
-[39] [40] [41] [42] [43] [44] [45] [46]
-Underfull \hbox (badness 10000) in alignment at lines 2004--2004
+[39] [40] [41] [42] [43] [44]
+Underfull \hbox (badness 10000) in alignment at lines 1936--1936
+[][][][][][][][][][] 
+ []
+
+[45]
+Underfull \hbox (badness 10000) in alignment at lines 1978--1978
+[][][][][][][][][][] 
+ []
+
+[46]
+Underfull \hbox (badness 10000) in alignment at lines 2002--2002
 [][][][][][][][] 
  []
 
 [47] [48] [49] [50] [51] [52] [53] [54]
-Underfull \hbox (badness 10000) in alignment at lines 2258--2258
+Underfull \hbox (badness 10000) in alignment at lines 2256--2256
 [][][][][] 
  []
 
-[55] [56]
-Underfull \hbox (badness 10000) in alignment at lines 2314--2314
-[][][][][][][][][][][][] 
- []
-
-[57]
-Underfull \hbox (badness 10000) in alignment at lines 2348--2348
-[][][][][][][][][][][][] 
- []
-
-[58]
-Underfull \hbox (badness 10000) in alignment at lines 2382--2382
-[][][][][][][][][][][][] 
- []
-
-[59]
-Underfull \hbox (badness 10000) in alignment at lines 2428--2428
+[55] [56] [57] [58] [59]
+Underfull \hbox (badness 10000) in alignment at lines 2426--2426
 [][][][][][][][][][] 
  []
 
 [60]
-Underfull \hbox (badness 10000) in alignment at lines 2474--2474
+Underfull \hbox (badness 10000) in alignment at lines 2472--2472
 [][][][][][][][][][] 
  []
 
 [61]
-Underfull \hbox (badness 10000) in alignment at lines 2520--2520
+Underfull \hbox (badness 10000) in alignment at lines 2518--2518
 [][][][][][][][][][] 
  []
 
 [62]
-Underfull \hbox (badness 10000) in alignment at lines 2566--2566
+Underfull \hbox (badness 10000) in alignment at lines 2564--2564
 [][][][][][][][][][] 
  []
 
 [63]
-Underfull \hbox (badness 10000) in alignment at lines 2612--2612
+Underfull \hbox (badness 10000) in alignment at lines 2610--2610
 [][][][][][][][][][] 
  []
 
 [64]
-Underfull \hbox (badness 10000) in alignment at lines 2658--2658
+Underfull \hbox (badness 10000) in alignment at lines 2656--2656
 [][][][][][][][][][] 
  []
 
-[65] [66] [67] [68] [69]
-Underfull \hbox (badness 10000) in alignment at lines 2852--2852
+[65] [66] [67] [68] [69] [70] [71]
+Underfull \hbox (badness 10000) in alignment at lines 2922--2922
 [][][][][][][][] 
  []
 
-[70] [71] (supplement.aux)
+[72] [73] (supplement.aux)
 Package rerunfilecheck Info: File `supplement.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  )
-Output written on supplement.xdv (71 pages, 1623516 bytes).
+Output written on supplement.xdv (73 pages, 1653524 bytes).
